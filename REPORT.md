@@ -85,17 +85,17 @@ Recall@5 is limited where a question has more than five source pages.
 ## 4. Experiments
 
 **Weakest part of the first version:** questions about several candidates, 2 of 6, against 9 of 9 for a
-single candidate. Experiments 1 to 4 each change one thing against the same baseline. Each row is one run.
+single candidate. Experiments 1 to 4 each change one thing against the same baseline. Each row was run twice, and two values mean that the runs differ.
 
 | Configuration | Correct | Several candidates | Citation accuracy | Refusals | Seconds per call | USD per 25 questions |
 |---|---|---|---|---|---|---|
-| Baseline | 0.75 | 2/6 | 0.96 | 4/5 | 2.1 | 0.10 |
-| 1. Medium thinking | 0.80 | 3/6 | 1.00 | 5/5 | 4.7 | 0.18 |
-| 2. All pages, not the top 8 | 0.80 | 2/6 | 0.96 | 4/5 | 1.9 | 0.20 |
-| 3. Keyword lines | 0.85 | 4/6 | 1.00 | 4/5 | 2.2 | 0.10 |
-| 4. Role questions | 0.75 | 2/6 | 0.93 | 4/5 | 2.1 | 0.10 |
-| **Round 1: 1 + 3 + 4** | 0.90 | 5/6 | 0.98 | 5/5 | 4.4 | 0.17 |
-| **Round 2, final** | 0.95 | 6/6 | 0.98 | 5/5 | 6.4 | 0.19 |
+| Baseline | 0.75 | 2/6 | 0.96, 0.95 | 4/5, 3/5 | 2.1, 4.8 | 0.10 |
+| 1. Medium thinking | 0.80 | 3/6 | 1.00 | 5/5 | 4.7, 7.3 | 0.18, 0.21 |
+| 2. All pages, not the top 8 | 0.80, 0.75 | 2/6, 1/6 | 0.96, 0.85 | 4/5, 5/5 | 1.9, 2.5 | 0.20 |
+| 3. Keyword lines | 0.85, 0.90 | 4/6, 5/6 | 1.00 | 4/5, 3/5 | 2.2, 4.1 | 0.10 |
+| 4. Role questions | 0.75 | 2/6 | 0.93 | 4/5, 3/5 | 2.1, 4.7 | 0.10 |
+| **Round 1: 1 + 3 + 4** | 0.90 | 5/6 | 0.98 | 5/5 | 4.4, 6.6 | 0.17, 0.18 |
+| **Round 2, final** | 0.95 | 6/6 | 0.98 | 5/5 | 6.4, 6.2 | 0.19, 0.17 |
 
 1. **Medium thinking helped.** Without it, the model names candidates without checking each profile. It
    also notices more often that a fact is missing. The price is almost twice the cost and time.
@@ -109,7 +109,7 @@ single candidate. Experiments 1 to 4 each change one thing against the same base
 
 **Round 2** changed several things together: a location field, stricter rules for project titles, rankings by
 experience or GPA computed in code, and job lines cited for computed experience. Its gain over round 1 is one
-question, too small to be certain.
+question, the same in both runs, but still only one question.
 
 | Other sets, answers correct | Baseline | Round 1 | Final |
 |---|---|---|---|
@@ -117,7 +117,7 @@ question, too small to be certain.
 | Hard (9), used for round 2 | - | 7 | 9 |
 | Unseen resumes (9 answerable) | 7 | - | 9 |
 
-All unanswerable questions of these sets were refused. The sets are small, so a difference
+All unanswerable questions of these sets were refused. The unseen set was run twice with the same scores. The sets are small, so a difference
 of one question means little.
 
 ## 5. Error analysis
