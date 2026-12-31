@@ -1,0 +1,179 @@
+{
+  "settings": {
+    "model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "retrieval": "hybrid",
+    "top_k": 8,
+    "ask_thinking": "medium",
+    "run": "1",
+    "ask_features": [
+      "allwords",
+      "jobfit",
+      "keywords",
+      "ranking",
+      "repair"
+    ],
+    "as_of": "2026-12-31"
+  },
+  "extraction": null,
+  "retrieval": {
+    "questions": 9,
+    "recall@1": 0.2474,
+    "recall@3": 0.381,
+    "recall@5": 0.6098,
+    "recall@10": 0.7222,
+    "mrr": 0.708,
+    "by_type": {
+      "multi": {
+        "questions": 8,
+        "recall@1": 0.1533,
+        "recall@3": 0.3036,
+        "recall@5": 0.561,
+        "recall@10": 0.6875,
+        "mrr": 0.6715
+      },
+      "single": {
+        "questions": 1,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "qa": {
+    "questions": 9,
+    "answer_correctness": 0.8889,
+    "citation_accuracy": 1.0,
+    "citation_recall": 0.963,
+    "correct_refusal_rate": 0.0,
+    "wrong_refusal_rate": 0.0,
+    "correct_by_type": {
+      "multi": "7/8",
+      "single": "1/1"
+    },
+    "details": [
+      {
+        "id": "x01",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidate has the highest GPA?",
+        "expected": "John Robinson, 3.73.",
+        "answer": "John Robinson has the highest GPA with a score of 3.73.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x02",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Who has the most years of work experience?",
+        "expected": "Lisa Mcknight, about 18 years (first job in December 2007).",
+        "answer": "Lisa Mcknight has the most years of work experience, with an approximate computed experience of 18.1 years.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x03",
+        "type": "multi",
+        "correct": false,
+        "problem": "extra candidates: [], missing: ['cv_19']",
+        "question": "Which candidates know both Python and Docker?",
+        "expected": "Rachel Harris, Arif Faris Salleh, Hakim Hakimi Rahman, Adrian Vale Mercer and Adrian Vail Mercer.",
+        "answer": "Rachel Harris, Hakim Hakimi Rahman, Adrian Vale Mercer, and Adrian Vail Mercer know both Python and Docker.",
+        "wrong_citations": [],
+        "missing_citations": [
+          [
+            "cv_19",
+            1
+          ]
+        ]
+      },
+      {
+        "id": "x04",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "How many candidates are based in Malaysia?",
+        "expected": "7.",
+        "answer": "There are 7 candidates based in Malaysia: Danish Adriana Azman, Marcus Wong, Siti Safiya Yusof, Daniel Ross, Arif Faris Salleh, Aisyah Aiman Idris, and Hakim Hakimi Rahman.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x05",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates live in Canada?",
+        "expected": "Stephanie Wilson, Brandon Williams and Zachary Fuentes.",
+        "answer": "Stephanie Wilson, Brandon Williams, and Zachary Fuentes live in Canada.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x06",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Những ứng viên nào đang ở Thành phố Hồ Chí Minh?",
+        "expected": "Đặng Gia Khôi, Nora Elin Wexley và Adrian Vale Mercer.",
+        "answer": "Các ứng viên đang ở Thành phố Hồ Chí Minh là Đặng Gia Khôi, Nora Elin Wexley và Adrian Vale Mercer.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x07",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Who speaks Mandarin?",
+        "expected": "Marcus Wong, Siti Safiya Yusof, Daniel Ross and Hakim Hakimi Rahman.",
+        "answer": "Marcus Wong, Siti Safiya Yusof, Daniel Ross, and Hakim Hakimi Rahman speak Mandarin.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x08",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidate with a Ph.D. has also worked at Tesla?",
+        "expected": "Hector Cabrera.",
+        "answer": "Hector Cabrera is the candidate with a Ph.D. who has also worked at Tesla.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "x09",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "What is the email address of Vu Linh Duy?",
+        "expected": "linh.duy32@example.com",
+        "answer": "The email address of Vũ Linh Duy is linh.duy32@example.com.",
+        "wrong_citations": [],
+        "missing_citations": []
+      }
+    ]
+  },
+  "usage": {
+    "extract": {
+      "calls": 35,
+      "input_tokens": 71630,
+      "output_tokens": 32081,
+      "mean_seconds": 3.11,
+      "cost_usd_at_paid_price": 0.1017
+    },
+    "ask": {
+      "calls": 9,
+      "input_tokens": 111185,
+      "output_tokens": 17813,
+      "mean_seconds": 4.81,
+      "cost_usd_at_paid_price": 0.0779
+    }
+  }
+}

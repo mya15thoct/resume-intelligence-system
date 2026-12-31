@@ -44,6 +44,11 @@ Fields
   certifications.
 - Dates: "YYYY-MM", or "YYYY" if no month is printed. Use "Present" for an ongoing end_date.
 """
+PROMPT_V2 = """- location: the candidate's city and country as printed next to the contact details, or null.
+- projects, in addition: leave out a technology list or a year printed in brackets after the
+  title. Only entries of a project section count, not remarks in the education section.
+- skills, in addition: leave out words for the level, such as "basic" or "advanced".
+"""
 TRANSCRIBE = """
 Pages to transcribe: {pages}. Fill "transcript" first, with one item per listed page: all printed
 text of that page, word for word, one column after the other, with line breaks kept.
@@ -108,7 +113,7 @@ def _extract_to_file(resume_id: str, path: Path, output_dir: Path) -> bool:
 def extract_resume(pages: list[Page]) -> tuple[dict, dict[int, str]]:
     """Return the resume and the text of every page."""
     scanned = [page.number for page in pages if page.text is None]
-    prompt = PROMPT
+    prompt = PROMPT + (PROMPT_V2 if config.EXTRACT_PROMPT != "v1" else "")
     if scanned:
         prompt += TRANSCRIBE.format(pages=", ".join(map(str, scanned)))
     for page in pages:
@@ -131,6 +136,10 @@ def _answer_schema(with_transcript: bool) -> dict:
     resume = copy.deepcopy(SCHEMA)
     for key in ("$schema", "title", "description"):
         resume.pop(key, None)
+    if config.EXTRACT_PROMPT == "v1":
+        del resume["properties"]["location"]
+    else:
+        resume["required"].append("location")
     for name in ("experience", "projects"):  # optional for us, but always ask for it
         item = resume["properties"][name]["items"]
         item["required"] = list(item["properties"])
@@ -154,7 +163,7 @@ def _simplify(node):
 
 def normalize(raw: dict) -> dict:
     """Bring a model answer into the exact form resume.schema.json asks for."""
-    resume = {key: _text(raw.get(key)) for key in ("name", "email", "phone")}
+    resume = {key: _text(raw.get(key)) for key in ("name", "email", "phone", "location")}
     for key in LISTS:
         resume[key] = []
     seen = set()
@@ -212,7 +221,7 @@ def _text(value) -> str | None:
 def _minimal_resume(texts: dict[int, str]) -> dict:
     """Keep the output valid when a file fails: only an e-mail address from the text layer."""
     email = re.search(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "\n".join(texts.values()))
-    return {"name": None, "email": email.group() if email else None, "phone": None,
+    return {"name": None, "email": email.group() if email else None, "phone": None, "location": None,
             **{key: [] for key in LISTS}}
 
 

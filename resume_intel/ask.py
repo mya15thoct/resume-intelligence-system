@@ -1,5 +1,6 @@
 """Answer questions from the indexed resumes, with citations checked against the page text."""
 import difflib
+import itertools
 import json
 import re
 import sys
@@ -12,6 +13,12 @@ from . import config
 from .index import INDEX_PATH, Index, fold, profile
 from .llm import LLMError, embed, generate_json
 
+REPAIR_NOTE = """
+Your previous answer was rejected because none of its quotes occur in the resumes. Copy each quote
+exactly from the resume. Profiles and "computed experience" are not resume text: for the length of
+experience, quote job titles, companies or dates instead. If the resumes do not contain the
+information, set answerable to false.
+"""
 NOT_FOUND = "I cannot find this information in the resumes."
 MAX_PROFILES = 120
 MAX_KEYWORD_LINES = 150
@@ -52,6 +59,10 @@ RELEVANT PAGES
 QUESTION
 {question}
 """
+LOCATION_NOTE = """
+For questions about where candidates live, check the location in every profile. A resume may name only
+the city, possibly in another language: use the country that the city is in.
+"""
 KEYWORD_NOTE = """
 KEYWORD MATCHES
 Lines from all resumes that contain a distinctive word of the question, found by exact search. The
@@ -66,6 +77,15 @@ Name the best candidate, give the reasons and cite the resume lines that show th
 """
 JOB_WORDS = re.compile(
     r"\b(role|job|jd|position|vacancy|opening|fit|suitable|cong viec|vi tri|tuyen dung|phu hop)\b")
+RANKING_NOTE = """
+RANKING of all candidates by {what}, highest first, computed from the profiles. Use it for questions
+about the most, least, highest or lowest, also for candidates whose page text is not shown above:
+{lines}
+"""
+EXPERIENCE_WORDS = re.compile(r"\b(experience|experienced|senior|years|kinh nghiem|tham nien|lau nam)\b")
+COMPUTED = re.compile(r"computed experience|\d years|\d nam")
+WORD = r"\w[\w+#]*"
+GPA_WORDS = re.compile(r"\b(gpa|cgpa|grade|grades|diem trung binh)\b")
 RETRY_NOTE = """
 Your previous answer was rejected because none of its quotes occur in the resumes. Copy each quote
 exactly from the text above. If there is no supporting text, set answerable to false.
@@ -156,7 +176,7 @@ def search_text(index: Index, question: str) -> str:
 
 def answer_question(index: Index, question: str, vector: list[float] | None) -> dict:
     prompt = _build_prompt(index, question, index.search(search_text(index, question), vector))
-    for note in ("", RETRY_NOTE):
+    for note in ("", REPAIR_NOTE if "repair" in config.ASK_FEATURES else RETRY_NOTE):
         reply = generate_json(prompt + note, ANSWER_SCHEMA, task="ask",
                               thinking=config.ASK_THINKING, run=config.ASK_RUN)
         if not reply["answerable"]:
@@ -183,6 +203,10 @@ def _build_prompt(index: Index, question: str, ranking: list[tuple[str, int]]) -
         today=config.AS_OF.isoformat(),
         job=job.read_text(encoding="utf-8").strip() if job.exists() else "(none)",
         profiles="\n\n".join(profiles), pages="\n\n".join(pages), question=question)
+    if any(r["resume"].get("location") for r in index.resumes.values()):
+        prompt += LOCATION_NOTE
+    if "ranking" in config.ASK_FEATURES and not named:
+        prompt += _rankings(index, question)
     if about_role(index, question):
         prompt += JOB_NOTE
     elif "keywords" in config.ASK_FEATURES and not named:
@@ -190,6 +214,39 @@ def _build_prompt(index: Index, question: str, ranking: list[tuple[str, int]]) -
         if lines:
             prompt += KEYWORD_NOTE.format(lines="\n".join(f"[{i}, page {p}] {t}" for i, p, t in lines))
     return prompt
+
+
+def _rankings(index: Index, question: str) -> str:
+    text, note = fold(question), ""
+    resumes = {i: record["resume"] for i, record in index.resumes.items()}
+
+    def lines(values, form):
+        ordered = sorted(values.items(), key=lambda item: item[1], reverse=True)
+        return "\n".join(f"{n}. [{i}] {resumes[i]['name']}: {form(i, v)}"
+                         for n, (i, v) in enumerate(ordered, start=1))
+
+    if EXPERIENCE_WORDS.search(text):
+        months = {i: experience_months(r, config.AS_OF) for i, r in resumes.items()}
+        note += RANKING_NOTE.format(what="total work experience",
+                                    lines=lines(months, lambda i, v: f"{v / 12:.1f} years"))
+    if GPA_WORDS.search(text):
+        grades = {i: max(found) for i, r in resumes.items() if (found := _grades(r))}
+        note += RANKING_NOTE.format(what="best GPA as a share of its scale",
+                                    lines=lines(grades, lambda i, v: v[1]))
+    return note
+
+
+def _grades(resume: dict) -> list[tuple[float, str]]:
+    """(share of the scale, printed GPA). Without a printed scale, 4 is assumed up to 4, else 10."""
+    grades = []
+    for item in resume["education"]:
+        match = re.match(r"(\d+(?:\.\d+)?)(?:/(\d+(?:\.\d+)?))?", item["gpa"] or "")
+        if match:
+            value = float(match.group(1))
+            scale = float(match.group(2) or (4 if value <= 4 else 10 if value <= 10 else 100))
+            if scale:
+                grades.append((value / scale, item["gpa"]))
+    return grades
 
 
 def experience_months(resume: dict, today: date) -> int:
@@ -216,22 +273,65 @@ def verify_citations(index: Index, citations: list[dict]) -> list[dict]:
         if not record:
             continue
         pages = sorted(record["pages"].items(), key=lambda p: int(p[0]) != citation["page"])
-        for page, text in pages:
-            quote = find_quote(citation["quote"], text)
+        quotes = [citation["quote"]]
+        if "repair" in config.ASK_FEATURES:
+            quotes += quote_parts(citation["quote"])
+        for wanted, (page, text) in itertools.product(quotes, pages):
+            quote = find_quote(wanted, text)
             if quote:
                 item = {"resume_id": citation["resume_id"], "page": int(page), "quote": quote}
                 if item not in checked:
                     checked.append(item)
                 break
+        else:
+            # the computed length of experience is not on the page, but the jobs behind it are
+            if "repair" in config.ASK_FEATURES and COMPUTED.search(fold(citation["quote"])):
+                checked += [c for c in job_citations(citation["resume_id"], record) if c not in checked]
     return checked
+
+
+def job_citations(resume_id: str, record: dict) -> list[dict]:
+    """The lines with company and start year of the first and the latest job."""
+    jobs = sorted((j for j in record["resume"]["experience"] if j["start_date"] and j["company"]),
+                  key=lambda job: job["start_date"])
+    citations = []
+    for job in jobs[:1] + jobs[1:][-1:]:
+        company, year = f" {' '.join(re.findall(WORD, fold(job['company'])))} ", job["start_date"][:4]
+        for page, text in record["pages"].items():
+            lines = [line.strip() for line in text.splitlines() if line.strip()]
+            for i, line in enumerate(lines):
+                if company not in f" {' '.join(re.findall(WORD, fold(line)))} ":
+                    continue
+                spans = [(i, i + 1), (i, i + 2), (i - 1, i + 1), (i, i + 3), (i - 2, i + 1)]
+                near = next((" ".join(lines[a:b]) for a, b in spans if a >= 0 and
+                             year in " ".join(lines[a:b])), None)
+                if near:
+                    citations.append({"resume_id": resume_id, "page": int(page), "quote": near[:300]})
+                    break
+            else:
+                continue
+            break
+        else:  # the year is printed elsewhere on the page: the company line alone
+            for page, text in record["pages"].items():
+                quote = find_quote(job["company"], text)
+                if quote:
+                    citations.append({"resume_id": resume_id, "page": int(page), "quote": quote})
+                    break
+    return citations
+
+
+def quote_parts(quote: str) -> list[str]:
+    """Pieces of a quote taken from a profile, e.g. 'SRE at SkillBridge (2018-09 to 2022-05)'."""
+    parts = re.split(r"[;|()\n]|, | at | to |: ", quote)
+    return sorted((p for p in parts if len(p.strip()) > 3), key=len, reverse=True)
 
 
 def find_quote(quote: str, text: str) -> str | None:
     """The passage of text that matches the quote, ignoring case, spacing and punctuation."""
-    wanted = re.findall(r"\w[\w+#]*", fold(quote))
+    wanted = re.findall(WORD, fold(quote))
     if not wanted:
         return None
-    spans = [(fold(m.group()), m.start(), m.end()) for m in re.finditer(r"\w[\w+#]*", text)]
+    spans = [(fold(m.group()), m.start(), m.end()) for m in re.finditer(WORD, text)]
     words = [word for word, _, _ in spans]
     size = len(wanted)
     for i in range(len(words) - size + 1):

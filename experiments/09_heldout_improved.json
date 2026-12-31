@@ -1,0 +1,222 @@
+{
+  "settings": {
+    "model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "retrieval": "hybrid",
+    "top_k": 8,
+    "ask_thinking": "medium",
+    "run": "1",
+    "ask_features": [
+      "allwords",
+      "jobfit",
+      "keywords",
+      "ranking",
+      "repair"
+    ],
+    "as_of": "2026-12-31"
+  },
+  "extraction": null,
+  "retrieval": {
+    "questions": 9,
+    "recall@1": 0.5899,
+    "recall@3": 0.8571,
+    "recall@5": 0.9206,
+    "recall@10": 0.9841,
+    "mrr": 0.9444,
+    "by_type": {
+      "single": {
+        "questions": 4,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "multi": {
+        "questions": 4,
+        "recall@1": 0.2024,
+        "recall@3": 0.6786,
+        "recall@5": 0.8214,
+        "recall@10": 0.9643,
+        "mrr": 0.875
+      },
+      "comparison": {
+        "questions": 1,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "qa": {
+    "questions": 12,
+    "answer_correctness": 1.0,
+    "citation_accuracy": 1.0,
+    "citation_recall": 0.9615,
+    "correct_refusal_rate": 1.0,
+    "wrong_refusal_rate": 0.0,
+    "correct_by_type": {
+      "single": "4/4",
+      "multi": "4/4",
+      "comparison": "1/1",
+      "unanswerable": "3/3"
+    },
+    "details": [
+      {
+        "id": "h01",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "Which company does Lisa Mcknight currently work for?",
+        "expected": "Palantir.",
+        "answer": "Lisa Mcknight currently works for Palantir.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h02",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "What did Nora Elin Wexley study, and at which university?",
+        "expected": "BSc in Business Analytics at Willowfen University.",
+        "answer": "Nora Elin Wexley studied Business Analytics at Willowfen University.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h03",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "Arif Faris Salleh có những chứng chỉ nào?",
+        "expected": "Business Reporting Essentials và ITIL Foundation.",
+        "answer": "Arif Faris Salleh có các chứng chỉ Business Reporting Essentials và ITIL Foundation.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h04",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "Which projects did Adrian Vale Mercer work on?",
+        "expected": "EdgeSight, DemandPulse and ShiftLens.",
+        "answer": "Adrian Vale Mercer worked on three projects: EdgeSight — Surface Defect Inspection, DemandPulse — Store-Level Forecasting, and ShiftLens — Model Drift Monitor.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h05",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates have worked at Tesla?",
+        "expected": "John Robinson, Stephanie Wilson and Hector Cabrera.",
+        "answer": "John Robinson, Stephanie Wilson, and Hector cabrera have worked at Tesla.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h06",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Who has experience with Kafka?",
+        "expected": "Brandon Williams, Amber Anderson and Vũ Linh Duy.",
+        "answer": "Brandon Williams, Amber Anderson, and Vũ Linh Duy have experience with Kafka.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h07",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Những ứng viên nào biết FastAPI?",
+        "expected": "Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
+        "answer": "Các ứng viên biết FastAPI gồm Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
+        "wrong_citations": [],
+        "missing_citations": [
+          [
+            "cv_34",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "h08",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates have a Ph.D.?",
+        "expected": "Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight and Hector Cabrera.",
+        "answer": "The candidates who have a Ph.D. are Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight, and Hector cabrera.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h09",
+        "type": "comparison",
+        "correct": true,
+        "problem": null,
+        "question": "Who has the higher CGPA, Siti Safiya Yusof or Arif Faris Salleh?",
+        "expected": "Siti Safiya Yusof has the higher CGPA: 2.91, against 2.77 for Arif Faris Salleh.",
+        "answer": "Siti Safiya Yusof has a CGPA of 2.91 / 4.00 and Arif Faris Salleh has a CGPA of 2.77 / 4.00. Therefore, Siti Safiya Yusof has the higher CGPA.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h10",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "What is Paul Thompson's date of birth?",
+        "expected": "The resume does not state it.",
+        "answer": "The information cannot be found in the resumes.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h11",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "What salary does Caitlin Skinner expect?",
+        "expected": "The resume does not state a salary.",
+        "answer": "The expected salary for Caitlin Skinner cannot be found in the resumes.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "h12",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "Trần Quốc Bảo có những kỹ năng gì?",
+        "expected": "There is no candidate with this name.",
+        "answer": "Thông tin về Trần Quốc Bảo không thể tìm thấy trong các hồ sơ.",
+        "wrong_citations": [],
+        "missing_citations": []
+      }
+    ]
+  },
+  "usage": {
+    "extract": {
+      "calls": 35,
+      "input_tokens": 71630,
+      "output_tokens": 32081,
+      "mean_seconds": 3.11,
+      "cost_usd_at_paid_price": 0.1017
+    },
+    "ask": {
+      "calls": 12,
+      "input_tokens": 146026,
+      "output_tokens": 15908,
+      "mean_seconds": 4.53,
+      "cost_usd_at_paid_price": 0.0836
+    }
+  }
+}

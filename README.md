@@ -63,7 +63,8 @@ Optional, in `.env` or as environment variables. The experiments in the report u
 | `RETRIEVAL` | `hybrid` | `hybrid`, `bm25` or `dense` |
 | `TOP_K` | `8` | Pages given to the model per question |
 | `ASK_THINKING` | `medium` | `minimal`, `low`, `medium`, `high`, or `default` for the model's own default |
-| `ASK_FEATURES` | `keywords,jobfit` | Extra steps when answering, or `none` |
+| `ASK_FEATURES` | `keywords,jobfit,allwords,repair,ranking` | Extra steps when answering (explained in `config.py`), or `none` |
+| `EXTRACT_PROMPT` | `v2` | `v1` is the first extraction prompt, for comparison |
 | `ASK_RUN` | empty | Any label. A new one repeats the answers without the cache |
 | `MAX_WORKERS` | `4` | Parallel requests |
 
@@ -73,13 +74,15 @@ Set the variables, then run `eval`. Add `ASK_RUN=2` for the second run. Results 
 
 | Configuration in REPORT.md | Variables |
 |---|---|
-| Baseline | `ASK_THINKING=default ASK_FEATURES=none` |
-| 1 | `ASK_THINKING=medium ASK_FEATURES=none` |
-| 2 | `ASK_THINKING=default ASK_FEATURES=none TOP_K=1000` |
-| 3 | `ASK_THINKING=default ASK_FEATURES=keywords` |
-| 4 | `ASK_THINKING=default ASK_FEATURES=jobfit` |
-| Final | none (these are the defaults) |
-| Held-out questions | `python run.py eval --labels labels/heldout --output heldout.json` |
+| Baseline | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=none` |
+| 1. Medium thinking | `EXTRACT_PROMPT=v1 ASK_THINKING=medium ASK_FEATURES=none` |
+| 2. All pages | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=none TOP_K=1000` |
+| 3. Keyword lines | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=keywords` |
+| 4. Role questions | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=jobfit` |
+| Round 1 | `EXTRACT_PROMPT=v1 ASK_FEATURES=keywords,jobfit` |
+| Round 2, final | none (these are the defaults) |
+
+For the held-out and the harder questions, use `--labels labels/heldout` or `--labels labels/hard`.
 
 ## Project layout
 
@@ -92,5 +95,5 @@ Set the variables, then run `eval`. Add `ASK_RUN=2` for the second run. Results 
 | `resume_intel/ask.py` | Answers and citation checking |
 | `resume_intel/evaluate.py` | Metrics |
 | `data/resumes/`, `data/sources.csv` | 35 synthetic resumes and where each one comes from |
-| `labels/` | Labels for 12 resumes and 25 questions |
+| `labels/` | Labels for 12 resumes and 25 questions, plus `heldout/` (12) and `hard/` (9) |
 | `experiments/` | Metrics of every experiment run |

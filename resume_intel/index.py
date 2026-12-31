@@ -118,8 +118,9 @@ def profile(resume: dict) -> str:
     def period(item):
         return f"{item['start_date'] or '?'} to {item['end_date'] or '?'}"
 
+    location = f" | location: {resume['location']}" if resume.get("location") else ""
     return "\n".join([
-        f"name: {resume['name']} | email: {resume['email']} | phone: {resume['phone']}",
+        f"name: {resume['name']} | email: {resume['email']} | phone: {resume['phone']}{location}",
         "experience: " + join(resume["experience"], lambda e: f"{e['title']} at {e['company']} ({period(e)})"),
         "education: " + join(resume["education"], lambda e: f"{e['degree']}, {e['institution']} "
                              f"({period(e)}{', GPA ' + e['gpa'] if e['gpa'] else ''})"),
@@ -201,6 +202,10 @@ class Index:
                             owners[word].add(resume_id)
         # a word that half of the resumes contain says nothing about who qualifies
         rare = {w for w, ids in owners.items() if len(ids) <= max(3, len(self.resumes) / 2)}
+        if "allwords" in config.ASK_FEATURES:
+            # "Python and Docker": for resumes with Docker, show the Python lines as well
+            matched = {i for i, _, _, found in lines if found & rare}
+            return [(i, page, line) for i, page, line, _ in lines if i in matched]
         return [(i, page, line) for i, page, line, found in lines if found & rare]
 
     def _bm25(self, question: str, k1: float = 1.5, b: float = 0.75) -> list[float]:
