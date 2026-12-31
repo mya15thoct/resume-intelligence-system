@@ -62,9 +62,24 @@ Optional, in `.env` or as environment variables. The experiments in the report u
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model for extraction and answers |
 | `RETRIEVAL` | `hybrid` | `hybrid`, `bm25` or `dense` |
 | `TOP_K` | `8` | Pages given to the model per question |
-| `ASK_THINKING` | model default | `minimal`, `low`, `medium` or `high` |
+| `ASK_THINKING` | `medium` | `minimal`, `low`, `medium`, `high`, or `default` for the model's own default |
+| `ASK_FEATURES` | `keywords,jobfit` | Extra steps when answering, or `none` |
 | `ASK_RUN` | empty | Any label. A new one repeats the answers without the cache |
 | `MAX_WORKERS` | `4` | Parallel requests |
+
+## Reproducing the experiments
+
+Set the variables, then run `eval`. Add `ASK_RUN=2` for the second run. Results are in `experiments/`.
+
+| Configuration in REPORT.md | Variables |
+|---|---|
+| Baseline | `ASK_THINKING=default ASK_FEATURES=none` |
+| 1 | `ASK_THINKING=medium ASK_FEATURES=none` |
+| 2 | `ASK_THINKING=default ASK_FEATURES=none TOP_K=1000` |
+| 3 | `ASK_THINKING=default ASK_FEATURES=keywords` |
+| 4 | `ASK_THINKING=default ASK_FEATURES=jobfit` |
+| Final | none (these are the defaults) |
+| Held-out questions | `python run.py eval --labels labels/heldout --output heldout.json` |
 
 ## Project layout
 

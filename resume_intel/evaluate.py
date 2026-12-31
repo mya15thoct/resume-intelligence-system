@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from . import config, llm
-from .ask import answer_all, question_vectors, read_questions
+from .ask import answer_all, question_vectors, read_questions, search_text
 from .documents import find_documents, load_pages
 from .index import Index, fold, run_index
 
@@ -26,10 +26,11 @@ ITEMS = {
 
 def run_eval(labels_dir: Path, output_path: Path) -> int:
     ie_path, qa_path = labels_dir / "ie_gold.json", labels_dir / "qa_gold.jsonl"
-    for path in (ie_path, qa_path):
-        if not path.is_file():
-            print(f"error: label file not found: {path}", file=sys.stderr)
-            return 2
+    if not qa_path.is_file():
+        print(f"error: label file not found: {qa_path}", file=sys.stderr)
+        return 2
+    if not ie_path.is_file():  # the held-out set has questions only
+        print(f"note: no {ie_path.name}, extraction is not scored", file=sys.stderr)
     config.AS_OF = EVAL_DATE
 
     index_path = config.CACHE_DIR / f"eval_index_{config.RETRIEVAL}.json"  # do not replace the user's own index
@@ -41,7 +42,7 @@ def run_eval(labels_dir: Path, output_path: Path) -> int:
 
     questions = read_questions(qa_path)
     vectors = question_vectors(index, questions)
-    rankings = [index.search(q["question"], v) for q, v in zip(questions, vectors)]
+    rankings = [index.search(search_text(index, q["question"]), v) for q, v in zip(questions, vectors)]
     answers, failed = answer_all(index, questions)
     if failed:
         print(f"error: {failed} questions failed, no metrics written", file=sys.stderr)
@@ -51,8 +52,10 @@ def run_eval(labels_dir: Path, output_path: Path) -> int:
         "settings": {"model": config.MODEL, "embedding_model": config.EMBED_MODEL,
                      "retrieval": config.RETRIEVAL, "top_k": config.TOP_K,
                      "ask_thinking": config.ASK_THINKING or "default", "run": config.ASK_RUN or "1",
+                     "ask_features": sorted(config.ASK_FEATURES - {"none"}),
                      "as_of": EVAL_DATE.isoformat()},
-        "extraction": score_extraction(json.loads(ie_path.read_text(encoding="utf-8")), index),
+        "extraction": (score_extraction(json.loads(ie_path.read_text(encoding="utf-8")), index)
+                       if ie_path.is_file() else None),
         "retrieval": score_retrieval(questions, rankings),
         "qa": score_answers(questions, answers, index),
         "usage": {"extract": _usage(extraction_usage), "ask": _usage(llm.used)},
@@ -60,7 +63,7 @@ def run_eval(labels_dir: Path, output_path: Path) -> int:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ie, qa = metrics["extraction"], metrics["qa"]
-    print(f"extraction F1 {ie['micro']['f1']} | recall@5 {metrics['retrieval']['recall@5']} "
+    print(f"extraction F1 {ie['micro']['f1'] if ie else 'n/a'} | recall@5 {metrics['retrieval']['recall@5']} "
           f"MRR {metrics['retrieval']['mrr']} | correct {qa['answer_correctness']} "
           f"citations {qa['citation_accuracy']} refusals {qa['correct_refusal_rate']} -> {output_path}")
     return 0
@@ -210,9 +213,9 @@ def _problem(question: dict, answer: dict, names: dict[str, str]) -> str | None:
         return "answered an unanswerable question" if answer["answerable"] else None
     if not answer["answerable"]:
         return "refused an answerable question"
-    text = fold(" ".join(answer["answer"].split()))
+    text = _answer_text(answer["answer"])
     for options in question.get("must_include", []):
-        if not any(fold(option) in text for option in options):
+        if not any(_answer_text(option) in text for option in options):
             return f"missing: {options[0]}"
     if "expected_candidates" in question:
         wanted = set(question["expected_candidates"])
@@ -224,13 +227,18 @@ def _problem(question: dict, answer: dict, names: dict[str, str]) -> str | None:
     return None
 
 
+def _answer_text(text: str) -> str:
+    """Folded, and with 3,53 (Vietnamese decimal comma) written as 3.53. 9,300 is not changed."""
+    return re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", fold(" ".join(text.split())))
+
+
 def _names_winner(text: str, question: dict) -> bool:
     """The conclusion must be about the winner: only the winner is named, or 'X has/is/started...'
     in a sentence where the winner comes first and the comparison word is present."""
     winner, loser = fold(question["winner"]), fold(question["loser"])
     if winner in text and loser not in text:
         return True
-    marks = r"higher|earlier|first|cao hon|som hon|lists|does not|no mention|not list"
+    marks = r"higher|lower|earlier|later|first|cao hon|thap hon|som hon|lists|does not|no mention|not list"
     for sentence in re.split(r"(?<=[.;!?])\s+|\n", text):
         if re.search(marks, sentence) and winner in sentence:
             if loser not in sentence or sentence.index(winner) < sentence.index(loser):

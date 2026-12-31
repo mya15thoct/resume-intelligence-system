@@ -14,7 +14,10 @@ EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "").strip() or "gemini-embedding-0
 # hybrid = BM25 + embeddings, or one of them alone
 RETRIEVAL = os.getenv("RETRIEVAL", "").strip().lower() or "hybrid"
 TOP_K = int(os.getenv("TOP_K", "").strip() or 8)  # pages given to the model per question
-ASK_THINKING = os.getenv("ASK_THINKING", "").strip().lower()  # minimal|low|medium|high, empty = model default
+# minimal|low|medium|high, or "default" for the model's own default
+ASK_THINKING = (os.getenv("ASK_THINKING", "").strip().lower() or "medium").replace("default", "")
+# Extra steps of ask: keywords = exact word search over all resumes, jobfit = handling of role questions
+ASK_FEATURES = set((os.getenv("ASK_FEATURES", "").strip() or "keywords,jobfit").lower().replace(",", " ").split())
 ASK_RUN = os.getenv("ASK_RUN", "").strip()  # any label; a new one repeats the answers without the cache
 MAX_WORKERS = max(1, int(os.getenv("MAX_WORKERS", "").strip() or 4))
 

@@ -17,6 +17,12 @@ from .llm import LLMError, embed
 INDEX_PATH = config.CACHE_DIR / "index.json"
 CHUNK_CHARS = 800
 RRF_K = 60
+COMMON_WORDS = set("""a about all an and any are as at been best between by can candidate candidates
+compare did do does ever for from give had has have he her his hold holds how in is it know knows list
+many me more most name of on or people person resume resumes she show than that the their them they
+this to used uses using was were what when where which who whom whose with work worked working would
+ai anh ban biet cac cho co cua da dang duoc gi hay ho khong la lam mot nao nguoi nhung o tai tim trong
+tu tung ung va ve vien voi""".split())
 
 
 def run_index(input_dir: Path, index_path: Path = INDEX_PATH) -> int:
@@ -180,6 +186,22 @@ class Index:
         # "Marcus" alone is enough when only one candidate has that name
         return {i for i, name in names.items()
                 if any(owners[w] == 1 and len(w) > 2 and w in capitalized for w in name)}
+
+    def keyword_lines(self, question: str) -> list[tuple[str, int, str]]:
+        """Every resume line that contains a distinctive word of the question."""
+        words = {w for w in tokens(question) if len(w) > 1 and w not in COMMON_WORDS}
+        lines, owners = [], defaultdict(set)
+        for resume_id, record in self.resumes.items():
+            for page, text in record["pages"].items():
+                for line in text.splitlines():
+                    found = words & set(tokens(line))
+                    if found:
+                        lines.append((resume_id, int(page), " ".join(line.split())[:300], found))
+                        for word in found:
+                            owners[word].add(resume_id)
+        # a word that half of the resumes contain says nothing about who qualifies
+        rare = {w for w, ids in owners.items() if len(ids) <= max(3, len(self.resumes) / 2)}
+        return [(i, page, line) for i, page, line, found in lines if found & rare]
 
     def _bm25(self, question: str, k1: float = 1.5, b: float = 0.75) -> list[float]:
         total = len(self.chunks)

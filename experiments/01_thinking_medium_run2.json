@@ -6,6 +6,7 @@
     "top_k": 8,
     "ask_thinking": "medium",
     "run": "2",
+    "ask_features": [],
     "as_of": "2026-12-31"
   },
   "extraction": {
@@ -182,7 +183,7 @@
   },
   "qa": {
     "questions": 25,
-    "answer_correctness": 0.8,
+    "answer_correctness": 0.85,
     "citation_accuracy": 1.0,
     "citation_recall": 0.8163,
     "correct_refusal_rate": 1.0,
@@ -190,7 +191,7 @@
     "correct_by_type": {
       "single": "9/9",
       "multi": "4/6",
-      "comparison": "3/4",
+      "comparison": "4/4",
       "job_fit": "0/1",
       "unanswerable": "5/5"
     },
@@ -408,8 +409,8 @@
       {
         "id": "q17",
         "type": "comparison",
-        "correct": false,
-        "problem": "missing: 3.53",
+        "correct": true,
+        "problem": null,
         "question": "Giữa Marcus Wong và Hakim Hakimi Rahman, ai có CGPA cao hơn?",
         "expected": "Marcus Wong có CGPA cao hơn: 3.53/4.00 so với 3.23/4.00 của Hakim Hakimi Rahman.",
         "answer": "Marcus Wong có CGPA là 3,53 / 4,00 và Hakim Hakimi Rahman có CGPA là 3,23 / 4,00. Do đó, Marcus Wong có CGPA cao hơn.",
