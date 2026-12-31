@@ -4,23 +4,22 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
+    "extract_prompt": "v1",
     "ask_thinking": "medium",
     "run": "1",
     "ask_features": [
-      "allwords",
       "jobfit",
-      "keywords",
-      "ranking",
-      "repair"
+      "keywords"
     ],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": null,
   "retrieval": {
     "questions": 9,
     "recall@1": 0.5899,
-    "recall@3": 0.8571,
-    "recall@5": 0.9206,
+    "recall@3": 0.8201,
+    "recall@5": 0.8836,
     "recall@10": 0.9841,
     "mrr": 0.9444,
     "by_type": {
@@ -35,8 +34,8 @@
       "multi": {
         "questions": 4,
         "recall@1": 0.2024,
-        "recall@3": 0.6786,
-        "recall@5": 0.8214,
+        "recall@3": 0.5952,
+        "recall@5": 0.7381,
         "recall@10": 0.9643,
         "mrr": 0.875
       },
@@ -104,7 +103,7 @@
         "problem": null,
         "question": "Which projects did Adrian Vale Mercer work on?",
         "expected": "EdgeSight, DemandPulse and ShiftLens.",
-        "answer": "Adrian Vale Mercer worked on three projects: EdgeSight — Surface Defect Inspection, DemandPulse — Store-Level Forecasting, and ShiftLens — Model Drift Monitor.",
+        "answer": "Adrian Vale Mercer worked on EdgeSight — Surface Defect Inspection, DemandPulse — Store-Level Forecasting, and ShiftLens — Model Drift Monitor.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -115,7 +114,7 @@
         "problem": null,
         "question": "Which candidates have worked at Tesla?",
         "expected": "John Robinson, Stephanie Wilson and Hector Cabrera.",
-        "answer": "John Robinson, Stephanie Wilson, and Hector cabrera have worked at Tesla.",
+        "answer": "John Robinson, Stephanie Wilson, and Hector Cabrera have worked at Tesla.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -124,9 +123,9 @@
         "type": "multi",
         "correct": true,
         "problem": null,
-        "question": "Who has experience with Kafka?",
+        "question": "Which candidates mention Kafka anywhere in their resume?",
         "expected": "Brandon Williams, Amber Anderson and Vũ Linh Duy.",
-        "answer": "Brandon Williams, Amber Anderson, and Vũ Linh Duy have experience with Kafka.",
+        "answer": "The candidates who mention Kafka in their resumes are Brandon Williams, Amber Anderson, and Vũ Linh Duy.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -137,7 +136,7 @@
         "problem": null,
         "question": "Những ứng viên nào biết FastAPI?",
         "expected": "Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
-        "answer": "Các ứng viên biết FastAPI gồm Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
+        "answer": "Các ứng viên biết FastAPI là Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
         "wrong_citations": [],
         "missing_citations": [
           [
@@ -153,7 +152,7 @@
         "problem": null,
         "question": "Which candidates have a Ph.D.?",
         "expected": "Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight and Hector Cabrera.",
-        "answer": "The candidates who have a Ph.D. are Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight, and Hector cabrera.",
+        "answer": "The candidates who have a Ph.D. are Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight, and Hector Cabrera.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -164,7 +163,7 @@
         "problem": null,
         "question": "Who has the higher CGPA, Siti Safiya Yusof or Arif Faris Salleh?",
         "expected": "Siti Safiya Yusof has the higher CGPA: 2.91, against 2.77 for Arif Faris Salleh.",
-        "answer": "Siti Safiya Yusof has a CGPA of 2.91 / 4.00 and Arif Faris Salleh has a CGPA of 2.77 / 4.00. Therefore, Siti Safiya Yusof has the higher CGPA.",
+        "answer": "Siti Safiya Yusof has a CGPA of 2.91/4.00 and Arif Faris Salleh has a CGPA of 2.77/4.00. Therefore, Siti Safiya Yusof has the higher CGPA.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -197,7 +196,7 @@
         "problem": null,
         "question": "Trần Quốc Bảo có những kỹ năng gì?",
         "expected": "There is no candidate with this name.",
-        "answer": "Thông tin về Trần Quốc Bảo không thể tìm thấy trong các hồ sơ.",
+        "answer": "Thông tin về kỹ năng của Trần Quốc Bảo không thể tìm thấy trong các sơ yếu lý lịch.",
         "wrong_citations": [],
         "missing_citations": []
       }
@@ -206,17 +205,17 @@
   "usage": {
     "extract": {
       "calls": 35,
-      "input_tokens": 71630,
-      "output_tokens": 32081,
-      "mean_seconds": 3.11,
-      "cost_usd_at_paid_price": 0.1017
+      "input_tokens": 68690,
+      "output_tokens": 31844,
+      "mean_seconds": 3.32,
+      "cost_usd_at_paid_price": 0.1002
     },
     "ask": {
       "calls": 12,
-      "input_tokens": 146026,
-      "output_tokens": 15908,
-      "mean_seconds": 4.53,
-      "cost_usd_at_paid_price": 0.0836
+      "input_tokens": 144887,
+      "output_tokens": 15730,
+      "mean_seconds": 5.54,
+      "cost_usd_at_paid_price": 0.0828
     }
   }
 }

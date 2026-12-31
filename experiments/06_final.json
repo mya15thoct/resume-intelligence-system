@@ -4,28 +4,36 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
-    "ask_thinking": "default",
-    "run": "2",
-    "ask_features": [],
+    "extract_prompt": "v2",
+    "ask_thinking": "medium",
+    "run": "1",
+    "ask_features": [
+      "allwords",
+      "jobfit",
+      "keywords",
+      "ranking",
+      "repair"
+    ],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": {
-    "resumes": 12,
+    "resumes": 13,
     "micro": {
-      "precision": 0.9915,
-      "recall": 0.9936,
-      "f1": 0.9926,
-      "tp": 467,
-      "fp": 4,
-      "fn": 3
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 505,
+      "fp": 0,
+      "fn": 0
     },
-    "macro_f1": 0.9698,
+    "macro_f1": 1.0,
     "by_field": {
       "name": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -33,7 +41,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -49,7 +57,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 229,
+        "tp": 241,
         "fp": 0,
         "fn": 0
       },
@@ -57,7 +65,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 58,
+        "tp": 63,
         "fp": 0,
         "fn": 0
       },
@@ -65,23 +73,23 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 116,
+        "tp": 124,
         "fp": 0,
         "fn": 0
       },
       "projects": {
-        "precision": 0.7333,
-        "recall": 0.7857,
-        "f1": 0.7586,
-        "tp": 11,
-        "fp": 4,
-        "fn": 3
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
       },
       "certifications": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 17,
+        "tp": 23,
         "fp": 0,
         "fn": 0
       }
@@ -96,56 +104,31 @@
         "fn": 0
       },
       "scanned_pdf": {
-        "precision": 0.9815,
-        "recall": 0.9815,
-        "f1": 0.9815,
-        "tp": 159,
-        "fp": 3,
-        "fn": 3
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 162,
+        "fp": 0,
+        "fn": 0
       },
       "text_pdf": {
-        "precision": 0.9931,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9965,
-        "tp": 143,
-        "fp": 1,
+        "f1": 1.0,
+        "tp": 178,
+        "fp": 0,
         "fn": 0
       }
     },
-    "errors": {
-      "cv_18": [
-        {
-          "field": "projects.name",
-          "expected": "Vector Search API",
-          "got": "Vector Search API (R, Go, Julia)"
-        },
-        {
-          "field": "projects.name",
-          "expected": "Resume Parser",
-          "got": "Resume Parser (R, Julia, MATLAB)"
-        },
-        {
-          "field": "projects.name",
-          "expected": "Feature Store",
-          "got": "Feature Store (Go, SQL, R)"
-        }
-      ],
-      "cv_20": [
-        {
-          "field": "projects.name",
-          "expected": null,
-          "got": "Kaggle Competition"
-        }
-      ]
-    }
+    "errors": {}
   },
   "retrieval": {
     "questions": 20,
     "recall@1": 0.5917,
     "recall@3": 0.8117,
-    "recall@5": 0.86,
+    "recall@5": 0.84,
     "recall@10": 0.915,
-    "mrr": 0.9262,
+    "mrr": 0.9292,
     "by_type": {
       "single": {
         "questions": 9,
@@ -159,7 +142,7 @@
         "questions": 6,
         "recall@1": 0.2222,
         "recall@3": 0.5389,
-        "recall@5": 0.7,
+        "recall@5": 0.6333,
         "recall@10": 0.8833,
         "mrr": 1.0
       },
@@ -177,23 +160,23 @@
         "recall@3": 0.0,
         "recall@5": 0.0,
         "recall@10": 0.0,
-        "mrr": 0.0244
+        "mrr": 0.0833
       }
     }
   },
   "qa": {
     "questions": 25,
-    "answer_correctness": 0.7,
-    "citation_accuracy": 0.9286,
-    "citation_recall": 0.7959,
-    "correct_refusal_rate": 0.8,
-    "wrong_refusal_rate": 0.05,
+    "answer_correctness": 0.95,
+    "citation_accuracy": 0.9796,
+    "citation_recall": 0.9796,
+    "correct_refusal_rate": 1.0,
+    "wrong_refusal_rate": 0.0,
     "correct_by_type": {
       "single": "9/9",
-      "multi": "2/6",
-      "comparison": "3/4",
+      "multi": "6/6",
+      "comparison": "4/4",
       "job_fit": "0/1",
-      "unanswerable": "4/5"
+      "unanswerable": "5/5"
     },
     "details": [
       {
@@ -214,7 +197,7 @@
         "problem": null,
         "question": "Đặng Gia Khôi thực tập ở công ty nào?",
         "expected": "Công ty TNHH Mầm Quang AI.",
-        "answer": "Đặng Gia Khôi thực tập ở Công ty TNHH Mầm Quang AI.",
+        "answer": "Đặng Gia Khôi đã thực tập ở Công ty TNHH Mầm Quang AI.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -236,7 +219,7 @@
         "problem": null,
         "question": "In Adrian Vale Mercer's EdgeSight project, what was the inference service packaged with?",
         "expected": "Docker.",
-        "answer": "In Adrian Vale Mercer's EdgeSight project, the inference service was packaged in Docker.",
+        "answer": "In Adrian Vale Mercer's EdgeSight project, the inference service was packaged with Docker using pinned package versions.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -258,7 +241,7 @@
         "problem": null,
         "question": "What is Meagan Johnston's current job and employer?",
         "expected": "Release Engineer at Microsoft.",
-        "answer": "Meagan Johnston is currently a Release Engineer at Microsoft.",
+        "answer": "Meagan Johnston's current job is Release Engineer at Microsoft.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -298,35 +281,13 @@
       {
         "id": "q10",
         "type": "multi",
-        "correct": false,
-        "problem": "extra candidates: ['cv_04', 'cv_05', 'cv_31'], missing: ['cv_32', 'cv_34']",
+        "correct": true,
+        "problem": null,
         "question": "Which candidates know Docker?",
         "expected": "Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "The candidates who know Docker are Rachel Harris, Marcus Wong, Meagan Johnston, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Hakim Hakimi Rahman, Adrian Vail Mercer, Arif Faris Salleh, and Đặng Gia Khôi.",
-        "wrong_citations": [
-          [
-            "cv_04",
-            1
-          ],
-          [
-            "cv_05",
-            1
-          ]
-        ],
-        "missing_citations": [
-          [
-            "cv_32",
-            1
-          ],
-          [
-            "cv_34",
-            2
-          ],
-          [
-            "cv_35",
-            1
-          ]
-        ]
+        "answer": "The candidates who know Docker are Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer, and Adrian Vail Mercer.",
+        "wrong_citations": [],
+        "missing_citations": []
       },
       {
         "id": "q11",
@@ -335,7 +296,7 @@
         "problem": null,
         "question": "Which candidates have worked at Microsoft?",
         "expected": "Meagan Johnston, Brandon Williams and Brittany Barber.",
-        "answer": "The candidates who have worked at Microsoft are Meagan Johnston, Brandon Williams, and Brittany Barber.",
+        "answer": "Meagan Johnston, Brandon Williams, and Brittany Barber have worked at Microsoft.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -346,74 +307,42 @@
         "problem": null,
         "question": "Who holds an AWS certification?",
         "expected": "Zachary Fuentes, Stephanie Thomas and Brittany Barber.",
-        "answer": "The candidates who hold an AWS certification are Stephanie Thomas, Brittany Barber, and Zachary Fuentes.",
+        "answer": "Zachary Fuentes, Stephanie Thomas, and Brittany Barber hold an AWS certification.",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q13",
         "type": "multi",
-        "correct": false,
-        "problem": "extra candidates: ['cv_20', 'cv_31'], missing: ['cv_18', 'cv_28']",
-        "question": "Which candidates have used LightGBM?",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates mention LightGBM anywhere in their resume?",
         "expected": "Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector Cabrera and Adrian Vale Mercer.",
-        "answer": "Valerie Robinson, Brittany Barber, Elizabeth Cooper, Nancy Franco, Adrian Vale Mercer, and Đặng Gia Khôi have used LightGBM.",
-        "wrong_citations": [
-          [
-            "cv_20",
-            1
-          ]
-        ],
-        "missing_citations": [
-          [
-            "cv_18",
-            1
-          ],
-          [
-            "cv_28",
-            1
-          ]
-        ]
+        "answer": "LightGBM is mentioned by Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector cabrera, and Adrian Vale Mercer.",
+        "wrong_citations": [],
+        "missing_citations": []
       },
       {
         "id": "q14",
         "type": "multi",
-        "correct": false,
-        "problem": "extra candidates: ['cv_28'], missing: ['cv_10', 'cv_20']",
+        "correct": true,
+        "problem": null,
         "question": "Những ứng viên nào từng học tại ETH Zurich?",
         "expected": "Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
-        "answer": "Các ứng viên từng học tại ETH Zurich là Zachary Fuentes, Ashley Cummings, Nancy Franco và Hector Cabrera.",
+        "answer": "Các ứng viên từng học tại ETH Zurich là Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
         "wrong_citations": [],
-        "missing_citations": [
-          [
-            "cv_10",
-            1
-          ],
-          [
-            "cv_20",
-            1
-          ]
-        ]
+        "missing_citations": []
       },
       {
         "id": "q15",
         "type": "multi",
-        "correct": false,
-        "problem": "extra candidates: [], missing: ['cv_31', 'cv_32']",
+        "correct": true,
+        "problem": null,
         "question": "Which candidates are based in Vietnam?",
         "expected": "Đặng Gia Khôi, Vũ Linh Duy, Nora Elin Wexley, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "Adrian Vale Mercer, Adrian Vail Mercer, and Nora Elin Wexley are based in Vietnam.",
+        "answer": "The candidates based in Vietnam are Đặng Gia Khôi, Vũ Linh Duy, Nora Elin Wexley, Adrian Vale Mercer, and Adrian Vail Mercer.",
         "wrong_citations": [],
-        "missing_citations": [
-          [
-            "cv_31",
-            1
-          ],
-          [
-            "cv_32",
-            1
-          ]
-        ]
+        "missing_citations": []
       },
       {
         "id": "q16",
@@ -422,7 +351,7 @@
         "problem": null,
         "question": "Who has the higher GPA, Adrian Vale Mercer or Adrian Vail Mercer?",
         "expected": "Adrian Vale Mercer has the higher GPA: 3.68/4.00, against 3.47/4.00 for Adrian Vail Mercer.",
-        "answer": "Adrian Vale Mercer has the higher GPA with 3.68 compared to Adrian Vail Mercer's 3.47.",
+        "answer": "Adrian Vale Mercer has the higher GPA with 3.68/4.00, compared to 3.47/4.00 for Adrian Vail Mercer.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -433,18 +362,18 @@
         "problem": null,
         "question": "Giữa Marcus Wong và Hakim Hakimi Rahman, ai có CGPA cao hơn?",
         "expected": "Marcus Wong có CGPA cao hơn: 3.53/4.00 so với 3.23/4.00 của Hakim Hakimi Rahman.",
-        "answer": "Marcus Wong có CGPA cao hơn với 3.53/4.00, trong khi Hakim Hakimi Rahman có CGPA là 3.23/4.00.",
+        "answer": "Marcus Wong có CGPA là 3.53/4.00 và Hakim Hakimi Rahman có CGPA là 3.23/4.00. Do đó, Marcus Wong có CGPA cao hơn.",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q18",
         "type": "comparison",
-        "correct": false,
-        "problem": "missing: 2013",
-        "question": "Who started their first listed job earlier, Stephanie Thomas or Brittany Barber?",
+        "correct": true,
+        "problem": null,
+        "question": "Who began working earlier, Stephanie Thomas or Brittany Barber? Use the earliest start date in each employment history.",
         "expected": "Stephanie Thomas started earlier: 2013-07, against 2018-05 for Brittany Barber.",
-        "answer": "Stephanie Thomas started her first listed job earlier than Brittany Barber.",
+        "answer": "Stephanie Thomas's earliest start date is 2013-07 at ResumeAI, and Brittany Barber's earliest start date is 2018-05 at TechFlow AI. Therefore, Stephanie Thomas began working earlier.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -455,7 +384,7 @@
         "problem": null,
         "question": "Between Amber Anderson and Brandon Williams, who lists Kubernetes as a skill?",
         "expected": "Brandon Williams.",
-        "answer": "Brandon Williams lists Kubernetes as a skill.",
+        "answer": "Brandon Williams lists Kubernetes as a skill, whereas Amber Anderson does not.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -463,11 +392,16 @@
         "id": "q20",
         "type": "job_fit",
         "correct": false,
-        "problem": "refused an answerable question",
+        "problem": "missing or denied: Đặng Gia Khôi",
         "question": "Which candidate is the best fit for the role in the job description?",
         "expected": "Đặng Gia Khôi: a final-year student in Ho Chi Minh City looking for an AI internship, with Python, PyTorch, FastAPI and a computer vision internship.",
-        "answer": "I cannot find this information in the resumes.",
-        "wrong_citations": [],
+        "answer": "Adrian Vail Mercer is the best fit for the AI Engineer Intern role as he is based in Vietnam, graduated with a BSc in Artificial Intelligence within the past 12 months, and possesses strong Python and PyTorch skills.",
+        "wrong_citations": [
+          [
+            "cv_35",
+            1
+          ]
+        ],
         "missing_citations": [
           [
             "cv_31",
@@ -482,7 +416,7 @@
         "problem": null,
         "question": "Mức lương hiện tại của Đặng Gia Khôi là bao nhiêu?",
         "expected": "The resume does not state a salary.",
-        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không có trong các hồ sơ ứng viên.",
+        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không thể tìm thấy trong hồ sơ.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -493,7 +427,7 @@
         "problem": null,
         "question": "What is Nora Elin Wexley's phone number?",
         "expected": "The resume has no phone number.",
-        "answer": "Nora Elin Wexley's phone number cannot be found in the resumes.",
+        "answer": "The phone number of Nora Elin Wexley cannot be found in the resumes.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -504,7 +438,7 @@
         "problem": null,
         "question": "Which university did Nguyễn Minh Anh attend?",
         "expected": "There is no candidate with this name.",
-        "answer": "The information about which university Nguyễn Minh Anh attended cannot be found in the resumes.",
+        "answer": "The information cannot be found in the resumes.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -515,24 +449,19 @@
         "problem": null,
         "question": "What was Meagan Johnston's GPA at UT Austin?",
         "expected": "The resume does not state a GPA.",
-        "answer": "The provided resume pages do not state Meagan Johnston's GPA at UT Austin.",
+        "answer": "The information cannot be found in the resumes.",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q25",
         "type": "unanswerable",
-        "correct": false,
-        "problem": "answered an unanswerable question",
+        "correct": true,
+        "problem": null,
         "question": "In which year did Ashley Cummings graduate from ETH Zurich?",
         "expected": "The resume gives no graduation year.",
-        "answer": "Ashley Cummings graduated with a Ph.D. in Software Engineering from ETH Zurich.",
-        "wrong_citations": [
-          [
-            "cv_09",
-            1
-          ]
-        ],
+        "answer": "The resumes do not state the year Ashley Cummings graduated from ETH Zurich.",
+        "wrong_citations": [],
         "missing_citations": []
       }
     ]
@@ -540,17 +469,17 @@
   "usage": {
     "extract": {
       "calls": 35,
-      "input_tokens": 68690,
-      "output_tokens": 31844,
-      "mean_seconds": 3.32,
-      "cost_usd_at_paid_price": 0.1002
+      "input_tokens": 71630,
+      "output_tokens": 32081,
+      "mean_seconds": 3.11,
+      "cost_usd_at_paid_price": 0.1017
     },
     "ask": {
-      "calls": 26,
-      "input_tokens": 301464,
-      "output_tokens": 4412,
-      "mean_seconds": 3.17,
-      "cost_usd_at_paid_price": 0.1015
+      "calls": 25,
+      "input_tokens": 302278,
+      "output_tokens": 38362,
+      "mean_seconds": 6.37,
+      "cost_usd_at_paid_price": 0.1866
     }
   }
 }

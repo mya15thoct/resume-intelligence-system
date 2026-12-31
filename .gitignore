@@ -6,4 +6,4 @@ __pycache__/
 *.pyc
 
 # Local page for checking labels, generated from ie_gold.json
-labels/ie_review.html
+labels/ie_review*.html

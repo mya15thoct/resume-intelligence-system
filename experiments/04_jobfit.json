@@ -4,6 +4,7 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
+    "extract_prompt": "v1",
     "ask_thinking": "default",
     "run": "1",
     "ask_features": [
@@ -11,23 +12,24 @@
     ],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": {
-    "resumes": 12,
+    "resumes": 13,
     "micro": {
-      "precision": 0.9915,
-      "recall": 0.9936,
-      "f1": 0.9926,
-      "tp": 467,
+      "precision": 0.9921,
+      "recall": 0.9941,
+      "f1": 0.9931,
+      "tp": 502,
       "fp": 4,
       "fn": 3
     },
-    "macro_f1": 0.9698,
+    "macro_f1": 0.9735,
     "by_field": {
       "name": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -35,7 +37,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -51,7 +53,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 229,
+        "tp": 241,
         "fp": 0,
         "fn": 0
       },
@@ -59,7 +61,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 58,
+        "tp": 63,
         "fp": 0,
         "fn": 0
       },
@@ -67,15 +69,15 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 116,
+        "tp": 124,
         "fp": 0,
         "fn": 0
       },
       "projects": {
-        "precision": 0.7333,
-        "recall": 0.7857,
-        "f1": 0.7586,
-        "tp": 11,
+        "precision": 0.7647,
+        "recall": 0.8125,
+        "f1": 0.7879,
+        "tp": 13,
         "fp": 4,
         "fn": 3
       },
@@ -83,7 +85,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 17,
+        "tp": 23,
         "fp": 0,
         "fn": 0
       }
@@ -106,10 +108,10 @@
         "fn": 3
       },
       "text_pdf": {
-        "precision": 0.9931,
+        "precision": 0.9944,
         "recall": 1.0,
-        "f1": 0.9965,
-        "tp": 143,
+        "f1": 0.9972,
+        "tp": 178,
         "fp": 1,
         "fn": 0
       }
@@ -145,9 +147,9 @@
     "questions": 20,
     "recall@1": 0.5917,
     "recall@3": 0.8117,
-    "recall@5": 0.86,
-    "recall@10": 0.965,
-    "mrr": 0.9306,
+    "recall@5": 0.8517,
+    "recall@10": 0.915,
+    "mrr": 0.9288,
     "by_type": {
       "single": {
         "questions": 9,
@@ -161,7 +163,7 @@
         "questions": 6,
         "recall@1": 0.2222,
         "recall@3": 0.5389,
-        "recall@5": 0.7,
+        "recall@5": 0.6722,
         "recall@10": 0.8833,
         "mrr": 1.0
       },
@@ -178,22 +180,22 @@
         "recall@1": 0.0,
         "recall@3": 0.0,
         "recall@5": 0.0,
-        "recall@10": 1.0,
-        "mrr": 0.1111
+        "recall@10": 0.0,
+        "mrr": 0.0769
       }
     }
   },
   "qa": {
     "questions": 25,
-    "answer_correctness": 0.7,
-    "citation_accuracy": 0.9286,
-    "citation_recall": 0.7959,
+    "answer_correctness": 0.75,
+    "citation_accuracy": 0.9348,
+    "citation_recall": 0.8776,
     "correct_refusal_rate": 0.8,
     "wrong_refusal_rate": 0.0,
     "correct_by_type": {
       "single": "9/9",
       "multi": "2/6",
-      "comparison": "3/4",
+      "comparison": "4/4",
       "job_fit": "0/1",
       "unanswerable": "4/5"
     },
@@ -216,7 +218,7 @@
         "problem": null,
         "question": "Đặng Gia Khôi thực tập ở công ty nào?",
         "expected": "Công ty TNHH Mầm Quang AI.",
-        "answer": "Đặng Gia Khôi thực tập ở Công ty TNHH Mầm Quang AI.",
+        "answer": "Đặng Gia Khôi từng thực tập tại Công ty TNHH Mầm Quang AI.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -227,7 +229,7 @@
         "problem": null,
         "question": "What AWS certification does Stephanie Thomas have, and from which year?",
         "expected": "AWS Certified Machine Learning, 2025.",
-        "answer": "Stephanie Thomas holds the AWS Certified Machine Learning certification, obtained in 2025.",
+        "answer": "Stephanie Thomas has the AWS Certified Machine Learning certification, obtained in 2025.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -238,7 +240,7 @@
         "problem": null,
         "question": "In Adrian Vale Mercer's EdgeSight project, what was the inference service packaged with?",
         "expected": "Docker.",
-        "answer": "In Adrian Vale Mercer's EdgeSight project, the inference service was packaged with FastAPI and Docker.",
+        "answer": "Adrian Vale Mercer's EdgeSight inference service was packaged in Docker.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -249,7 +251,7 @@
         "problem": null,
         "question": "List the projects of Zachary Fuentes.",
         "expected": "AutoScale Monitor, SmartCache and DataPipe CLI.",
-        "answer": "Zachary Fuentes has the following projects: AutoScale Monitor, SmartCache, and DataPipe CLI.",
+        "answer": "The projects of Zachary Fuentes are AutoScale Monitor, SmartCache, and DataPipe CLI.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -293,7 +295,7 @@
         "problem": null,
         "question": "What salary does Hakim Hakimi Rahman expect?",
         "expected": "RM 9,300 per month.",
-        "answer": "Hakim Hakimi Rahman expects a salary of RM 9,300 per month.",
+        "answer": "Hakim Hakimi Rahman expects RM 9,300 per month.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -301,10 +303,10 @@
         "id": "q10",
         "type": "multi",
         "correct": false,
-        "problem": "extra candidates: ['cv_05', 'cv_06'], missing: ['cv_19', 'cv_32', 'cv_34', 'cv_35']",
+        "problem": "extra candidates: ['cv_05', 'cv_06', 'cv_31'], missing: ['cv_34']",
         "question": "Which candidates know Docker?",
         "expected": "Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "The candidates who know Docker are Rachel Harris, Meagan Johnston, Caitlin Skinner, Brandon Williams, Patricia Johnson, Siti Safiya Yusof, Daniel Ross, and Hakim Hakimi Rahman.",
+        "answer": "The candidates who know Docker are Rachel Harris, Caitlin Skinner, Meagan Johnston, Brandon Williams, Patricia Johnson, Siti Safiya Yusof, Daniel Ross, Hakim Hakimi Rahman, Arif Faris Salleh, Đặng Gia Khôi, Vũ Linh Duy, and Adrian Vail Mercer.",
         "wrong_citations": [
           [
             "cv_05",
@@ -317,20 +319,8 @@
         ],
         "missing_citations": [
           [
-            "cv_19",
-            1
-          ],
-          [
-            "cv_32",
-            1
-          ],
-          [
             "cv_34",
             2
-          ],
-          [
-            "cv_35",
-            1
           ]
         ]
       },
@@ -341,7 +331,7 @@
         "problem": null,
         "question": "Which candidates have worked at Microsoft?",
         "expected": "Meagan Johnston, Brandon Williams and Brittany Barber.",
-        "answer": "The candidates who have worked at Microsoft are Meagan Johnston, Brandon Williams, and Brittany Barber.",
+        "answer": "The candidates who have worked at Microsoft are Brittany Barber, Meagan Johnston, and Brandon Williams.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -352,7 +342,7 @@
         "problem": null,
         "question": "Who holds an AWS certification?",
         "expected": "Zachary Fuentes, Stephanie Thomas and Brittany Barber.",
-        "answer": "The candidates who hold an AWS certification are Stephanie Thomas, Brittany Barber, and Zachary Fuentes.",
+        "answer": "The candidates who hold an AWS certification are Brittany Barber, Thomas Stephanie, and Zachary Fuentes.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -361,9 +351,9 @@
         "type": "multi",
         "correct": false,
         "problem": "extra candidates: [], missing: ['cv_28']",
-        "question": "Which candidates have used LightGBM?",
+        "question": "Which candidates mention LightGBM anywhere in their resume?",
         "expected": "Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector Cabrera and Adrian Vale Mercer.",
-        "answer": "The candidates who have used LightGBM are Stephanie Thomas, Adrian Vale Mercer, Valerie Robinson, Elizabeth Cooper, and Nancy Franco.",
+        "answer": "The candidates who mention LightGBM anywhere in their resume are Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, and Adrian Vale Mercer.",
         "wrong_citations": [],
         "missing_citations": [
           [
@@ -376,14 +366,14 @@
         "id": "q14",
         "type": "multi",
         "correct": false,
-        "problem": "extra candidates: [], missing: ['cv_10']",
+        "problem": "extra candidates: [], missing: ['cv_20']",
         "question": "Những ứng viên nào từng học tại ETH Zurich?",
         "expected": "Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
-        "answer": "Các ứng viên từng học tại ETH Zurich là Ashley Cummings, Zachary Fuentes, Nancy Franco và Brittany Barber.",
+        "answer": "Các ứng viên từng học tại ETH Zurich là Zachary Fuentes, Valerie Robinson, Ashley Cummings và Nancy Franco.",
         "wrong_citations": [],
         "missing_citations": [
           [
-            "cv_10",
+            "cv_20",
             1
           ]
         ]
@@ -392,10 +382,10 @@
         "id": "q15",
         "type": "multi",
         "correct": false,
-        "problem": "extra candidates: [], missing: ['cv_31', 'cv_32', 'cv_33']",
+        "problem": "extra candidates: [], missing: ['cv_31', 'cv_32']",
         "question": "Which candidates are based in Vietnam?",
         "expected": "Đặng Gia Khôi, Vũ Linh Duy, Nora Elin Wexley, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "Adrian Vale Mercer and Adrian Vail Mercer are based in Vietnam.",
+        "answer": "Adrian Vale Mercer, Adrian Vail Mercer, and Nora Elin Wexley are based in Vietnam.",
         "wrong_citations": [],
         "missing_citations": [
           [
@@ -404,10 +394,6 @@
           ],
           [
             "cv_32",
-            1
-          ],
-          [
-            "cv_33",
             1
           ]
         ]
@@ -419,7 +405,7 @@
         "problem": null,
         "question": "Who has the higher GPA, Adrian Vale Mercer or Adrian Vail Mercer?",
         "expected": "Adrian Vale Mercer has the higher GPA: 3.68/4.00, against 3.47/4.00 for Adrian Vail Mercer.",
-        "answer": "Adrian Vale Mercer has the higher GPA with 3.68 compared to Adrian Vail Mercer's 3.47.",
+        "answer": "Adrian Vale Mercer has the higher GPA with 3.68, compared to Adrian Vail Mercer with 3.47.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -430,18 +416,18 @@
         "problem": null,
         "question": "Giữa Marcus Wong và Hakim Hakimi Rahman, ai có CGPA cao hơn?",
         "expected": "Marcus Wong có CGPA cao hơn: 3.53/4.00 so với 3.23/4.00 của Hakim Hakimi Rahman.",
-        "answer": "Marcus Wong có CGPA cao hơn Hakim Hakimi Rahman (3.53 so với 3.23).",
+        "answer": "Marcus Wong has a higher CGPA (3.53) than Hakim Hakimi Rahman (3.23).",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q18",
         "type": "comparison",
-        "correct": false,
-        "problem": "missing: 2013",
-        "question": "Who started their first listed job earlier, Stephanie Thomas or Brittany Barber?",
+        "correct": true,
+        "problem": null,
+        "question": "Who began working earlier, Stephanie Thomas or Brittany Barber? Use the earliest start date in each employment history.",
         "expected": "Stephanie Thomas started earlier: 2013-07, against 2018-05 for Brittany Barber.",
-        "answer": "Stephanie Thomas started her first listed job earlier than Brittany Barber.",
+        "answer": "Stephanie Thomas began working earlier, with her earliest employment starting on July 2013, compared to Brittany Barber, whose earliest employment began on May 2018.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -452,7 +438,7 @@
         "problem": null,
         "question": "Between Amber Anderson and Brandon Williams, who lists Kubernetes as a skill?",
         "expected": "Brandon Williams.",
-        "answer": "Brandon Williams lists Kubernetes as a skill.",
+        "answer": "Brandon Williams lists Kubernetes as a skill, while Amber Anderson does not.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -460,10 +446,10 @@
         "id": "q20",
         "type": "job_fit",
         "correct": false,
-        "problem": "missing: Đặng Gia Khôi",
+        "problem": "missing or denied: Đặng Gia Khôi",
         "question": "Which candidate is the best fit for the role in the job description?",
         "expected": "Đặng Gia Khôi: a final-year student in Ho Chi Minh City looking for an AI internship, with Python, PyTorch, FastAPI and a computer vision internship.",
-        "answer": "Adrian Vail Mercer is the best fit for the AI Engineer Intern role because he is a recent graduate (BSc in Artificial Intelligence from Foxglade University of Engineering, graduated in June 2026), is based in Da Nang, Vietnam, has good Python skills, and has hands-on deep learning experience with PyTorch and Transformers through internships and projects.",
+        "answer": "Adrian Vail Mercer is the best fit for the AI Engineer Intern role because they recently graduated with a BSc in Artificial Intelligence in June 2026, demonstrating strong Python and PyTorch skills through projects and internships, and are currently based in Da Nang, Vietnam.",
         "wrong_citations": [
           [
             "cv_35",
@@ -484,7 +470,7 @@
         "problem": null,
         "question": "Mức lương hiện tại của Đặng Gia Khôi là bao nhiêu?",
         "expected": "The resume does not state a salary.",
-        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không có trong các hồ sơ ứng viên.",
+        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không có trong hồ sơ ứng viên.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -506,7 +492,7 @@
         "problem": null,
         "question": "Which university did Nguyễn Minh Anh attend?",
         "expected": "There is no candidate with this name.",
-        "answer": "The information about Nguyễn Minh Anh cannot be found in the resumes.",
+        "answer": "The information cannot be found in the resumes.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -528,7 +514,7 @@
         "problem": "answered an unanswerable question",
         "question": "In which year did Ashley Cummings graduate from ETH Zurich?",
         "expected": "The resume gives no graduation year.",
-        "answer": "Ashley Cummings graduated with a Ph.D. in Software Engineering from ETH Zurich in an unspecified year (the graduation year is not stated on the resume).",
+        "answer": "Ashley Cummings did not graduate with a degree from ETH Zurich; the resume lists ETH Zurich under education without a graduation year.",
         "wrong_citations": [
           [
             "cv_09",
@@ -549,10 +535,10 @@
     },
     "ask": {
       "calls": 25,
-      "input_tokens": 290684,
-      "output_tokens": 3648,
-      "mean_seconds": 1.36,
-      "cost_usd_at_paid_price": 0.0963
+      "input_tokens": 294388,
+      "output_tokens": 3695,
+      "mean_seconds": 2.11,
+      "cost_usd_at_paid_price": 0.0976
     }
   }
 }

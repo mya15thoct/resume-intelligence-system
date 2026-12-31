@@ -1,5 +1,6 @@
 """Resume file -> structured JSON that is valid against resume.schema.json."""
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -103,11 +104,18 @@ def _extract_to_file(resume_id: str, path: Path, output_dir: Path) -> bool:
 
     _write_json(output_dir / f"{resume_id}.json", resume)
     if ok:  # page texts are what 'index' searches and what quotes are checked against
-        page_file = config.CACHE_DIR / "pages" / f"{resume_id}.json"
+        page_file = pages_path(resume_id, resume)
         page_file.parent.mkdir(parents=True, exist_ok=True)
         _write_json(page_file, {"resume_id": resume_id, "source": path.name,
                                 "pages": [{"page": n, "text": t} for n, t in texts.items()]})
     return ok
+
+
+def pages_path(resume_id: str, resume: dict) -> Path:
+    """Where the page texts of an extracted JSON are kept. The name depends on the content, so that
+    two sets of resumes with the same file names are not mixed up."""
+    content = json.dumps(resume, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return config.CACHE_DIR / "pages" / f"{resume_id}_{hashlib.sha256(content).hexdigest()[:16]}.json"
 
 
 def extract_resume(pages: list[Page]) -> tuple[dict, dict[int, str]]:

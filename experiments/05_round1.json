@@ -4,34 +4,33 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
+    "extract_prompt": "v1",
     "ask_thinking": "medium",
     "run": "1",
     "ask_features": [
-      "allwords",
       "jobfit",
-      "keywords",
-      "ranking",
-      "repair"
+      "keywords"
     ],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": {
-    "resumes": 12,
+    "resumes": 13,
     "micro": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "tp": 470,
-      "fp": 0,
-      "fn": 0
+      "precision": 0.9921,
+      "recall": 0.9941,
+      "f1": 0.9931,
+      "tp": 502,
+      "fp": 4,
+      "fn": 3
     },
-    "macro_f1": 1.0,
+    "macro_f1": 0.9735,
     "by_field": {
       "name": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -39,7 +38,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 12,
+        "tp": 13,
         "fp": 0,
         "fn": 0
       },
@@ -55,7 +54,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 229,
+        "tp": 241,
         "fp": 0,
         "fn": 0
       },
@@ -63,7 +62,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 58,
+        "tp": 63,
         "fp": 0,
         "fn": 0
       },
@@ -71,23 +70,23 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 116,
+        "tp": 124,
         "fp": 0,
         "fn": 0
       },
       "projects": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 14,
-        "fp": 0,
-        "fn": 0
+        "precision": 0.7647,
+        "recall": 0.8125,
+        "f1": 0.7879,
+        "tp": 13,
+        "fp": 4,
+        "fn": 3
       },
       "certifications": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 17,
+        "tp": 23,
         "fp": 0,
         "fn": 0
       }
@@ -102,31 +101,56 @@
         "fn": 0
       },
       "scanned_pdf": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 162,
-        "fp": 0,
-        "fn": 0
+        "precision": 0.9815,
+        "recall": 0.9815,
+        "f1": 0.9815,
+        "tp": 159,
+        "fp": 3,
+        "fn": 3
       },
       "text_pdf": {
-        "precision": 1.0,
+        "precision": 0.9944,
         "recall": 1.0,
-        "f1": 1.0,
-        "tp": 143,
-        "fp": 0,
+        "f1": 0.9972,
+        "tp": 178,
+        "fp": 1,
         "fn": 0
       }
     },
-    "errors": {}
+    "errors": {
+      "cv_18": [
+        {
+          "field": "projects.name",
+          "expected": "Vector Search API",
+          "got": "Vector Search API (R, Go, Julia)"
+        },
+        {
+          "field": "projects.name",
+          "expected": "Resume Parser",
+          "got": "Resume Parser (R, Julia, MATLAB)"
+        },
+        {
+          "field": "projects.name",
+          "expected": "Feature Store",
+          "got": "Feature Store (Go, SQL, R)"
+        }
+      ],
+      "cv_20": [
+        {
+          "field": "projects.name",
+          "expected": null,
+          "got": "Kaggle Competition"
+        }
+      ]
+    }
   },
   "retrieval": {
     "questions": 20,
     "recall@1": 0.5917,
     "recall@3": 0.8117,
-    "recall@5": 0.8483,
-    "recall@10": 0.965,
-    "mrr": 0.9306,
+    "recall@5": 0.8517,
+    "recall@10": 0.915,
+    "mrr": 0.9288,
     "by_type": {
       "single": {
         "questions": 9,
@@ -140,7 +164,7 @@
         "questions": 6,
         "recall@1": 0.2222,
         "recall@3": 0.5389,
-        "recall@5": 0.6611,
+        "recall@5": 0.6722,
         "recall@10": 0.8833,
         "mrr": 1.0
       },
@@ -157,21 +181,21 @@
         "recall@1": 0.0,
         "recall@3": 0.0,
         "recall@5": 0.0,
-        "recall@10": 1.0,
-        "mrr": 0.1111
+        "recall@10": 0.0,
+        "mrr": 0.0769
       }
     }
   },
   "qa": {
     "questions": 25,
-    "answer_correctness": 0.95,
-    "citation_accuracy": 0.96,
-    "citation_recall": 0.9796,
+    "answer_correctness": 0.9,
+    "citation_accuracy": 0.9787,
+    "citation_recall": 0.9388,
     "correct_refusal_rate": 1.0,
     "wrong_refusal_rate": 0.0,
     "correct_by_type": {
       "single": "9/9",
-      "multi": "6/6",
+      "multi": "5/6",
       "comparison": "4/4",
       "job_fit": "0/1",
       "unanswerable": "5/5"
@@ -195,7 +219,7 @@
         "problem": null,
         "question": "Đặng Gia Khôi thực tập ở công ty nào?",
         "expected": "Công ty TNHH Mầm Quang AI.",
-        "answer": "Đặng Gia Khôi thực tập tại Công ty TNHH Mầm Quang AI.",
+        "answer": "Đặng Gia Khôi đã thực tập tại Công ty TNHH Mầm Quang AI.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -206,7 +230,7 @@
         "problem": null,
         "question": "What AWS certification does Stephanie Thomas have, and from which year?",
         "expected": "AWS Certified Machine Learning, 2025.",
-        "answer": "Stephanie Thomas has the AWS Certified Machine Learning certification, obtained in 2025.",
+        "answer": "Stephanie Thomas has the AWS Certified Machine Learning certification from 2025.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -239,7 +263,7 @@
         "problem": null,
         "question": "What is Meagan Johnston's current job and employer?",
         "expected": "Release Engineer at Microsoft.",
-        "answer": "Meagan Johnston's current job is Release Engineer at Microsoft.",
+        "answer": "Meagan Johnston is currently working as a Release Engineer at Microsoft.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -283,7 +307,7 @@
         "problem": null,
         "question": "Which candidates know Docker?",
         "expected": "Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "The candidates who know Docker are Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer, and Adrian Vail Mercer.",
+        "answer": "Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer, and Adrian Vail Mercer know Docker.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -294,7 +318,7 @@
         "problem": null,
         "question": "Which candidates have worked at Microsoft?",
         "expected": "Meagan Johnston, Brandon Williams and Brittany Barber.",
-        "answer": "The candidates who have worked at Microsoft are Meagan Johnston, Brandon Williams, and Brittany Barber.",
+        "answer": "Meagan Johnston, Brandon Williams, and Brittany Barber have worked at Microsoft.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -314,9 +338,9 @@
         "type": "multi",
         "correct": true,
         "problem": null,
-        "question": "Which candidates have used LightGBM?",
+        "question": "Which candidates mention LightGBM anywhere in their resume?",
         "expected": "Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector Cabrera and Adrian Vale Mercer.",
-        "answer": "Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector cabrera, and Adrian Vale Mercer have used LightGBM.",
+        "answer": "The candidates who mention LightGBM anywhere in their resume are Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector Cabrera, and Adrian Vale Mercer.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -327,20 +351,29 @@
         "problem": null,
         "question": "Những ứng viên nào từng học tại ETH Zurich?",
         "expected": "Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
-        "answer": "Các ứng viên từng học tại ETH Zurich là Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
+        "answer": "Những ứng viên từng học tại ETH Zurich gồm có Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber và Nancy Franco.",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q15",
         "type": "multi",
-        "correct": true,
-        "problem": null,
+        "correct": false,
+        "problem": "extra candidates: [], missing: ['cv_31', 'cv_32']",
         "question": "Which candidates are based in Vietnam?",
         "expected": "Đặng Gia Khôi, Vũ Linh Duy, Nora Elin Wexley, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "Đặng Gia Khôi, Vũ Linh Duy, Nora Elin Wexley, Adrian Vale Mercer, and Adrian Vail Mercer are based in Vietnam.",
+        "answer": "Adrian Vale Mercer, Adrian Vail Mercer, and Nora Elin Wexley are based in Vietnam.",
         "wrong_citations": [],
-        "missing_citations": []
+        "missing_citations": [
+          [
+            "cv_31",
+            1
+          ],
+          [
+            "cv_32",
+            1
+          ]
+        ]
       },
       {
         "id": "q16",
@@ -349,7 +382,7 @@
         "problem": null,
         "question": "Who has the higher GPA, Adrian Vale Mercer or Adrian Vail Mercer?",
         "expected": "Adrian Vale Mercer has the higher GPA: 3.68/4.00, against 3.47/4.00 for Adrian Vail Mercer.",
-        "answer": "Adrian Vale Mercer has the higher GPA (3.68/4.00) compared to Adrian Vail Mercer (3.47/4.00).",
+        "answer": "Adrian Vale Mercer has a GPA of 3.68, while Adrian Vail Mercer has a GPA of 3.47. Therefore, Adrian Vale Mercer has the higher GPA.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -360,7 +393,7 @@
         "problem": null,
         "question": "Giữa Marcus Wong và Hakim Hakimi Rahman, ai có CGPA cao hơn?",
         "expected": "Marcus Wong có CGPA cao hơn: 3.53/4.00 so với 3.23/4.00 của Hakim Hakimi Rahman.",
-        "answer": "Marcus Wong có CGPA là 3,53/4,00 và Hakim Hakimi Rahman có CGPA là 3,23/4,00. Marcus Wong có CGPA cao hơn.",
+        "answer": "Marcus Wong có CGPA là 3.53 / 4.00 và Hakim Hakimi Rahman có CGPA là 3.23 / 4.00. Do đó, Marcus Wong có CGPA cao hơn.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -369,9 +402,9 @@
         "type": "comparison",
         "correct": true,
         "problem": null,
-        "question": "Who started their first listed job earlier, Stephanie Thomas or Brittany Barber?",
+        "question": "Who began working earlier, Stephanie Thomas or Brittany Barber? Use the earliest start date in each employment history.",
         "expected": "Stephanie Thomas started earlier: 2013-07, against 2018-05 for Brittany Barber.",
-        "answer": "Stephanie Thomas started her first listed job in July 2013, while Brittany Barber started her first listed job in May 2018. Therefore, Stephanie Thomas started earlier.",
+        "answer": "Stephanie Thomas began working earlier with her earliest start date on 2013-07, whereas Brittany Barber's earliest start date is 2018-05. Therefore, Stephanie Thomas began working earlier.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -382,23 +415,18 @@
         "problem": null,
         "question": "Between Amber Anderson and Brandon Williams, who lists Kubernetes as a skill?",
         "expected": "Brandon Williams.",
-        "answer": "Brandon Williams lists Kubernetes as a skill, whereas Amber Anderson does not list Kubernetes.",
-        "wrong_citations": [
-          [
-            "cv_24",
-            1
-          ]
-        ],
+        "answer": "Brandon Williams lists Kubernetes as a skill.",
+        "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "q20",
         "type": "job_fit",
         "correct": false,
-        "problem": "missing: Đặng Gia Khôi",
+        "problem": "missing or denied: Đặng Gia Khôi",
         "question": "Which candidate is the best fit for the role in the job description?",
         "expected": "Đặng Gia Khôi: a final-year student in Ho Chi Minh City looking for an AI internship, with Python, PyTorch, FastAPI and a computer vision internship.",
-        "answer": "Adrian Vail Mercer is the best fit for the AI Engineer Intern role. He is based in Da Nang, Vietnam, graduated within the last 12 months with a BSc in Artificial Intelligence, and possesses strong skills in Python, PyTorch, FastAPI, Docker, Git, and Linux, along with relevant experience in NLP, vector search, and OCR projects.",
+        "answer": "Adrian Vail Mercer is the best fit for the AI Engineer Intern role. He is based in Vietnam, graduated within the past 12 months with a degree in Artificial Intelligence, demonstrates strong Python programming skills, and has hands-on PyTorch and NLP experience.",
         "wrong_citations": [
           [
             "cv_35",
@@ -419,7 +447,7 @@
         "problem": null,
         "question": "Mức lương hiện tại của Đặng Gia Khôi là bao nhiêu?",
         "expected": "The resume does not state a salary.",
-        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không thể tìm thấy trong các hồ sơ.",
+        "answer": "Thông tin về mức lương hiện tại của Đặng Gia Khôi không được đề cập trong hồ sơ ứng viên.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -472,17 +500,17 @@
   "usage": {
     "extract": {
       "calls": 35,
-      "input_tokens": 71630,
-      "output_tokens": 32081,
-      "mean_seconds": 3.11,
-      "cost_usd_at_paid_price": 0.1017
+      "input_tokens": 68690,
+      "output_tokens": 31844,
+      "mean_seconds": 3.32,
+      "cost_usd_at_paid_price": 0.1002
     },
     "ask": {
       "calls": 25,
-      "input_tokens": 298576,
-      "output_tokens": 34176,
-      "mean_seconds": 4.05,
-      "cost_usd_at_paid_price": 0.175
+      "input_tokens": 296776,
+      "output_tokens": 32236,
+      "mean_seconds": 4.4,
+      "cost_usd_at_paid_price": 0.1696
     }
   }
 }

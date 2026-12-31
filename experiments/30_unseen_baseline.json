@@ -1,0 +1,340 @@
+{
+  "settings": {
+    "model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "retrieval": "hybrid",
+    "top_k": 8,
+    "extract_prompt": "v1",
+    "ask_thinking": "default",
+    "run": "1",
+    "ask_features": [],
+    "as_of": "2026-12-31"
+  },
+  "unreadable_resumes": [],
+  "extraction": {
+    "resumes": 8,
+    "micro": {
+      "precision": 0.9926,
+      "recall": 0.9963,
+      "f1": 0.9944,
+      "tp": 267,
+      "fp": 2,
+      "fn": 1
+    },
+    "macro_f1": 0.9986,
+    "by_field": {
+      "name": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "email": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "phone": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "skills": {
+        "precision": 0.9852,
+        "recall": 0.9925,
+        "f1": 0.9888,
+        "tp": 133,
+        "fp": 2,
+        "fn": 1
+      },
+      "education": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 38,
+        "fp": 0,
+        "fn": 0
+      },
+      "experience": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0
+      },
+      "projects": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "certifications": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "by_input_type": {
+      "image": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 76,
+        "fp": 0,
+        "fn": 0
+      },
+      "scanned_pdf": {
+        "precision": 0.981,
+        "recall": 0.9904,
+        "f1": 0.9856,
+        "tp": 103,
+        "fp": 2,
+        "fn": 1
+      },
+      "text_pdf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 88,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "errors": {
+      "new_03": [
+        {
+          "field": "skills",
+          "expected": "Firebase Firestore",
+          "got": null
+        },
+        {
+          "field": "skills",
+          "expected": null,
+          "got": "Firebase"
+        },
+        {
+          "field": "skills",
+          "expected": null,
+          "got": "Firestore"
+        }
+      ]
+    }
+  },
+  "retrieval": {
+    "questions": 9,
+    "recall@1": 0.6333,
+    "recall@3": 0.8444,
+    "recall@5": 0.8667,
+    "recall@10": 1.0,
+    "mrr": 0.9074,
+    "by_type": {
+      "single": {
+        "questions": 4,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "multi": {
+        "questions": 3,
+        "recall@1": 0.2333,
+        "recall@3": 0.5333,
+        "recall@5": 0.6,
+        "recall@10": 1.0,
+        "mrr": 0.7222
+      },
+      "comparison": {
+        "questions": 2,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "qa": {
+    "questions": 12,
+    "answer_correctness": 0.7778,
+    "citation_accuracy": 1.0,
+    "citation_recall": 0.9375,
+    "correct_refusal_rate": 1.0,
+    "wrong_refusal_rate": 0.0,
+    "correct_by_type": {
+      "single": "4/4",
+      "multi": "2/3",
+      "comparison": "1/2",
+      "unanswerable": "3/3"
+    },
+    "details": [
+      {
+        "id": "n01",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "What degree does Kevin Nelson hold, and with what GPA?",
+        "expected": "M.Eng. in Computer Science, GPA 3.52.",
+        "answer": "Kevin Nelson holds an M.Eng. in Computer Science with a GPA of 3.52.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n02",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "Which projects did Karla Grant work on?",
+        "expected": "Resume Parser and Feature Store.",
+        "answer": "Karla Grant worked on the following projects: Resume Parser and Feature Store.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n03",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "What was Gary Owens's job at Uber?",
+        "expected": "iOS Developer.",
+        "answer": "Gary Owens worked as an iOS Developer at Uber.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n04",
+        "type": "single",
+        "correct": true,
+        "problem": null,
+        "question": "Phan Tường Vy có chứng chỉ gì?",
+        "expected": "Nhập môn SQL, Học viện Lá Phong.",
+        "answer": "Phan Tường Vy có chứng chỉ Nhập môn SQL.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n05",
+        "type": "multi",
+        "correct": false,
+        "problem": "extra candidates: [], missing: ['new_06']",
+        "question": "Which candidates know Python?",
+        "expected": "Kevin Nelson, Kendra Harrell, Hakim Izzati Zulkifli, Rachel Low and Phan Tường Vy.",
+        "answer": "Kevin Nelson, Kendra Harrell, Rachel Low, and Phan Tường Vy know Python.",
+        "wrong_citations": [],
+        "missing_citations": [
+          [
+            "new_06",
+            1
+          ]
+        ]
+      },
+      {
+        "id": "n06",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates have used Podman?",
+        "expected": "Kendra Harrell and Deborah Miller.",
+        "answer": "Kendra Harrell and DEBORAH MILLER have used Podman.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n07",
+        "type": "multi",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidate has no work experience yet?",
+        "expected": "Phan Tường Vy.",
+        "answer": "Phan Tường Vy has no work experience yet.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n08",
+        "type": "comparison",
+        "correct": true,
+        "problem": null,
+        "question": "Who has the higher CGPA, Hakim Izzati Zulkifli or Rachel Low?",
+        "expected": "Hakim Izzati Zulkifli has the higher CGPA: 3.57, against 3.27 for Rachel Low.",
+        "answer": "Hakim Izzati Zulkifli has the higher CGPA with 3.57 compared to Rachel Low who has 3.27.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n09",
+        "type": "comparison",
+        "correct": false,
+        "problem": "does not clearly name Deborah Miller",
+        "question": "Who started their current job earlier, Karla Grant or Deborah Miller?",
+        "expected": "Deborah Miller started earlier: February 2025, against May 2025 for Karla Grant.",
+        "answer": "Karla Grant started her current job earlier than Deborah Miller.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n10",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "Số điện thoại của Phan Tường Vy là gì?",
+        "expected": "The resume has no phone number.",
+        "answer": "Thông tin về số điện thoại của Phan Tường Vy không thể tìm thấy trong các hồ sơ ứng viên.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n11",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "What salary does Kendra Harrell expect?",
+        "expected": "The resume does not state a salary.",
+        "answer": "The provided resumes do not contain information about the salary expected by Kendra Harrell.",
+        "wrong_citations": [],
+        "missing_citations": []
+      },
+      {
+        "id": "n12",
+        "type": "unanswerable",
+        "correct": true,
+        "problem": null,
+        "question": "Which university did Marcus Wong attend?",
+        "expected": "There is no candidate with this name in this set.",
+        "answer": "The information cannot be found in the resumes.",
+        "wrong_citations": [],
+        "missing_citations": []
+      }
+    ]
+  },
+  "usage": {
+    "extract": {
+      "calls": 8,
+      "input_tokens": 13239,
+      "output_tokens": 6475,
+      "mean_seconds": 3.93,
+      "cost_usd_at_paid_price": 0.0202
+    },
+    "ask": {
+      "calls": 12,
+      "input_tokens": 65302,
+      "output_tokens": 1282,
+      "mean_seconds": 2.86,
+      "cost_usd_at_paid_price": 0.0228
+    }
+  }
+}

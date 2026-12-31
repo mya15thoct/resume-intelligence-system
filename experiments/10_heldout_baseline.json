@@ -4,20 +4,19 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
-    "ask_thinking": "medium",
+    "extract_prompt": "v1",
+    "ask_thinking": "default",
     "run": "1",
-    "ask_features": [
-      "jobfit",
-      "keywords"
-    ],
+    "ask_features": [],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": null,
   "retrieval": {
     "questions": 9,
     "recall@1": 0.5899,
-    "recall@3": 0.8571,
-    "recall@5": 0.9206,
+    "recall@3": 0.8201,
+    "recall@5": 0.8836,
     "recall@10": 0.9841,
     "mrr": 0.9444,
     "by_type": {
@@ -32,8 +31,8 @@
       "multi": {
         "questions": 4,
         "recall@1": 0.2024,
-        "recall@3": 0.6786,
-        "recall@5": 0.8214,
+        "recall@3": 0.5952,
+        "recall@5": 0.7381,
         "recall@10": 0.9643,
         "mrr": 0.875
       },
@@ -49,14 +48,14 @@
   },
   "qa": {
     "questions": 12,
-    "answer_correctness": 1.0,
+    "answer_correctness": 0.7778,
     "citation_accuracy": 1.0,
-    "citation_recall": 0.9231,
+    "citation_recall": 0.8846,
     "correct_refusal_rate": 1.0,
     "wrong_refusal_rate": 0.0,
     "correct_by_type": {
       "single": "4/4",
-      "multi": "4/4",
+      "multi": "2/4",
       "comparison": "1/1",
       "unanswerable": "3/3"
     },
@@ -79,7 +78,7 @@
         "problem": null,
         "question": "What did Nora Elin Wexley study, and at which university?",
         "expected": "BSc in Business Analytics at Willowfen University.",
-        "answer": "Nora Elin Wexley studied Business Analytics (BSc) at Willowfen University.",
+        "answer": "Nora Elin Wexley studied Business Analytics at Willowfen University.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -90,7 +89,7 @@
         "problem": null,
         "question": "Arif Faris Salleh có những chứng chỉ nào?",
         "expected": "Business Reporting Essentials và ITIL Foundation.",
-        "answer": "Arif Faris Salleh có các chứng chỉ Business Reporting Essentials và ITIL Foundation.",
+        "answer": "Arif Faris Salleh sở hữu các chứng chỉ Business Reporting Essentials và ITIL Foundation.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -121,36 +120,40 @@
         "type": "multi",
         "correct": true,
         "problem": null,
-        "question": "Who has experience with Kafka?",
+        "question": "Which candidates mention Kafka anywhere in their resume?",
         "expected": "Brandon Williams, Amber Anderson and Vũ Linh Duy.",
-        "answer": "Brandon Williams, Amber Anderson, and Vũ Linh Duy have experience with Kafka.",
+        "answer": "The candidates who mention Kafka anywhere in their resume are Brandon Williams, Amber Anderson, and Vũ Linh Duy.",
         "wrong_citations": [],
         "missing_citations": []
       },
       {
         "id": "h07",
         "type": "multi",
-        "correct": true,
-        "problem": null,
+        "correct": false,
+        "problem": "extra candidates: [], missing: ['cv_34']",
         "question": "Những ứng viên nào biết FastAPI?",
         "expected": "Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
-        "answer": "Những ứng viên biết FastAPI là Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi, Adrian Vale Mercer và Adrian Vail Mercer.",
+        "answer": "Những ứng viên biết FastAPI là Marcus Wong, Brandon Williams, Arif Faris Salleh, Đặng Gia Khôi và Adrian Vail Mercer.",
         "wrong_citations": [],
         "missing_citations": [
           [
             "cv_34",
             1
+          ],
+          [
+            "cv_34",
+            2
           ]
         ]
       },
       {
         "id": "h08",
         "type": "multi",
-        "correct": true,
-        "problem": null,
+        "correct": false,
+        "problem": "extra candidates: ['cv_08'], missing: ['cv_15']",
         "question": "Which candidates have a Ph.D.?",
         "expected": "Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight and Hector Cabrera.",
-        "answer": "The candidates with a Ph.D. are Meagan Johnston, Ashley Cummings, Zachary Fuentes, Brittany Barber, Elizabeth Cooper, Lisa Mcknight, and Hector Cabrera.",
+        "answer": "The candidates who have a Ph.D. are Brittany Barber, Elizabeth Cooper, Hector Cabrera, Ashley Cummings, Meagan Johnston, Lisa Mcknight, and Stephanie Wilson.",
         "wrong_citations": [],
         "missing_citations": [
           [
@@ -166,7 +169,7 @@
         "problem": null,
         "question": "Who has the higher CGPA, Siti Safiya Yusof or Arif Faris Salleh?",
         "expected": "Siti Safiya Yusof has the higher CGPA: 2.91, against 2.77 for Arif Faris Salleh.",
-        "answer": "Siti Safiya Yusof has a CGPA of 2.91 / 4.00, while Arif Faris Salleh has a CGPA of 2.77 / 4.00. Therefore, Siti Safiya Yusof has the higher CGPA.",
+        "answer": "Siti Safiya Yusof has a higher CGPA (2.91) compared to Arif Faris Salleh (2.77).",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -177,7 +180,7 @@
         "problem": null,
         "question": "What is Paul Thompson's date of birth?",
         "expected": "The resume does not state it.",
-        "answer": "The information cannot be found in the resumes.",
+        "answer": "The information about Paul Thompson's date of birth cannot be found in the resumes.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -188,7 +191,7 @@
         "problem": null,
         "question": "What salary does Caitlin Skinner expect?",
         "expected": "The resume does not state a salary.",
-        "answer": "The information cannot be found in the resumes.",
+        "answer": "The resumes do not state the expected salary for Caitlin Skinner.",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -199,7 +202,7 @@
         "problem": null,
         "question": "Trần Quốc Bảo có những kỹ năng gì?",
         "expected": "There is no candidate with this name.",
-        "answer": "Thông tin về kỹ năng của Trần Quốc Bảo không thể tìm thấy trong các hồ sơ.",
+        "answer": "Thông tin về Trần Quốc Bảo không thể tìm thấy trong các hồ sơ ứng viên.",
         "wrong_citations": [],
         "missing_citations": []
       }
@@ -215,10 +218,10 @@
     },
     "ask": {
       "calls": 12,
-      "input_tokens": 142619,
-      "output_tokens": 16195,
-      "mean_seconds": 3.79,
-      "cost_usd_at_paid_price": 0.0833
+      "input_tokens": 143735,
+      "output_tokens": 1789,
+      "mean_seconds": 2.91,
+      "cost_usd_at_paid_price": 0.0476
     }
   }
 }

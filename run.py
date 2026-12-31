@@ -25,6 +25,7 @@ def main() -> int:
     p = commands.add_parser("eval", help="compute every metric from the labels")
     p.add_argument("--labels", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--experiments", action="store_true", help="also repeat every experiment of the report")
 
     args = parser.parse_args()
     if args.command == "extract":
@@ -41,7 +42,7 @@ def main() -> int:
         return run_ask(args.questions, args.output)
     from resume_intel.evaluate import run_eval
 
-    return run_eval(args.labels, args.output)
+    return run_eval(args.labels, args.output, args.experiments)
 
 
 if __name__ == "__main__":

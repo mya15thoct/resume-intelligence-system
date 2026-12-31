@@ -1,0 +1,454 @@
+{
+  "new_01": {
+    "name": "Kevin Nelson",
+    "email": "kevin.nelson@yahoo.com",
+    "phone": "(516)838-0407x079",
+    "education": [
+      {
+        "institution": "University of Washington",
+        "degree": "M.Eng. in Computer Science",
+        "start_date": null,
+        "end_date": "2024",
+        "gpa": "3.52"
+      }
+    ],
+    "experience": [
+      {
+        "company": "NeuroLink Labs",
+        "title": "ML Engineer",
+        "start_date": "2025-08",
+        "end_date": "Present"
+      }
+    ],
+    "skills": [
+      "SQL",
+      "Python",
+      "R",
+      "JAX",
+      "Scikit-learn",
+      "OpenAI API",
+      "Weights & Biases",
+      "DVC",
+      "Dask",
+      "Spark",
+      "ChromaDB",
+      "Databricks",
+      "BigQuery",
+      "Lambda Labs",
+      "Hugging Face Endpoints",
+      "Feature Engineering",
+      "Fine-tuning"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "new_02": {
+    "name": "Karla Grant",
+    "email": "karla.grant@protonmail.com",
+    "phone": "2638198544",
+    "education": [
+      {
+        "institution": "University of Washington",
+        "degree": "B.A. in Software Engineering",
+        "start_date": null,
+        "end_date": "2026",
+        "gpa": null
+      },
+      {
+        "institution": "IIT Bombay",
+        "degree": "Ph.D. in Electrical Engineering",
+        "start_date": null,
+        "end_date": "2022",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Tesla",
+        "title": "AI Engineer",
+        "start_date": "2025-05",
+        "end_date": "Present"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Rust",
+      "FastAPI",
+      "LlamaIndex",
+      "Supabase",
+      "PostgreSQL",
+      "MySQL",
+      "Neon",
+      "Docker",
+      "Nginx",
+      "Ansible",
+      "RabbitMQ",
+      "DigitalOcean",
+      "GCP",
+      "Render",
+      "Anthropic",
+      "OpenAI API",
+      "Claude API",
+      "Hugging Face",
+      "AWS Bedrock",
+      "REST API Design",
+      "TDD",
+      "RAG Architecture",
+      "Scrum",
+      "CI/CD"
+    ],
+    "projects": [
+      {
+        "name": "Resume Parser"
+      },
+      {
+        "name": "Feature Store"
+      }
+    ],
+    "certifications": []
+  },
+  "new_03": {
+    "name": "Gary Owens",
+    "email": "gary.owens@gmail.com",
+    "phone": "650.381.4125x59646",
+    "education": [
+      {
+        "institution": "EPFL",
+        "degree": "M.Sc. in Information Technology",
+        "start_date": null,
+        "end_date": "2020",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Amazon",
+        "title": "React Native Developer",
+        "start_date": "2024-04",
+        "end_date": "Present"
+      },
+      {
+        "company": "Uber",
+        "title": "iOS Developer",
+        "start_date": "2023-01",
+        "end_date": "2024-04"
+      },
+      {
+        "company": "CodeCraft Studios",
+        "title": "Flutter Developer",
+        "start_date": "2019-09",
+        "end_date": "2022-07"
+      }
+    ],
+    "skills": [
+      "Swift",
+      "TypeScript",
+      "Dart",
+      "Kotlin",
+      "SwiftUI",
+      "React Native",
+      "Fastlane",
+      "TestFlight",
+      "Gradle",
+      "Firebase Firestore",
+      "Core Data",
+      "AWS Amplify"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "new_04": {
+    "name": "Kendra Harrell",
+    "email": "kendra.harrell@harrell.dev",
+    "phone": "+1-656-995-8889x366",
+    "education": [
+      {
+        "institution": "University of Washington",
+        "degree": "M.Eng. in Cybersecurity",
+        "start_date": null,
+        "end_date": "2013",
+        "gpa": null
+      },
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech. in Mathematics",
+        "start_date": null,
+        "end_date": "2013",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "SkillBridge",
+        "title": "Platform Engineer",
+        "start_date": "2024-06",
+        "end_date": "Present"
+      },
+      {
+        "company": "Vercel",
+        "title": "DevOps Engineer",
+        "start_date": "2020-10",
+        "end_date": "2024-06"
+      },
+      {
+        "company": "CodeReview.io",
+        "title": "Platform Engineer",
+        "start_date": "2017-06",
+        "end_date": "2020-09"
+      },
+      {
+        "company": "Palantir",
+        "title": "Release Engineer",
+        "start_date": "2014-07",
+        "end_date": "2017-04"
+      }
+    ],
+    "skills": [
+      "Python",
+      "PowerShell",
+      "Bash",
+      "Pulumi",
+      "ArgoCD",
+      "Istio",
+      "Skopeo",
+      "Podman",
+      "Linkerd",
+      "GitHub Actions",
+      "GitLab CI",
+      "CircleCI",
+      "PagerDuty",
+      "Grafana",
+      "Prometheus",
+      "ELK Stack",
+      "VictoriaMetrics",
+      "AWS",
+      "Azure",
+      "Hetzner",
+      "GCP",
+      "MLflow",
+      "TensorFlow Serving",
+      "Zero Trust",
+      "Chaos Engineering",
+      "Infrastructure as Code"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "new_05": {
+    "name": "DEBORAH MILLER",
+    "email": "deborah.miller@gmail.com",
+    "phone": "+1-288-349-4038",
+    "education": [
+      {
+        "institution": "Georgia Tech",
+        "degree": "B.Eng. in Computer Science",
+        "start_date": null,
+        "end_date": "2024",
+        "gpa": null
+      },
+      {
+        "institution": "University of Michigan",
+        "degree": "B.Tech. in Software Engineering",
+        "start_date": null,
+        "end_date": "2021",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Stripe",
+        "title": "Infrastructure Engineer",
+        "start_date": "2025-02",
+        "end_date": "Present"
+      }
+    ],
+    "skills": [
+      "Bash",
+      "Go",
+      "HCL",
+      "Terraform",
+      "Crossplane",
+      "CDK",
+      "K3s",
+      "Podman",
+      "Skopeo",
+      "Istio",
+      "Buildah",
+      "GitLab CI",
+      "Argo Workflows",
+      "Jenkins",
+      "CircleCI",
+      "Azure DevOps",
+      "Prometheus",
+      "ELK Stack",
+      "Alibaba Cloud",
+      "GCP",
+      "Hetzner",
+      "Azure",
+      "Kubeflow",
+      "MLflow",
+      "Seldon",
+      "TensorFlow Serving",
+      "TorchServe",
+      "MLOps",
+      "GitOps",
+      "Platform Engineering",
+      "Infrastructure as Code"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "new_06": {
+    "name": "Hakim Izzati Zulkifli",
+    "email": "hakim.izzati.zulkifli.0030@example.com",
+    "phone": "+60 11-0000 0030",
+    "education": [
+      {
+        "institution": "Multimedia University",
+        "degree": "Bachelor of Statistics",
+        "start_date": null,
+        "end_date": "2020",
+        "gpa": "3.57/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Eastbay Services Sdn. Bhd.",
+        "title": "Junior Data Scientist",
+        "start_date": "2023-04",
+        "end_date": "Present"
+      },
+      {
+        "company": "Seri Systems Sdn. Bhd.",
+        "title": "Business Intelligence Analyst",
+        "start_date": "2021-01",
+        "end_date": "2024-04"
+      }
+    ],
+    "skills": [
+      "Excel",
+      "Tableau",
+      "ETL",
+      "SQL",
+      "R",
+      "Python"
+    ],
+    "projects": [
+      {
+        "name": "Data Pipeline Optimization"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Project Coordination Certificate",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "new_07": {
+    "name": "Rachel Low",
+    "email": "rachel.low.0016@example.com",
+    "phone": "+60 11-0000 0016",
+    "education": [
+      {
+        "institution": "Universiti Malaysia Sabah",
+        "degree": "BSc Applied Mathematics",
+        "start_date": null,
+        "end_date": "2010",
+        "gpa": "3.27/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Northbridge Technology Sdn. Bhd.",
+        "title": "Data Analyst",
+        "start_date": "2022-06",
+        "end_date": "Present"
+      },
+      {
+        "company": "Apex Consulting Sdn. Bhd.",
+        "title": "Data Analyst",
+        "start_date": "2021-07",
+        "end_date": "2024-04"
+      },
+      {
+        "company": "Meridian Logistics Sdn. Bhd.",
+        "title": "Business Intelligence Analyst",
+        "start_date": "2023-02",
+        "end_date": "2025-12"
+      }
+    ],
+    "skills": [
+      "R",
+      "Excel",
+      "SQL",
+      "Pandas",
+      "ETL",
+      "Data Cleaning",
+      "Tableau",
+      "scikit-learn",
+      "Python"
+    ],
+    "projects": [
+      {
+        "name": "Data Pipeline Optimization"
+      },
+      {
+        "name": "Customer Segmentation Model"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Project Coordination Certificate",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "Microsoft Excel Expert",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "new_08": {
+    "name": "Phan Tường Vy",
+    "email": "tuong.vy.new08@example.com",
+    "phone": null,
+    "education": [
+      {
+        "institution": "Đại học Sông Mây Trắng",
+        "degree": "Cử nhân Khoa học dữ liệu",
+        "start_date": "2024-09",
+        "end_date": "Present",
+        "gpa": "3.31/4.00"
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Python",
+      "SQL",
+      "R",
+      "pandas",
+      "Matplotlib",
+      "scikit-learn",
+      "Git",
+      "Excel"
+    ],
+    "projects": [
+      {
+        "name": "Dự báo mực nước sông Hậu"
+      },
+      {
+        "name": "Bảng theo dõi điểm rèn luyện"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Nhập môn SQL",
+        "issuer": "Học viện Lá Phong",
+        "date": "2025-07"
+      }
+    ]
+  }
+}

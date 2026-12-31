@@ -778,5 +778,67 @@
         "date": "2026-04"
       }
     ]
+  },
+  "cv_33": {
+    "name": "Nora Elin Wexley",
+    "email": "nora.wexley33@example.com",
+    "phone": null,
+    "education": [
+      {
+        "institution": "Willowfen University",
+        "degree": "BSc, Business Analytics",
+        "start_date": "2019-09",
+        "end_date": "2023-12",
+        "gpa": "3.52/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Apricot Meridian Analytics",
+        "title": "Data Analyst",
+        "start_date": "2025-07",
+        "end_date": "Present"
+      },
+      {
+        "company": "Plumvale Commerce",
+        "title": "Associate Data Analyst",
+        "start_date": "2024-01",
+        "end_date": "2025-06"
+      }
+    ],
+    "skills": [
+      "SQL",
+      "BigQuery",
+      "dbt",
+      "Python",
+      "pandas",
+      "Excel (Power Query)",
+      "Power BI",
+      "Tableau",
+      "cohort analysis",
+      "A/B testing",
+      "descriptive statistics",
+      "KPI design"
+    ],
+    "projects": [
+      {
+        "name": "Subscription Renewal Dashboard"
+      },
+      {
+        "name": "Basket Affinity Explorer"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Applied Business Intelligence",
+        "issuer": "Cairnleaf Learning Institute",
+        "date": "2025-04"
+      },
+      {
+        "name": "Experimentation & Product Metrics",
+        "issuer": "Northmoss Academy",
+        "date": "2026-08"
+      }
+    ]
   }
 }

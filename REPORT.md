@@ -1,10 +1,9 @@
 # Resume Intelligence System: report
 
-**Result.** On 12 labelled resumes, extraction first reached a field-level F1 of 0.993, and 1.000 after
-two prompt fixes. The final system answers 18 to 19 of 20 answerable questions correctly (first
-version: 14) and refuses all 5 unanswerable ones. On 12 held-out questions it gets all 12 right
-(first version: 10). The weakest part was listing every candidate who meets a condition. Section 4
-shows what fixed it and what did not.
+**Result.** On 8 resumes that were added after the system was finished, it extracts all 268 labelled values
+correctly and gets all 12 questions right. On the main set it answers 19 of 20 answerable questions correctly
+(first version: 15) and refuses all 5 unanswerable ones. The weakest part was listing every
+candidate who meets a condition. Section 4 shows what fixed it and what did not.
 
 ## 1. Architecture
 
@@ -17,125 +16,131 @@ question -> all profiles + top 8 pages + keyword lines + rankings -> Gemini -> q
 
 | Choice | Why |
 |---|---|
-| Every page is sent as an image. Text PDFs also send their text layer | The image shows columns and designed layouts. The text layer gives exact spelling |
-| A scan is detected per page (no usable text, or one picture covering the page) | A PDF can mix both, and a scan can contain poor OCR text |
-| One call returns the fields and, for scans, the transcript | Half the calls. The transcript is what citations are checked against |
-| Code normalizes dates, GPA and duplicates, then validates against the schema | The output is valid whatever the model returns |
-| Hybrid search: BM25 and embeddings, merged by reciprocal rank | Keywords suit skills and names. Embeddings suit paraphrases and Vietnamese questions |
-| A candidate named in the question is ranked first | Similar names, such as Adrian Vale Mercer and Adrian Vail Mercer, are kept apart |
+| Every page is sent as an image, text PDFs also with their text layer | The image shows columns and layout, the text layer gives exact spelling |
+| One call returns the fields and, for scans, a transcript | Half the calls. Citations of scans are checked against the transcript |
+| Code normalizes dates and GPA, removes duplicates and validates the JSON | The output is valid whatever the model returns |
+| Hybrid search: BM25 and embeddings, merged by reciprocal rank | Keywords suit skills and names, embeddings suit paraphrases and Vietnamese questions |
 | The model sees a short profile of every candidate, not only the top pages | "Who knows X?" depends on all resumes, not on the best 8 pages |
-| Each quote must be found in the page text. Code corrects the page number, and an answer without a valid quote becomes a refusal | A citation cannot be invented |
+| Each quote must be found in the page text, otherwise it is dropped. No valid quote, no answer | A quote cannot be invented |
 
-Model: `gemini-3.5-flash-lite`, with `gemini-embedding-001` for search. It reads images directly and
-has a free tier, so the system runs without a GPU or an OCR installation.
+Model: `gemini-3.5-flash-lite`, with `gemini-embedding-001` for search. It reads images directly and has a
+free tier, so no GPU or OCR installation is needed.
 
 ## 2. Data and labels
 
-**Resumes.** 35 synthetic resumes, no real people: 23 from the EraMatch dataset and 7 from Smart
-Resume DMS (both CC0 on Kaggle), and 5 generated with ChatGPT to add Vietnamese text, a missing phone
-number, facts found only on page 2 and two nearly identical names. There are 17 text PDFs, 9 scanned
-PDFs and 9 images; 14 single-column, 14 multi-column and 7 designed layouts. Three scanned PDFs and
-six images are simulated scans or phone photos (skew, blur, noise, shadow), not real ones.
-`data/sources.csv` lists the origin and processing of every file.
+**Resumes.** 35 synthetic resumes, because real ones may only be used with consent: 23 from the EraMatch
+dataset and 7 from Smart Resume DMS (both CC0 on Kaggle), and 5 generated with ChatGPT to add Vietnamese
+text, a missing phone number, facts found only on page 2 and two nearly identical names. 17 text PDFs, 9
+scanned PDFs, 9 images; 14 single-column, 14 multi-column, 7 designed. Three scans and six images are
+simulated (skew, blur, noise, shadow). Some contradict themselves: cv_20 and cv_29 say "Fresher" next to 7
+and 13 years of experience. They were kept, and code computes experience from the job dates instead.
+`data/sources.csv` lists every origin.
 
-**Extraction labels.** 12 resumes, four per input type, 470 values. The ground truth that came with
-the datasets was not used: compared with the resumes, it contained 47 values in 20 of 30 files that
-are not printed anywhere (33 skills, 10 GPAs, 3 projects, 1 year). The labels therefore contain only
-what is visible. Every value was compared with the PDF text (for simulated images, the
-text of the original PDF) or, for scans, with a separate OCR run and a zoomed view. Main rules: skills come only from the skills section, spoken languages are not
-skills, volunteering is not experience, and professional development courses count as certifications.
+**Extraction labels.** 13 resumes, 505 values. The ground truth of the datasets was not used: 47 of its
+values, in 20 of 30 files, are not printed on the resumes. The labels contain only what is visible, and were
+compared with the PDF text or, for scans, with a separate OCR run and a zoomed view. Skills come only
+from the skills section, spoken languages are not skills, volunteering is not experience, and professional
+development courses count as certifications.
 
-**Questions.** `labels/qa_gold.jsonl` has 25: 9 on one candidate, 6 on several, 4 comparisons, 1 on
-the best fit for `job_description.md`, and 5 unanswerable. Five are in Vietnamese. Answers for "which
-candidates" questions were found by text search over all resumes. `labels/heldout/` has 12 more
-that were never used to change the system. `labels/hard/` has 9 harder ones (highest GPA, counts, two
-conditions) that were used to find the errors fixed in round 2.
+**Questions.** Four sets, 58 questions. *Main* (25): 9 on one candidate, 6 on several, 4 comparisons, 1 on the
+role in `job_description.md`, 5 unanswerable. *Hard* (9): counts, highest GPA, two conditions; used to find
+errors. *Held-out* (12): new questions on the same resumes, never used for changes. *Unseen* (12): questions on
+**8 new resumes** with 268 labelled values, added after the system was finished, including a student with no
+work experience and no phone number. Seven of the eight come from the same two datasets, so they are new
+people and partly new layouts, not a new source.
+
+After a review of the labels, five questions with two possible readings were reworded (q13, q18, h06, x01,
+x03), for example "know" became "mention anywhere in their resume". The expected answers did not change.
+With the old wording the final system had 8 of 9 on the hard set and missed q18 in one of two runs.
+Every number below was measured after that.
 
 ## 3. Evaluation
 
-`python run.py eval --labels labels/ --output metrics.json` computes everything below. **No LLM judge
-is used.** Every check is a rule in `resume_intel/evaluate.py`.
+`python run.py eval --labels labels/ --output metrics.json` computes this section, and `--experiments` adds
+section 4. **No LLM judge is used**, only rules in `resume_intel/evaluate.py`.
 
-| Metric | How it is computed | Final |
-|---|---|---|
-| Extraction precision / recall / F1 | Each non-empty value is one unit. List items are paired by their most similar match. Case and spacing are ignored. A wrong value counts as both FP and FN | 1.000 / 1.000 / **1.000** (round 1: 0.992 / 0.994 / 0.993) |
-| Recall@5, Recall@10 | Share of the labelled source pages among the first K pages | **0.85**, 0.97 |
-| MRR | 1 / rank of the first source page | **0.93** |
-| Answer correctness | All required facts are present. For "which candidates", the set of names must match exactly | **0.95 / 0.90** in two runs |
-| Citation accuracy | Share of cited pages that are labelled source pages | **0.96 / 0.98** |
-| Correct refusal rate | Unanswerable questions marked as not answerable | **1.00** (5/5) |
+| Metric | How it is computed | Main | Held-out | Hard | **Unseen resumes** |
+|---|---|---|---|---|---|
+| Extraction F1 | One unit per non-empty value. List items are paired by best match. A wrong value counts as FP and FN | 1.000 | - | - | 1.000 |
+| Precision, recall | From the same counts | 1.000, 1.000 | - | - | 1.000, 1.000 |
+| Recall@5, @10 | Share of the labelled source pages among the first K | 0.84, 0.92 | 0.88, 0.98 | 0.61, 0.70 | 0.87, 1.00 |
+| MRR | 1 / rank of the first source page | 0.93 | 0.94 | 0.71 | 0.91 |
+| Answers correct | All required facts stated. For lists, exactly the right names | 19/20 | 9/9 | 9/9 | 9/9 |
+| Citation accuracy | Share of cited pages that are labelled source pages | 0.98 | 1.00 | 1.00 | 1.00 |
+| Correct refusals | Unanswerable questions marked as such | 5/5 | 3/3 | - | 3/3 |
 
-**Extraction in round 1,** before the fixes made for these same resumes: images 1.00, scanned PDFs
-0.98, text PDFs 1.00, and 1.00 for every field except projects (0.76). This is the fairer estimate.
-As a check, old and new output were compared on the 23 unlabelled resumes: 4 changed, all for the
-better. Recall@5 is limited for questions with more than five source pages: it is
-0.66 for "which candidates" questions and 1.00 for single-candidate questions and comparisons.
+**How far the scorer can be trusted.** Its first version accepted 19 of 21 deliberately wrong answers, such as
+"not packaged with Docker" or two GPAs swapped. It now checks denials, opposites, the order of values and
+who they belong to. It rejects all 21, and 20 more written afterwards, and accepts 23 of 23 correct
+paraphrases. None of the 338 real answers saved before changed its result.
 
-**Cost.** USD 0, on the free tier. At the paid price, extraction would cost USD 0.10 for 35 resumes
-(about 0.09 for 30), and the 25 questions USD 0.17. Embeddings are not included in these figures.
+**Extraction.** The first prompt already scored 0.993 on the main set and 0.994 on the unseen resumes. The weakest
+field was projects (0.79), all others were 1.00. Images scored 1.00, scans 0.98 and text PDFs 1.00. The final
+prompt fixed errors seen on the main set, so the 1.000 there is optimistic, while the unseen resumes played no part in it.
+Recall@5 is limited where a question has more than five source pages.
+
+**Cost.** USD 0 on the free tier. At the paid price, extraction would cost USD 0.10 for 35 resumes (0.09 for 30) and the
+25 questions about USD 0.19, without embeddings.
 
 ## 4. Experiments
 
-**Weakest part of the first version:** questions about several candidates, 2 of 6 correct, against 9
-of 9 for a single candidate. Each experiment changes one thing against the same baseline. Every
-configuration was run twice; both results are shown where they differ. The README lists the settings of each one.
+**Weakest part of the first version:** questions about several candidates, 2 of 6, against 9 of 9 for a
+single candidate. Experiments 1 to 4 each change one thing against the same baseline. Each row is one run.
 
 | Configuration | Correct | Several candidates | Citation accuracy | Refusals | Seconds per call | USD per 25 questions |
 |---|---|---|---|---|---|---|
-| Baseline | 0.70 | 2/6 | 0.95 / 0.93 | 4/5 | 1.3 / 3.2 | 0.10 |
-| 1. Medium thinking | 0.85 | 4/6 | 1.00 | 5/5 | 4.1 / 4.4 | 0.19 / 0.20 |
-| 2. All pages instead of the top 8 | 0.75 / 0.65 | 1/6 | 0.85 / 0.90 | 4/5, 5/5 | 2.0 | 0.20 |
-| 3. Keyword lines | 0.85 | 5/6 | 1.00 / 0.98 | 4/5 | 1.7 / 3.1 | 0.10 |
-| 4. Role questions | 0.70 | 2/6 | 0.93 / 0.91 | 4/5 | 1.4 / 3.3 | 0.10 |
-| **Round 1: 1 + 3 + 4** | **0.90** | **5/6** | 0.98 | 5/5 | 4.4 / 4.2 | 0.17 |
-| **Round 2, final** | **0.95 / 0.90** | **6/6** | 0.96 / 0.98 | 5/5 | 4.1 / 3.9 | 0.18 / 0.17 |
+| Baseline | 0.75 | 2/6 | 0.96 | 4/5 | 2.1 | 0.10 |
+| 1. Medium thinking | 0.80 | 3/6 | 1.00 | 5/5 | 4.7 | 0.18 |
+| 2. All pages, not the top 8 | 0.80 | 2/6 | 0.96 | 4/5 | 1.9 | 0.20 |
+| 3. Keyword lines | 0.85 | 4/6 | 1.00 | 4/5 | 2.2 | 0.10 |
+| 4. Role questions | 0.75 | 2/6 | 0.93 | 4/5 | 2.1 | 0.10 |
+| **Round 1: 1 + 3 + 4** | 0.90 | 5/6 | 0.98 | 5/5 | 4.4 | 0.17 |
+| **Round 2, final** | 0.95 | 6/6 | 0.98 | 5/5 | 6.4 | 0.19 |
 
-1. **Medium thinking helped.** The baseline model names candidates without checking each profile.
-   With thinking it does, and it also notices when a fact is missing. The price is about twice the
-   cost.
-2. **All pages did not help, and doubled the cost.** The profiles already list almost every
-   skill, so missing text was not the main problem. More text made it easier to overlook someone.
-3. **Keyword lines helped most for the price.** Code searches all resumes for the distinctive words
-   of the question and gives the model the matching lines. Finding every "Docker" is a search task,
-   which code does completely and at no cost.
-4. **Role questions.** The job description is added to the search and the prompt says that such a
-   question is answerable. The question is now answered instead of refused, but not with the labelled
-   candidate (see error 5), so the score does not change.
+1. **Medium thinking helped.** Without it, the model names candidates without checking each profile. It
+   also notices more often that a fact is missing. The price is almost twice the cost and time.
+2. **All pages hardly helped and doubled the cost.** The profiles already list almost every skill, so
+   missing text was not the main problem.
+3. **Keyword lines helped most for the price.** Code searches all resumes for the distinctive words of the
+   question and gives the model the matching lines. Finding every "Docker" is a search task, which code does
+   completely and at no cost.
+4. **Role questions.** The job description is added to the search, and the prompt says that such a question is
+   answerable. It is now answered instead of refused, but not with the labelled candidate (error 5).
 
-**Round 2** fixed the errors that round 1 left open, together: the extraction prompt gained a location
-field and stricter rules for project titles and skill levels; code sorts candidates by experience or
-GPA when a question asks for it; two-condition questions also search the common word; and an answer
-that quotes the computed experience is now cited with the job lines behind it. The hard questions
-went from 7 to 8 of 9. On the main set, the last "which candidates" question is now right in both
-runs, but the overall gain over round 1 (0.90) is within the variation between runs.
+**Round 2** changed several things together: a location field, stricter rules for project titles, rankings by
+experience or GPA computed in code, and job lines cited for computed experience. Its gain over round 1 is one
+question, too small to be certain.
 
-Both rounds were designed after seeing errors on the main questions, so their scores are optimistic.
-The held-out questions are the fairer check: 9 of 9 answerable and 3 of 3 unanswerable in both
-rounds, against 7 of 9 and 3 of 3 for the baseline. Twelve questions are still a small sample.
+| Other sets, answers correct | Baseline | Round 1 | Final |
+|---|---|---|---|
+| Held-out (9 answerable) | 7 | 9 | 9 |
+| Hard (9), used for round 2 | - | 7 | 9 |
+| Unseen resumes (9 answerable) | 7 | - | 9 |
+
+All unanswerable questions of these sets were refused. The sets are small, so a difference
+of one question means little.
 
 ## 5. Error analysis
 
 | # | Input | Output | Cause | Status |
 |---|---|---|---|---|
-| 1 | "Which candidates know Docker?" (10 candidates) | Baseline: 8 names. Two do not list Docker, four are missing | The model does not check every profile. Both wrong candidates list Podman, a similar tool | Fixed by keyword lines |
-| 2 | Same question, medium thinking only | Adrian Vale Mercer is missing | Docker appears only in a project on page 2. It is not in the extracted skills, and that page was not among the top 8 | Fixed by keyword lines |
-| 3 | "Which candidates are based in Vietnam?" | Đặng Gia Khôi and Vũ Linh Duy are missing | Their resumes say "TP. Hồ Chí Minh" and "Đà Nẵng, Việt Nam". Location is not an extracted field, and exact search for "Vietnam" cannot match them | Fixed in round 2 by the location field |
-| 4 | "In which year did Ashley Cummings graduate from ETH Zurich?" | Baseline: "in an unspecified year", marked as answerable | The text is right but the flag is wrong | Fixed by thinking |
-| 5 | Best candidate for the intern role | Adrian Vail Mercer. Label: Đặng Gia Khôi | Both meet the requirements: a recent graduate and a final-year student looking for an internship. One fixed answer is too strict here | **Open.** Accept a ranked list |
-| 6 | cv_18, projects | "Vector Search API (R, Go, Julia)" instead of "Vector Search API" (3 projects) | The technology list is printed next to the title, and the prompt does not say to leave it out | Fixed in round 2 |
-| 7 | cv_20, projects | "Kaggle Competition" extracted as a project | It is printed in the education section without explanation | Fixed in round 2 |
-| 8 | cv_18, scanned | "ResumeAl" (lower-case L) instead of "ResumeAI", in one extraction run | The two letters look the same in this font | **Open.** Differs between runs |
-| 9 | "Who has the most years of work experience?" | Round 1: refused | The model named the right person but quoted the years computed by code. That is not resume text, so the citation check rejected the answer | Fixed in round 2 |
-| 10 | "Which candidates know both Python and Docker?" | Arif Faris Salleh is missing | His only mention of Python is "Job Category: Python Development", which the model does not count as knowing it | **Open.** The label is debatable |
-| 11 | "Who started their first listed job earlier?" | Wrong in one of two final runs: compares the jobs at the top of each resume | "First listed" can mean the first on the page | **Open.** The question is ambiguous |
+| 1 | "Which candidates know Docker?" (10 candidates) | Baseline: 12 names. Three do not mention Docker, one is missing | The model does not check every profile | Fixed by keyword lines |
+| 2 | Same, with thinking only | Adrian Vale Mercer is missing | Docker appears only in a project on page 2, which was not among the top 8 pages | Fixed by keyword lines |
+| 3 | "Which candidates are based in Vietnam?" | Two are missing | Their resumes say "TP. Hồ Chí Minh" and "Đà Nẵng, Việt Nam", which exact search cannot match | Fixed by the location field |
+| 4 | "In which year did Ashley Cummings graduate from ETH Zurich?" | Baseline: "without a graduation year", but marked as answerable | The text is right, the flag is wrong | Fixed by thinking |
+| 5 | Best candidate for the intern role | Adrian Vail Mercer. Label: Đặng Gia Khôi | The role requires PyTorch used in a project or internship. Khôi's resume states it. The other only lists it as a skill | **Open** |
+| 6 | cv_18, projects | "Vector Search API (R, Go, Julia)" | The technology list is printed next to the title | Fixed in the prompt |
+| 7 | cv_18, scanned | "ResumeAl" (lower-case L) instead of "ResumeAI", in one run | The letters look the same in this font | **Open** |
+| 8 | "Who has the most years of work experience?" | Round 1: refused | The model quoted the years computed by code, which is not resume text | Fixed: the job lines are cited |
+| 9 | "Who started their current job earlier, Karla Grant or Deborah Miller?" (unseen) | Baseline: Karla Grant | Wrong comparison of two dates, May and February 2025 | Correct in the final system |
+| 10 | new_03, skills (unseen, scanned) | First prompt: "Firebase" and "Firestore" instead of "Firebase Firestore" | One table cell was split into two skills | Correct with the final prompt, but not targeted by it |
 
 ## 6. Limitations
 
-- **Synthetic, clean data.** Real resumes are messier. Expect lower scores on them, especially on
-  real photos, since ours are simulated.
-- **Small label sets,** partly used for development. One answer changes correctness by 5 points, and one refusal by 20.
-- **Strict answer rules.** A correct answer phrased unusually can be marked wrong.
+- **Synthetic data.** Results on real resumes were not measured and may be lower.
+- **Small label sets.** One answer changes correctness by 5 points on the main set.
+- **A real quote can be irrelevant.** The program checks that a quote exists, not that it supports the
+  answer. Only the evaluation measures that, through citation accuracy.
 - **Quotes from scans** are checked against the model's own transcript, so a misread word can pass.
-- **Scale.** All profiles are in the prompt, up to 120 candidates. Beyond that, only the best ranked
-  are included, and "which candidates" answers may be incomplete.
-- **Results vary slightly between runs,** and the free tier can pause a run for up to a minute.
+- **Scale.** All profiles are in the prompt, up to 120 candidates. Beyond that, lists may be incomplete.
+- **Runs differ slightly,** and the free tier is limited to 500 requests per day.

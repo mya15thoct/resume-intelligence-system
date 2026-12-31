@@ -5,7 +5,7 @@ the candidates, citing the resume, the page and a quote.
 
 ## Setup
 
-Python 3.10 or newer (developed on 3.12). No other software is needed.
+Python 3.11 or newer (developed on 3.12). No other software is needed.
 
 ```
 pip install -r requirements.txt
@@ -28,8 +28,10 @@ python run.py eval    --labels labels/ --output metrics.json
   the end of the output.
 - **index** accepts either the folder written by `extract` or the folder with the original files.
 - **ask** reads one JSON object per line with `id` and `question`. Other keys are ignored.
-- **eval** extracts and indexes `data/resumes`, answers `labels/qa_gold.jsonl` and computes every
-  metric in the report. It does not change the index used by `ask`.
+- **eval** extracts and indexes `data/resumes`, answers the questions in `labels/` and in each of its
+  subfolders, and computes every metric. `labels/unseen` has its own resumes, which are used for that
+  set. The index used by `ask` is not changed. Add `--experiments` to repeat every experiment of the
+  report as well.
 
 `resume_id` is the file name without its extension: `cv_04.jpg` becomes `cv_04`. If two files differ
 only by extension, the extension is added (`cv_04_jpg`, `cv_04_pdf`).
@@ -49,13 +51,15 @@ per 1M tokens): about USD 0.10 for 35 resumes.
 
 The free tier has limits per minute. When one is reached, the program waits and tries again, so a
 run can pause for up to a minute. If this happens often, lower `MAX_WORKERS` in `.env`.
+There is also a limit of 500 requests per day for this model (as of December 2026). One resume and one
+question take one request each, occasionally two for a question.
 
 Model responses are stored in `.cache/`, so repeating a command costs nothing. Delete that folder to
 start from zero. New responses can differ slightly from earlier ones.
 
 ## Settings
 
-Optional, in `.env` or as environment variables. The experiments in the report use them.
+Optional, in `.env` or as environment variables.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -68,21 +72,18 @@ Optional, in `.env` or as environment variables. The experiments in the report u
 | `ASK_RUN` | empty | Any label. A new one repeats the answers without the cache |
 | `MAX_WORKERS` | `4` | Parallel requests |
 
-## Reproducing the experiments
+## Reproducing the report
 
-Set the variables, then run `eval`. Add `ASK_RUN=2` for the second run. Results are in `experiments/`.
+```
+python run.py eval --labels labels/ --output metrics.json                  # final system, about 110 requests
+python run.py eval --labels labels/ --output metrics.json --experiments    # and all experiments, about 550
+```
 
-| Configuration in REPORT.md | Variables |
-|---|---|
-| Baseline | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=none` |
-| 1. Medium thinking | `EXTRACT_PROMPT=v1 ASK_THINKING=medium ASK_FEATURES=none` |
-| 2. All pages | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=none TOP_K=1000` |
-| 3. Keyword lines | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=keywords` |
-| 4. Role questions | `EXTRACT_PROMPT=v1 ASK_THINKING=default ASK_FEATURES=jobfit` |
-| Round 1 | `EXTRACT_PROMPT=v1 ASK_FEATURES=keywords,jobfit` |
-| Round 2, final | none (these are the defaults) |
+The second command produces every number in the report, with one file per run in `experiments/`. It
+needs more requests than one free day allows when started from zero. If the limit is reached, run the
+same command again the next day: finished answers are kept and the missing parts are filled in.
 
-For the held-out and the harder questions, use `--labels labels/heldout` or `--labels labels/hard`.
+The settings of each experiment are in `EXPERIMENTS` in `resume_intel/evaluate.py`.
 
 ## Project layout
 
@@ -95,5 +96,6 @@ For the held-out and the harder questions, use `--labels labels/heldout` or `--l
 | `resume_intel/ask.py` | Answers and citation checking |
 | `resume_intel/evaluate.py` | Metrics |
 | `data/resumes/`, `data/sources.csv` | 35 synthetic resumes and where each one comes from |
-| `labels/` | Labels for 12 resumes and 25 questions, plus `heldout/` (12) and `hard/` (9) |
+| `labels/` | Labels for 13 resumes and 25 questions, plus more questions in `heldout/` (12) and `hard/` (9) |
+| `labels/unseen/` | 8 resumes that were never used for development, with labels and 12 questions |
 | `experiments/` | Metrics of every experiment run |

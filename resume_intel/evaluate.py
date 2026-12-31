@@ -24,56 +24,134 @@ ITEMS = {
 }
 
 
-def run_eval(labels_dir: Path, output_path: Path) -> int:
-    ie_path, qa_path = labels_dir / "ie_gold.json", labels_dir / "qa_gold.jsonl"
-    if not qa_path.is_file():
-        print(f"error: label file not found: {qa_path}", file=sys.stderr)
+# The experiments of the report: settings and label set. "" is the main set, None means the defaults.
+FIRST = {"EXTRACT_PROMPT": "v1", "ASK_THINKING": "", "ASK_FEATURES": {"none"}}  # the baseline
+ROUND_1 = {"EXTRACT_PROMPT": "v1", "ASK_FEATURES": {"keywords", "jobfit"}}
+EXPERIMENTS = {
+    "00_baseline": (FIRST, ""),
+    "01_thinking_medium": ({**FIRST, "ASK_THINKING": "medium"}, ""),
+    "02_all_pages": ({**FIRST, "TOP_K": 1000}, ""),
+    "03_keywords": ({**FIRST, "ASK_FEATURES": {"keywords"}}, ""),
+    "04_jobfit": ({**FIRST, "ASK_FEATURES": {"jobfit"}}, ""),
+    "05_round1": (ROUND_1, ""),
+    "06_final": ({}, ""),
+    "10_heldout_baseline": (FIRST, "heldout"),
+    "11_heldout_round1": (ROUND_1, "heldout"),
+    "12_heldout_final": ({}, "heldout"),
+    "20_hard_round1": (ROUND_1, "hard"),
+    "21_hard_final": ({}, "hard"),
+    "30_unseen_baseline": (FIRST, "unseen"),
+    "31_unseen_final": ({}, "unseen"),
+}
+REPEATED = [name for name, (_, labels) in EXPERIMENTS.items() if labels in ("", "unseen")]  # run twice
+
+
+def run_eval(labels_dir: Path, output_path: Path, experiments: bool = False) -> int:
+    """Score labels_dir and every label set in its subfolders; optionally also all experiments."""
+    if not (labels_dir / "qa_gold.jsonl").is_file():
+        print(f"error: label file not found: {labels_dir / 'qa_gold.jsonl'}", file=sys.stderr)
         return 2
-    if not ie_path.is_file():  # the held-out set has questions only
-        print(f"note: no {ie_path.name}, extraction is not scored", file=sys.stderr)
+    metrics = evaluate_set(labels_dir)
+    if metrics is None:
+        return 1
+    _write(output_path, metrics)
+    complete = True
+    for folder in sorted(p.parent for p in labels_dir.glob("*/qa_gold.jsonl")):
+        result = evaluate_set(folder)
+        complete &= result is not None
+        metrics.setdefault("other_label_sets", {})[folder.name] = result
+        _write(output_path, metrics)
+    if experiments:
+        rows = metrics["experiments"] = {}
+        plan = [(name, "") for name in EXPERIMENTS] + [(name, "2") for name in REPEATED]
+        for name, run in plan:
+            settings, labels = EXPERIMENTS[name]
+            key = name + (f"_run{run}" if run else "")
+            result = evaluate_set(labels_dir / labels, {**settings, "ASK_RUN": run})
+            complete &= result is not None
+            rows[key] = _summary(result) if result else None
+            if result:
+                _write(output_path.parent / "experiments" / f"{key}.json", result)
+            _write(output_path, metrics)
+    if not complete:
+        print("warning: some parts failed and are null in the output. Run the same command again: "
+              "finished answers are kept", file=sys.stderr)
+    print(f"-> {output_path}")
+    return 0
+
+
+def evaluate_set(labels_dir: Path, settings: dict | None = None) -> dict | None:
+    """All metrics of one label folder, or None if the model could not be reached."""
+    before = {key: getattr(config, key) for key in settings or {}}
+    for key, value in (settings or {}).items():
+        setattr(config, key, value)
+    try:
+        return _evaluate(labels_dir)
+    finally:
+        for key, value in before.items():
+            setattr(config, key, value)
+
+
+def _evaluate(labels_dir: Path) -> dict | None:
     config.AS_OF = EVAL_DATE
+    ie_path = labels_dir / "ie_gold.json"  # optional: some sets have questions only
+    # a label folder can bring its own resumes (labels/unseen), otherwise data/resumes is used
+    own = labels_dir / "resumes"
+    resumes_dir = own if own.is_dir() else RESUMES_DIR
+    llm.used.clear()
 
     index_path = config.CACHE_DIR / f"eval_index_{config.RETRIEVAL}.json"  # do not replace the user's own index
-    code = run_index(RESUMES_DIR, index_path)
-    if code:
-        return code
+    if run_index(resumes_dir, index_path):
+        return None
     index = Index.load(index_path)
+    unread = sorted(set(find_documents(resumes_dir)) - set(index.resumes))
     extraction_usage, llm.used[:] = list(llm.used), []
 
-    questions = read_questions(qa_path)
+    questions = read_questions(labels_dir / "qa_gold.jsonl")
     vectors = question_vectors(index, questions)
     rankings = [index.search(search_text(index, q["question"]), v) for q, v in zip(questions, vectors)]
     answers, failed = answer_all(index, questions)
     if failed:
-        print(f"error: {failed} questions failed, no metrics written", file=sys.stderr)
-        return 1
+        print(f"error: {failed} questions of {labels_dir} failed, no metrics for this set", file=sys.stderr)
+        return None
 
     metrics = {
         "settings": {"model": config.MODEL, "embedding_model": config.EMBED_MODEL,
                      "retrieval": config.RETRIEVAL, "top_k": config.TOP_K,
+                     "extract_prompt": config.EXTRACT_PROMPT,
                      "ask_thinking": config.ASK_THINKING or "default", "run": config.ASK_RUN or "1",
                      "ask_features": sorted(config.ASK_FEATURES - {"none"}),
                      "as_of": EVAL_DATE.isoformat()},
-        "extraction": (score_extraction(json.loads(ie_path.read_text(encoding="utf-8")), index)
+        "unreadable_resumes": unread,
+        "extraction": (score_extraction(json.loads(ie_path.read_text(encoding="utf-8")), index, resumes_dir)
                        if ie_path.is_file() else None),
         "retrieval": score_retrieval(questions, rankings),
         "qa": score_answers(questions, answers, index),
         "usage": {"extract": _usage(extraction_usage), "ask": _usage(llm.used)},
     }
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    ie, qa = metrics["extraction"], metrics["qa"]
-    print(f"extraction F1 {ie['micro']['f1'] if ie else 'n/a'} | recall@5 {metrics['retrieval']['recall@5']} "
-          f"MRR {metrics['retrieval']['mrr']} | correct {qa['answer_correctness']} "
-          f"citations {qa['citation_accuracy']} refusals {qa['correct_refusal_rate']} -> {output_path}")
-    return 0
+    print(f"{labels_dir} run {config.ASK_RUN or 1}: " + ", ".join(f"{k} {v}" for k, v in _summary(metrics).items()))
+    return metrics
+
+
+def _summary(metrics: dict) -> dict:
+    ie, retrieval, qa, usage = (metrics[k] for k in ("extraction", "retrieval", "qa", "usage"))
+    return {"extraction_f1": ie["micro"]["f1"] if ie else None, "recall@5": retrieval["recall@5"],
+            "mrr": retrieval["mrr"], "correct": qa["answer_correctness"],
+            "correct_by_type": qa["correct_by_type"], "citation_accuracy": qa["citation_accuracy"],
+            "refusals": qa["correct_refusal_rate"], "seconds_per_call": usage["ask"].get("mean_seconds"),
+            "usd_questions": usage["ask"].get("cost_usd_at_paid_price")}
+
+
+def _write(path: Path, metrics: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 # --- extraction ---------------------------------------------------------------------------
 
-def score_extraction(gold: dict, index: Index) -> dict:
+def score_extraction(gold: dict, index: Index, resumes_dir: Path = RESUMES_DIR) -> dict:
     """Micro precision, recall and F1. One non-empty value is one unit."""
-    documents = find_documents(RESUMES_DIR)
+    documents = find_documents(resumes_dir)
     per_field, per_type, errors = defaultdict(Counter), defaultdict(Counter), {}
     for resume_id, expected in gold.items():
         if resume_id not in index.resumes:  # extraction failed: everything is missing
@@ -213,18 +291,72 @@ def _problem(question: dict, answer: dict, names: dict[str, str]) -> str | None:
         return "answered an unanswerable question" if answer["answerable"] else None
     if not answer["answerable"]:
         return "refused an answerable question"
-    text = _answer_text(answer["answer"])
+    raw, asked = answer["answer"], question["question"]
+    text = _answer_text(raw)
+    # Facts count only where they are stated, not where they are denied ("not packaged with Docker").
+    # A question that is itself negative ("who has no work experience?") is exempt.
+    exempt = NEGATION.search(asked) is not None
+    clauses = [text] if exempt else _stated(raw, CLAUSE)
+    sentences = [text] if exempt else _stated(raw, SENTENCE)
+
+    places = []
     for options in question.get("must_include", []):
-        if not any(_answer_text(option) in text for option in options):
-            return f"missing: {options[0]}"
+        if not any(_find(clause, option) is not None for clause in clauses for option in options):
+            return f"missing or denied: {options[0]}"
+        found = [place for option in options if (place := _find(text, option)) is not None]
+        places.append(min(found, default=0))
+    if question.get("in_order") and places != sorted(places):
+        return "right values in the wrong order"
+    if asked.lower().startswith("how many"):
+        number = re.search(r"\d+", text)
+        if number and _find(number.group(), question["must_include"][0][0]) is None:
+            return f"the count is {number.group()}"
+    if _opposite(asked, text):
+        return "states the opposite"
     if "expected_candidates" in question:
         wanted = set(question["expected_candidates"])
-        found = {i for i, name in names.items() if name in text}
+        found = {i for i, name in names.items() if any(_has_name(s, name) for s in sentences)}
         if found != wanted:
             return f"extra candidates: {sorted(found - wanted)}, missing: {sorted(wanted - found)}"
-    if "winner" in question and not _names_winner(text, question):
-        return f"does not clearly name {question['winner']}"
+    if question["type"] == "job_fit":  # the candidate named first is taken as the choice
+        order = sorted((text.index(name), name) for name in names.values() if name in text)
+        if not order or order[0][1] != _answer_text(question["must_include"][0][0]):
+            return f"chose {order[0][1] if order else 'nobody'}"
+    if "winner" in question:
+        winner, loser = fold(question["winner"]), fold(question["loser"])
+        if not _names_winner(asked, text, clauses, winner, loser):
+            return f"does not clearly name {question['winner']}"
+        if len(question.get("must_include", [])) == 2 and not _values_match(text, question, winner, loser):
+            return "values given to the wrong candidate"
     return None
+
+
+NEGATION = re.compile(r"\b(not|no|never|none|neither|nor|cannot|without|left|không|chưa|chẳng)\b|n't\b", re.IGNORECASE)
+SENTENCE = re.compile(r"(?<=[.;!?])\s+|\n")
+CLAUSE = re.compile(r"(?<=[.;,!?])\s+|\n|\b(?:but|while|whereas|nhưng|còn|trong khi)\b")
+DIRECTIONS = [(r"highest|higher|cao hon|cao nhat", r"lowest|lower|thap hon|thap nhat"),
+              (r"earliest|earlier|som hon|som nhat|before", r"latest|later|muon hon|after"),
+              (r"most", r"least|fewest")]
+
+
+def _stated(raw: str, separator: re.Pattern) -> list[str]:
+    """The parts of an answer that contain no negation."""
+    return [_answer_text(part) for part in separator.split(raw) if part and not NEGATION.search(part)]
+
+
+def _has_name(text: str, name: str) -> bool:
+    """Also with the family name first: 'Thomas Stephanie' for Stephanie Thomas."""
+    *given, family = name.split() or [""]
+    return name in text or bool(given) and f"{family} {' '.join(given)}" in text
+
+
+def _find(text: str, wanted: str) -> int | None:
+    """Position of a value. Whole numbers only: 7 is not found in 17 or 7.5."""
+    wanted = _answer_text(wanted)
+    before = r"(?<!\d)(?<!\d\.)" if wanted[:1].isdigit() else ""
+    after = r"(?!\d|\.\d)" if wanted[-1:].isdigit() else ""
+    match = re.search(before + re.escape(wanted) + after, text)
+    return match.start() if match else None
 
 
 def _answer_text(text: str) -> str:
@@ -232,18 +364,44 @@ def _answer_text(text: str) -> str:
     return re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", fold(" ".join(text.split())))
 
 
-def _names_winner(text: str, question: dict) -> bool:
-    """The conclusion must be about the winner: only the winner is named, or 'X has/is/started...'
-    in a sentence where the winner comes first and the comparison word is present."""
-    winner, loser = fold(question["winner"]), fold(question["loser"])
-    if winner in text and loser not in text:
+def _direction(asked: str) -> tuple[str, str] | None:
+    return next(((rf"\b({same})\b", rf"\b({opposite})\b") for same, opposite in DIRECTIONS
+                 if re.search(rf"\b({same})\b", fold(asked))), None)
+
+
+def _opposite(asked: str, text: str) -> bool:
+    """Asked for the highest, but the answer only speaks of the lowest."""
+    words = _direction(asked)
+    return bool(words and re.search(r"est\b|nhat\b|\bmost\b", re.search(words[0], fold(asked)).group())
+                and re.search(words[1], text) and not re.search(words[0], text))
+
+
+def _names_winner(asked: str, text: str, clauses: list[str], winner: str, loser: str) -> bool:
+    """The conclusion must be about the winner: 'W has the higher ...' or 'L has a lower ... than W'."""
+    words = _direction(asked)
+    if not words:  # "who lists X?": the winner is named in a part without a negation
+        return any(winner in clause for clause in clauses)
+    for sentence in re.split(SENTENCE.pattern + r"|, (?:so|therefore|thus|nen|vi vay)\b(?! voi)", text):
+        same, opposite = re.search(words[0], sentence), re.search(words[1], sentence)
+        if not (same or opposite) or not (winner in sentence or loser in sentence):
+            continue
+        order = sorted((sentence.index(n), n) for n in (winner, loser) if n in sentence)
+        subject = order[0][1]
+        return subject == winner if same else subject == loser and len(order) == 2
+    return winner in text and loser not in text
+
+
+def _values_match(text: str, question: dict, winner: str, loser: str) -> bool:
+    """must_include holds the winner's value, then the loser's. Each must be given to the right person:
+    either in the order in which the names appear, or directly after the name."""
+    values = [min(p for option in options if (p := _find(text, option)) is not None)
+              for options in question["must_include"]]
+    if winner not in text or loser not in text:
         return True
-    marks = r"higher|lower|earlier|later|first|cao hon|thap hon|som hon|lists|does not|no mention|not list"
-    for sentence in re.split(r"(?<=[.;!?])\s+|\n", text):
-        if re.search(marks, sentence) and winner in sentence:
-            if loser not in sentence or sentence.index(winner) < sentence.index(loser):
-                return True
-    return False
+    if (text.index(winner) < text.index(loser)) == (values[0] < values[1]):
+        return True
+    return all(max((winner, loser), key=lambda name: text.rfind(name, 0, place)) == owner
+               for place, owner in zip(values, (winner, loser)))
 
 
 def _rate(values: list[bool]) -> float:

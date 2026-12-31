@@ -1,0 +1,9 @@
+resume_id,file,input_type,candidate,source_dataset,source_file,license,synthetic,transform
+new_01,new_01.pdf,text_pdf,Kevin Nelson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_05878,CC0 1.0,yes,none
+new_02,new_02.pdf,text_pdf,Karla Grant,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_02968,CC0 1.0,yes,none
+new_03,new_03.pdf,scanned_pdf,Gary Owens,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08275,CC0 1.0,yes,none
+new_04,new_04.pdf,scanned_pdf,Kendra Harrell,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08452,CC0 1.0,yes,none
+new_05,new_05.jpg,image,Deborah Miller,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08877,CC0 1.0,yes,"simulated phone photo (perspective, shadow, blur, noise)"
+new_06,new_06.pdf,scanned_pdf,Hakim Izzati Zulkifli,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0030,CC0 1.0,yes,none
+new_07,new_07.jpg,image,Rachel Low,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0016,CC0 1.0,yes,"simulated scan (skew, blur, noise)"
+new_08,new_08.pdf,text_pdf,Phan Tường Vy,written for this project (fictional person),new_08.html,n/a (self-made),yes,HTML printed to PDF with Chrome

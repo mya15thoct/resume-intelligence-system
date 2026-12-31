@@ -4,30 +4,35 @@
     "embedding_model": "gemini-embedding-001",
     "retrieval": "hybrid",
     "top_k": 8,
+    "extract_prompt": "v2",
     "ask_thinking": "medium",
     "run": "1",
     "ask_features": [
+      "allwords",
       "jobfit",
-      "keywords"
+      "keywords",
+      "ranking",
+      "repair"
     ],
     "as_of": "2026-12-31"
   },
+  "unreadable_resumes": [],
   "extraction": null,
   "retrieval": {
     "questions": 9,
     "recall@1": 0.2474,
     "recall@3": 0.381,
     "recall@5": 0.6098,
-    "recall@10": 0.7222,
-    "mrr": 0.7009,
+    "recall@10": 0.7037,
+    "mrr": 0.7053,
     "by_type": {
       "multi": {
         "questions": 8,
         "recall@1": 0.1533,
         "recall@3": 0.3036,
         "recall@5": 0.561,
-        "recall@10": 0.6875,
-        "mrr": 0.6635
+        "recall@10": 0.6667,
+        "mrr": 0.6685
       },
       "single": {
         "questions": 1,
@@ -41,13 +46,13 @@
   },
   "qa": {
     "questions": 9,
-    "answer_correctness": 0.7778,
+    "answer_correctness": 1.0,
     "citation_accuracy": 1.0,
-    "citation_recall": 0.8889,
+    "citation_recall": 1.0,
     "correct_refusal_rate": 0.0,
-    "wrong_refusal_rate": 0.1111,
+    "wrong_refusal_rate": 0.0,
     "correct_by_type": {
-      "multi": "6/8",
+      "multi": "8/8",
       "single": "1/1"
     },
     "details": [
@@ -56,7 +61,7 @@
         "type": "multi",
         "correct": true,
         "problem": null,
-        "question": "Which candidate has the highest GPA?",
+        "question": "Which candidate has the highest GPA? If no scale is printed, assume 4.0.",
         "expected": "John Robinson, 3.73.",
         "answer": "John Robinson has the highest GPA with 3.73.",
         "wrong_citations": [],
@@ -65,38 +70,24 @@
       {
         "id": "x02",
         "type": "multi",
-        "correct": false,
-        "problem": "refused an answerable question",
+        "correct": true,
+        "problem": null,
         "question": "Who has the most years of work experience?",
         "expected": "Lisa Mcknight, about 18 years (first job in December 2007).",
-        "answer": "I cannot find this information in the resumes.",
+        "answer": "Lisa Mcknight has the most years of work experience, with an approximate computed experience of 18.1 years.",
         "wrong_citations": [],
-        "missing_citations": [
-          [
-            "cv_23",
-            1
-          ]
-        ]
+        "missing_citations": []
       },
       {
         "id": "x03",
         "type": "multi",
-        "correct": false,
-        "problem": "extra candidates: [], missing: ['cv_19']",
-        "question": "Which candidates know both Python and Docker?",
+        "correct": true,
+        "problem": null,
+        "question": "Which candidates mention both Python and Docker anywhere in their resume?",
         "expected": "Rachel Harris, Arif Faris Salleh, Hakim Hakimi Rahman, Adrian Vale Mercer and Adrian Vail Mercer.",
-        "answer": "The candidates who know both Python and Docker are Rachel Harris, Hakim Hakimi Rahman, Adrian Vale Mercer, and Adrian Vail Mercer.",
+        "answer": "Rachel Harris, Arif Faris Salleh, Hakim Hakimi Rahman, Adrian Vale Mercer, and Adrian Vail Mercer",
         "wrong_citations": [],
-        "missing_citations": [
-          [
-            "cv_19",
-            1
-          ],
-          [
-            "cv_35",
-            1
-          ]
-        ]
+        "missing_citations": []
       },
       {
         "id": "x04",
@@ -149,7 +140,7 @@
         "problem": null,
         "question": "Which candidate with a Ph.D. has also worked at Tesla?",
         "expected": "Hector Cabrera.",
-        "answer": "Hector Cabrera is the candidate with a Ph.D. who has also worked at Tesla.",
+        "answer": "Hector cabrera",
         "wrong_citations": [],
         "missing_citations": []
       },
@@ -169,17 +160,17 @@
   "usage": {
     "extract": {
       "calls": 35,
-      "input_tokens": 68690,
-      "output_tokens": 31844,
-      "mean_seconds": 3.32,
-      "cost_usd_at_paid_price": 0.1002
+      "input_tokens": 71630,
+      "output_tokens": 32081,
+      "mean_seconds": 3.11,
+      "cost_usd_at_paid_price": 0.1017
     },
     "ask": {
-      "calls": 10,
-      "input_tokens": 120238,
-      "output_tokens": 22216,
-      "mean_seconds": 5.96,
-      "cost_usd_at_paid_price": 0.0916
+      "calls": 9,
+      "input_tokens": 113020,
+      "output_tokens": 18856,
+      "mean_seconds": 7.14,
+      "cost_usd_at_paid_price": 0.081
     }
   }
 }

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import config
 from .documents import find_documents, load_pages
-from .extract import VALIDATOR, extract_resume
+from .extract import VALIDATOR, extract_resume, pages_path
 from .llm import LLMError, embed
 
 INDEX_PATH = config.CACHE_DIR / "index.json"
@@ -85,7 +85,7 @@ def _from_document(item: tuple[str, Path]) -> dict | None:
 
 
 def _saved_pages(resume_id: str, resume: dict) -> dict[str, str]:
-    path = config.CACHE_DIR / "pages" / f"{resume_id}.json"
+    path = pages_path(resume_id, resume)
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))
         return {str(page["page"]): page["text"] for page in saved["pages"]}
