@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrian Vale Mercer — Machine Learning Engineer</title>
+  <style>
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  font-size: 10.7pt; line-height: 1.43; color: #222a34;
+  background: #e9edf1;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; min-height: 296mm; margin: 12mm auto;
+  background: #fff; position: relative;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 750; line-height: 1.1; }
+h2 { font-weight: 700; line-height: 1.24; }
+h3 { font-size: 11.3pt; line-height: 1.3; }
+p + p { margin-top: 1.6mm; }
+ul { padding-left: 5mm; margin-top: 1.2mm; }
+li + li { margin-top: 1.4mm; }
+section + section { margin-top: 5.5mm; }
+.entry + .entry { margin-top: 4.2mm; }
+.entry, .contact, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+.contact { overflow-wrap: anywhere; }
+.meta { color: #56616d; font-size: 9.7pt; margin-top: 0.8mm; }
+@media screen and (max-width: 210mm) {
+  .sheet { margin: 0; }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white; }
+  .sheet { margin: 0; width: 210mm; min-height: 296mm; box-shadow: none; }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+}
+
+
+body { font-size: 11.1pt; line-height: 1.45; }
+.sheet { padding: 14mm 17mm 13mm; }
+header { border-bottom: 2px solid #4b6658; padding-bottom: 4mm; margin-bottom: 5mm; }
+h1 { font-size: 27pt; color: #283e33; letter-spacing: -0.25pt; }
+.role { font-size: 14pt; font-weight: 600; color: #4b6658; margin-top: 1.7mm; }
+.contact { display: flex; gap: 2mm 6mm; flex-wrap: wrap; font-size: 10.1pt; margin-top: 2.2mm; }
+h2 { color: #334e41; font-size: 13pt; border-bottom: 1px solid #b7c4bb; padding-bottom: 1.4mm; margin-bottom: 2.6mm; }
+h3 { font-size: 11.8pt; color: #293d32; }
+.line { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+.date { font-size: 9.7pt; color: #56665b; white-space: nowrap; flex-shrink: 0; }
+.entry + .entry { margin-top: 5.2mm; }
+section + section { margin-top: 5.3mm; }
+.skills p + p { margin-top: 1.3mm; }
+.continuation h1 { font-size: 21pt; }
+.continuation .role { font-size: 11pt; }
+.project .meta { color: #4b6658; }
+.page-number { position: absolute; bottom: 6mm; right: 17mm; color: #69756e; font-size: 9pt; }
+
+
+body { font-size: 10.4pt; line-height: 1.36; }
+.sheet { padding: 11mm 15mm 11mm; }
+header { padding-bottom: 3mm; margin-bottom: 4mm; }
+h1 { font-size: 25pt; }
+h2 { font-size: 12.5pt; padding-bottom: 1.1mm; margin-bottom: 2.2mm; }
+h3 { font-size: 11.4pt; }
+.entry + .entry { margin-top: 3.7mm; }
+section + section { margin-top: 4.1mm; }
+li + li { margin-top: 0.9mm; }
+.page-number { right: 15mm; }
+
+  </style>
+</head>
+<body>
+
+<main>
+  <article class="sheet">
+    <header>
+      <h1>Adrian Vale Mercer</h1>
+      <p class="role">Machine Learning Engineer</p>
+      <div class="contact"><span>adrian.vale34@example.com</span><span>+1 (202) 555-0134</span><span>Ho Chi Minh City, Vietnam</span></div>
+    </header>
+    <section>
+      <h2>Professional Profile</h2>
+      <p>Machine learning engineer with five years of full-time experience delivering computer vision and predictive models from data preparation through production monitoring. Specializes in robust evaluation, inference optimization and reproducible training workflows for industrial applications.</p>
+    </section>
+    <section>
+      <h2>Career History</h2>
+      <div class="entry">
+        <div class="line"><h3>Machine Learning Engineer</h3><span class="date">2024-07 — Present</span></div>
+        <p class="meta">Larkspan Intelligence Systems</p>
+        <ul>
+          <li>Led development of a PyTorch-based visual inspection service for three production lines, raising defect recall from 83% to 94% at the agreed false-positive operating point.</li>
+          <li>Converted trained models to ONNX and profiled TensorRT execution, reducing p95 inference latency from 112 ms to 46 ms on the target edge GPU.</li>
+          <li>Implemented MLflow experiment tracking and model registry gates, linking training runs to dataset versions and approval records.</li>
+          <li>Defined monitoring alerts for feature drift and confidence distributions; investigated weekly model-health reports with manufacturing engineers.</li>
+          <li>Mentored two junior developers on data leakage prevention, calibration and reproducible benchmark design.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="line"><h3>ML Engineer</h3><span class="date">2022-01 — 2024-06</span></div>
+        <p class="meta">Sablefern Forecasting Labs</p>
+        <ul>
+          <li>Developed LightGBM demand forecasts for 1,400 stocked products, improving weighted absolute percentage error from 23.1% to 17.8% against a seasonal baseline.</li>
+          <li>Built feature extraction jobs with Apache Airflow and pandas; added point-in-time joins to prevent leakage from future purchase events.</li>
+          <li>Created batch scoring workflows on Linux, recording prediction quality and execution duration in PostgreSQL for operational reviews.</li>
+          <li>Prepared model comparison reports with probability-calibration plots and subgroup metrics to guide release decisions.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="skills">
+      <h2>Skills</h2>
+      <p><strong>Programming:</strong> Python, SQL, C++.</p>
+      <p><strong>Machine learning:</strong> PyTorch, LightGBM, scikit-learn, OpenCV, NumPy, pandas; computer vision, classification, time-series forecasting.</p>
+      <p><strong>MLOps and serving:</strong> MLflow, Apache Airflow, FastAPI, ONNX, TensorRT, Git, Linux, automated testing.</p>
+      <p><strong>Evaluation:</strong> PR-AUC, recall at fixed precision, WAPE, cross-validation, calibration, drift monitoring.</p>
+    </section>
+    <div class="page-number">1 / 2</div>
+  </article>
+  <article class="sheet">
+    <header class="continuation">
+      <h1>Adrian Vale Mercer</h1>
+      <p class="role">Machine Learning Engineer</p>
+    </header>
+    <section>
+      <h2>Technical Projects</h2>
+      <div class="entry project">
+        <div class="line"><h3>EdgeSight — Surface Defect Inspection</h3><span class="date">2025-02 — 2026-10</span></div>
+        <p class="meta">Larkspan Intelligence Systems</p>
+        <ul>
+          <li>Assembled a training dataset of 24,000 labeled surface images and introduced batch-aware splits to prevent nearly identical items entering both training and validation sets.</li>
+          <li>Compared segmentation and detection architectures, selecting a lightweight detector after benchmarking recall against end-to-end processing time.</li>
+          <li>Packaged the FastAPI inference service in Docker with pinned package versions so the release could be reproduced across staging hosts.</li>
+          <li>Added automated smoke tests using reference images and validated a rollback procedure before deployment to the inspection stations.</li>
+        </ul>
+      </div>
+      <div class="entry project">
+        <div class="line"><h3>DemandPulse — Store-Level Forecasting</h3><span class="date">2023-03 — 2024-05</span></div>
+        <p class="meta">Sablefern Forecasting Labs</p>
+        <ul>
+          <li>Constructed lag, promotion and holiday features from 30 months of sales; evaluated forecasts with rolling-origin validation.</li>
+          <li>Published seven-day replenishment forecasts through scheduled batch jobs and included low-confidence flags for sparse-demand items.</li>
+          <li>Reduced training runtime from 96 minutes to 38 minutes through feature caching and tree-model parameter tuning.</li>
+        </ul>
+      </div>
+      <div class="entry project">
+        <div class="line"><h3>ShiftLens — Model Drift Monitor</h3><span class="date">2026-01 — 2026-08</span></div>
+        <p class="meta">Larkspan Intelligence Systems</p>
+        <ul>
+          <li>Built a reference-window comparison for image embeddings and classification confidence, tracking distribution shift using population stability index and distance metrics.</li>
+          <li>Exposed a daily JSON health summary and configured threshold-based alerts; cut median drift-investigation preparation from 45 to 15 minutes.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="line"><h3>BEng in Computer Engineering</h3><span class="date">2017-09 — 2021-12</span></div>
+        <p class="meta">Briarfield Institute of Technology | GPA: 3.68/4.00</p>
+        <p>Capstone: Benchmarking lightweight convolutional networks for embedded visual classification.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Certifications</h2>
+      <div class="entry">
+        <div class="line"><h3>Production ML Systems Practitioner</h3><span class="date">2025-09</span></div>
+        <p class="meta">Hollowpine Technical Academy</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3>Applied Cloud Data Pipelines</h3><span class="date">2023-11</span></div>
+        <p class="meta">Reedstone Learning Center</p>
+      </div>
+    </section>
+    <div class="page-number">2 / 2</div>
+  </article>
+</main>
+
+</body>
+</html>

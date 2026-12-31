@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vũ Linh Duy — Backend Developer</title>
+  <style>
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  font-size: 10.7pt; line-height: 1.43; color: #222a34;
+  background: #e9edf1;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; min-height: 296mm; margin: 12mm auto;
+  background: #fff; position: relative;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 750; line-height: 1.1; }
+h2 { font-weight: 700; line-height: 1.24; }
+h3 { font-size: 11.3pt; line-height: 1.3; }
+p + p { margin-top: 1.6mm; }
+ul { padding-left: 5mm; margin-top: 1.2mm; }
+li + li { margin-top: 1.4mm; }
+section + section { margin-top: 5.5mm; }
+.entry + .entry { margin-top: 4.2mm; }
+.entry, .contact, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+.contact { overflow-wrap: anywhere; }
+.meta { color: #56616d; font-size: 9.7pt; margin-top: 0.8mm; }
+@media screen and (max-width: 210mm) {
+  .sheet { margin: 0; }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white; }
+  .sheet { margin: 0; width: 210mm; min-height: 296mm; box-shadow: none; }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+}
+
+
+.sheet { display: grid; grid-template-columns: 65mm minmax(0, 1fr); align-items: stretch; }
+aside { background: #164e51; color: #f4fbfa; padding: 13mm 7mm; }
+aside section + section { margin-top: 7mm; }
+aside h2 { font-size: 12pt; color: #b9f2e4; border-bottom: 1px solid #619494; padding-bottom: 1.6mm; margin-bottom: 2.4mm; }
+aside p, aside li { font-size: 10.1pt; line-height: 1.5; }
+aside .meta { color: #c6e3de; font-size: 9.3pt; }
+aside .entry + .entry { margin-top: 3mm; }
+aside strong { color: #fff; }
+.contact { display: grid; gap: 1.3mm; margin-top: 2mm; }
+.contact .label { display: block; color: #b9f2e4; font-size: 9pt; font-weight: 700; }
+.content { padding: 14mm 11mm 12mm 10mm; min-width: 0; }
+header { margin-bottom: 6mm; }
+h1 { font-size: 27pt; color: #164e51; }
+.role { color: #3f6e6b; font-size: 15pt; font-weight: 700; margin-top: 1.8mm; }
+.summary { margin-top: 3.5mm; }
+.content h2 { font-size: 12.4pt; color: #164e51; background: #e8f3f0; padding: 1.7mm 2.3mm; margin-bottom: 3mm; }
+.content .meta { font-size: 9.8pt; }
+.content .entry + .entry { margin-top: 5mm; }
+
+
+body { font-size: 10.4pt; line-height: 1.37; }
+.content { padding-top: 12mm; padding-bottom: 10mm; }
+.content section + section { margin-top: 4.5mm; }
+.content .entry + .entry { margin-top: 4mm; }
+.content li + li { margin-top: 1mm; }
+
+  </style>
+</head>
+<body>
+
+<main class="sheet">
+  <aside>
+    <section>
+      <h2>Thông tin cá nhân</h2>
+      <div class="contact">
+        <div><span class="label">Email</span> linh.duy32@example.com</div>
+        <div><span class="label">SĐT</span> 000 000 0032</div>
+        <div><span class="label">Nơi ở</span> Đà Nẵng, Việt Nam</div>
+      </div>
+    </section>
+    <section>
+      <h2>Năng lực kỹ thuật</h2>
+      <p><strong>Backend</strong><br>Java 17, Spring Boot, Node.js, TypeScript</p>
+      <p><strong>Dữ liệu</strong><br>PostgreSQL, Redis, MongoDB</p>
+      <p><strong>Tích hợp</strong><br>REST API, Kafka, OAuth 2.0, JWT</p>
+      <p><strong>Triển khai</strong><br>Docker, GitLab CI/CD, Linux</p>
+      <p><strong>Kiểm thử</strong><br>JUnit, Mockito, Postman</p>
+    </section>
+    <section>
+      <h2>Quá trình đào tạo</h2>
+      <div class="entry">
+        <p><strong>Đại học Kỹ thuật Vịnh Ngọc</strong></p>
+        <p>Cử nhân Công nghệ thông tin</p>
+        <p class="meta">09.2020 — 12.2024</p>
+        <p>GPA: 3,36/4,00</p>
+      </div>
+    </section>
+    <section>
+      <h2>Chứng nhận</h2>
+      <div class="entry">
+        <p><strong>Java Backend Engineering</strong></p>
+        <p>Học viện Vệt Lam</p>
+        <p class="meta">05.2025</p>
+      </div>
+      <div class="entry">
+        <p><strong>Database Performance Fundamentals</strong></p>
+        <p>Trung tâm Đào tạo Sóng Bạc</p>
+        <p class="meta">04.2026</p>
+      </div>
+    </section>
+  </aside>
+  <div class="content">
+    <header>
+      <h1>Vũ Linh Duy</h1>
+      <p class="role">Backend Developer</p>
+      <p class="summary">Lập trình viên backend với 2 năm kinh nghiệm toàn thời gian, tập trung vào dịch vụ REST, tối ưu truy vấn và xử lý tác vụ bất đồng bộ cho sản phẩm quản lý đơn hàng.</p>
+    </header>
+    <section>
+      <h2>Lịch sử làm việc</h2>
+      <div class="entry">
+        <h3>Backend Developer</h3>
+        <p class="meta">Công ty Cổ phần Mạch San Hô | 09.2025 — hiện tại</p>
+        <ul>
+          <li>Phát triển 18 API quản lý tồn kho bằng Spring Boot và PostgreSQL, bổ sung kiểm tra quyền truy cập bằng JWT.</li>
+          <li>Tối ưu câu lệnh SQL và tạo chỉ mục tổng hợp, giảm độ trễ p95 của API tra cứu từ 420 ms xuống 165 ms.</li>
+          <li>Dùng Kafka để tách luồng cập nhật tồn kho và tạo cơ chế chống xử lý trùng sự kiện khi hệ thống gửi lại bản tin.</li>
+          <li>Xây dựng kiểm thử tích hợp với JUnit và Testcontainers cho các luồng nhập hàng, nâng độ bao phủ mô-đun lên 81%.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Junior Backend Developer</h3>
+        <p class="meta">Công ty TNHH Hạt Mây Code | 01.2025 — 08.2025</p>
+        <ul>
+          <li>Viết API quản lý lịch đặt dịch vụ bằng Node.js và TypeScript, xác thực dữ liệu với Zod.</li>
+          <li>Thêm Redis cache cho danh mục dịch vụ, giảm khoảng 35% lượt truy vấn lặp tới cơ sở dữ liệu.</li>
+          <li>Thiết lập quy trình chạy unit test tự động trên GitLab CI/CD trước khi hợp nhất mã nguồn.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Sản phẩm đã phát triển</h2>
+      <div class="entry">
+        <h3>StockRelay — Dịch vụ đồng bộ tồn kho</h3>
+        <p class="meta">02.2026 — 06.2026</p>
+        <ul>
+          <li>Thiết kế consumer Kafka theo khóa mã hàng, kết hợp bảng outbox và retry để đồng bộ các kho bán lẻ.</li>
+          <li>Chạy kiểm thử tải bằng k6 ở mức 150 sự kiện/giây, không mất sự kiện trong bài kiểm tra 30 phút.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>BookSlot — API đặt lịch</h3>
+        <p class="meta">03.2025 — 07.2025</p>
+        <ul>
+          <li>Áp dụng transaction và khóa bản ghi để ngăn hai khách đặt cùng khung giờ.</li>
+          <li>Tạo tài liệu OpenAPI cho nhóm frontend kiểm thử 12 endpoint.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

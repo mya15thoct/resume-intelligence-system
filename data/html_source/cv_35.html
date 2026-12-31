@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrian Vail Mercer — Junior AI Engineer</title>
+  <style>
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  font-size: 10.7pt; line-height: 1.43; color: #222a34;
+  background: #e9edf1;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; min-height: 296mm; margin: 12mm auto;
+  background: #fff; position: relative;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 750; line-height: 1.1; }
+h2 { font-weight: 700; line-height: 1.24; }
+h3 { font-size: 11.3pt; line-height: 1.3; }
+p + p { margin-top: 1.6mm; }
+ul { padding-left: 5mm; margin-top: 1.2mm; }
+li + li { margin-top: 1.4mm; }
+section + section { margin-top: 5.5mm; }
+.entry + .entry { margin-top: 4.2mm; }
+.entry, .contact, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+.contact { overflow-wrap: anywhere; }
+.meta { color: #56616d; font-size: 9.7pt; margin-top: 0.8mm; }
+@media screen and (max-width: 210mm) {
+  .sheet { margin: 0; }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white; }
+  .sheet { margin: 0; width: 210mm; min-height: 296mm; box-shadow: none; }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+}
+
+
+body { color: #292638; }
+.sheet { background: #fff; }
+header { background: #f0edf9; padding: 13mm 14mm 7mm; border-top: 3mm solid #6c55a2; }
+h1 { color: #3f2c73; font-size: 28pt; }
+.role { font-size: 14pt; font-weight: 700; color: #6a509b; margin-top: 1.2mm; }
+.contact { display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; font-size: 10pt; margin-top: 2.4mm; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 59mm; align-items: stretch; min-height: 225mm; }
+.content { padding: 8mm 8mm 12mm 14mm; min-width: 0; }
+aside { background: #f5f3fa; padding: 8mm 8mm 10mm 6mm; border-left: 1px solid #e5dfef; }
+h2 { font-size: 12pt; color: #5d468f; padding-bottom: 1.2mm; border-bottom: 1px solid #bcb0d5; margin-bottom: 2.6mm; }
+h3 { color: #352a52; }
+.meta { font-size: 9.5pt; color: #655b73; }
+aside p { font-size: 10pt; }
+aside h3 { font-size: 10.6pt; }
+aside section + section { margin-top: 7mm; }
+aside p + p { margin-top: 2mm; }
+.content section + section { margin-top: 6mm; }
+.content .entry + .entry { margin-top: 4.5mm; }
+
+
+body { font-size: 10.25pt; line-height: 1.36; }
+header { padding: 10mm 13mm 6mm; }
+.columns { grid-template-columns: minmax(0, 1fr) 57mm; min-height: 225mm; }
+.content { padding: 6mm 7mm 9mm 13mm; }
+aside { padding: 6mm 6mm 9mm 5mm; }
+aside section + section { margin-top: 5.5mm; }
+.content section + section { margin-top: 4.5mm; }
+.content .entry + .entry { margin-top: 3.5mm; }
+li + li { margin-top: 0.8mm; }
+
+  </style>
+</head>
+<body>
+
+<main class="sheet">
+  <header>
+    <h1>Adrian Vail Mercer</h1>
+    <p class="role">Junior AI Engineer</p>
+    <div class="contact"><span>adrian.vail35@example.com</span><span>+1 (202) 555-0135</span><span>Da Nang, Vietnam</span></div>
+  </header>
+  <div class="columns">
+    <div class="content">
+      <section>
+        <h2>About Me</h2>
+        <p>Early-career AI engineer with hands-on experience building text classification and retrieval tools. Interested in applied natural language processing, evaluation datasets and reliable integration of ML outputs into software products.</p>
+      </section>
+      <section>
+        <h2>Employment &amp; Internships</h2>
+        <div class="entry">
+          <h3>Junior AI Engineer</h3>
+          <p class="meta">Juniper Quill AI | 2026 Jul – Current</p>
+          <ul>
+            <li>Fine-tuned a small BERT classifier for six customer-support categories, achieving macro-F1 of 0.88 on held-out tickets.</li>
+            <li>Developed an embedding-based FAQ retrieval API using Sentence Transformers and FAISS; increased top-5 retrieval recall from 71% to 89%.</li>
+            <li>Added confidence thresholds and fallback routing for ambiguous requests, logging low-confidence cases for annotation.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>AI Engineering Intern (part-time)</h3>
+          <p class="meta">Dawnplume Language Studio | 2026 Feb – 2026 May</p>
+          <ul>
+            <li>Cleaned 3,200 Vietnamese text samples by normalizing Unicode, removing duplicates and retaining accented characters.</li>
+            <li>Wrote a notebook comparing TF-IDF and transformer embeddings for short-text similarity; summarized errors in a review spreadsheet.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Project Portfolio</h2>
+        <div class="entry">
+          <h3>HelpDocs Finder</h3>
+          <p class="meta">2026 Aug – 2026 Nov</p>
+          <ul>
+            <li>Indexed 420 knowledge-base articles with hybrid keyword and vector search, returning ranked excerpts through a FastAPI endpoint.</li>
+            <li>Created 100 test queries and measured mean reciprocal rank of 0.78 after tuning ranking weights.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>Receipt Field Extractor</h3>
+          <p class="meta">2025 Oct – 2026 Jan</p>
+          <ul>
+            <li>Combined Tesseract OCR with regular expressions to extract dates, totals and vendor names from scanned receipts.</li>
+            <li>Reached 84% exact-match accuracy for total amounts on a 200-document evaluation set.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <aside>
+      <section>
+        <h2>Technical Stack</h2>
+        <p><strong>Languages</strong><br>Python, SQL, JavaScript</p>
+        <p><strong>ML &amp; NLP</strong><br>PyTorch, Transformers, scikit-learn, Sentence Transformers</p>
+        <p><strong>Data &amp; Search</strong><br>pandas, FAISS, PostgreSQL, Tesseract OCR</p>
+        <p><strong>Engineering</strong><br>Git, FastAPI, pytest, Docker, Linux</p>
+      </section>
+      <section>
+        <h2>Degree &amp; Studies</h2>
+        <h3>BSc in Artificial Intelligence</h3>
+        <p>Foxglade University of Engineering</p>
+        <p class="meta">2022 Sep – 2026 Jun</p>
+        <p>GPA: 3.47 / 4.00</p>
+        <p>Relevant courses: NLP, neural networks and software engineering.</p>
+      </section>
+      <section>
+        <h2>Training &amp; Certificates</h2>
+        <div class="entry">
+          <h3>Practical NLP Foundations</h3>
+          <p>Bluefern Learning Lab</p>
+          <p class="meta">2025 Dec</p>
+        </div>
+        <div class="entry">
+          <h3>Python API Development</h3>
+          <p>Mistvale Skills Institute</p>
+          <p class="meta">2026 Sep</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+</body>
+</html>

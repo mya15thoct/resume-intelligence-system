@@ -1,0 +1,67 @@
+{
+  "resume_id": "R0225",
+  "full_name": "Siti Safiya Yusof",
+  "email": "siti.safiya.yusof.0225@example.com",
+  "phone": "+60 11-0000 0225",
+  "location": "Kajang, Malaysia",
+  "job_title": "Software Engineer",
+  "job_category": "Software Engineering",
+  "employment_type": "Contract",
+  "work_arrangement": "Hybrid",
+  "expected_salary": 5000,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": null,
+  "availability": "Immediately",
+  "years_experience": 1,
+  "cgpa": 2.91,
+  "cgpa_scale": 4.0,
+  "education_institution": "Universiti Putra Malaysia",
+  "education_qualification": "Bachelor of Computer Science",
+  "graduation_year": 2024,
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "Unit Testing",
+    "Node.js",
+    "Spring Boot",
+    "React",
+    "Docker",
+    "Git",
+    "CI/CD"
+  ],
+  "languages": [
+    "Bahasa Melayu",
+    "English",
+    "Mandarin"
+  ],
+  "professional_summary": "Experienced software engineer specialising in TypeScript and JavaScript. Known for collaborative problem-solving, clear documentation and reliable delivery.",
+  "work_experience": [
+    {
+      "job_title": "Software Engineer",
+      "company": "Cahaya Creative Sdn. Bhd.",
+      "start_date": "Mar 2025",
+      "end_date": "Dec 2026",
+      "description": "Analysed client requirements for clearer stakeholder updates; applied JavaScript.",
+      "location": "Subang Jaya"
+    },
+    {
+      "job_title": "Application Developer",
+      "company": "Northbridge Logistics Sdn. Bhd.",
+      "start_date": "Jun 2024",
+      "end_date": "Oct 2025",
+      "description": "Analysed client requirements using repeatable quality controls; applied Unit Testing.",
+      "location": "Kuala Lumpur"
+    }
+  ],
+  "projects": [
+    "Unit Testing Revamp"
+  ],
+  "certifications": [
+    "ISO 9001 Awareness"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/SoftwareEngineering/R0225_Siti_Safiya_Yusof.pdf",
+  "design_template": "F05_S03",
+  "pdf_type": "text_based"
+}

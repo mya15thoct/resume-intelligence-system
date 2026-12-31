@@ -1,0 +1,68 @@
+{
+  "resume_id": "R0239",
+  "full_name": "Daniel Ross",
+  "email": "daniel.ross.0239@example.com",
+  "phone": "+60 11-0000 0239",
+  "location": "Ipoh, Malaysia",
+  "job_title": "Full Stack Developer",
+  "job_category": "Software Engineering",
+  "employment_type": "Full-time",
+  "work_arrangement": "On-site",
+  "expected_salary": 4200,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": null,
+  "availability": "1 month",
+  "years_experience": 1,
+  "cgpa": 3.32,
+  "cgpa_scale": 4.0,
+  "education_institution": "Tunku Abdul Rahman University of Management and Technology",
+  "education_qualification": "Bachelor of Information Technology",
+  "graduation_year": 2024,
+  "skills": [
+    "Agile",
+    "React",
+    "Unit Testing",
+    "Node.js",
+    "CI/CD",
+    "SQL",
+    "Docker",
+    "Git"
+  ],
+  "languages": [
+    "English",
+    "Bahasa Melayu",
+    "Mandarin"
+  ],
+  "professional_summary": "Analytical full stack developer with 1 years of relevant experience. Focused on measurable improvements using Agile, React and Unit Testing.",
+  "work_experience": [
+    {
+      "job_title": "Full Stack Developer",
+      "company": "Northbridge Operations Sdn. Bhd.",
+      "start_date": "Sep 2025",
+      "end_date": "Present",
+      "description": "Supported client requirements with attention to accuracy; applied React.",
+      "location": "Ipoh"
+    },
+    {
+      "job_title": "Software Engineer",
+      "company": "Seri Commerce Sdn. Bhd.",
+      "start_date": "Jun 2023",
+      "end_date": "Jun 2024",
+      "description": "Delivered business process documentation to reduce manual follow-up; applied Unit Testing.",
+      "location": "Melaka"
+    }
+  ],
+  "projects": [
+    "Unit Testing Revamp",
+    "Inventory Management App"
+  ],
+  "certifications": [
+    "Google Analytics Certification",
+    "LinkedIn Learning Certificate"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/SoftwareEngineering/R0239_Daniel_Ross.pdf",
+  "design_template": "F03_S03",
+  "pdf_type": "text_based"
+}

@@ -1,0 +1,77 @@
+{
+  "resume_id": "R0070",
+  "full_name": "Danish Adriana Azman",
+  "email": "danish.adriana.azman.0070@example.com",
+  "phone": "+60 11-0000 0070",
+  "location": "Kuantan, Malaysia",
+  "job_title": "Junior Data Scientist",
+  "job_category": "Data Science",
+  "employment_type": "Full-time",
+  "work_arrangement": "Hybrid",
+  "expected_salary": 9600,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": 8300,
+  "availability": "Immediately",
+  "years_experience": 8,
+  "cgpa": 3.44,
+  "cgpa_scale": 4.0,
+  "education_institution": "Universiti Malaysia Sarawak",
+  "education_qualification": "Bachelor of Computer Science (Data Science)",
+  "graduation_year": 2012,
+  "skills": [
+    "Data Cleaning",
+    "Machine Learning",
+    "Statistics",
+    "Python",
+    "scikit-learn",
+    "Tableau",
+    "Pandas",
+    "ETL",
+    "Power BI",
+    "Excel"
+  ],
+  "languages": [
+    "English",
+    "Bahasa Melayu",
+    "Tamil"
+  ],
+  "professional_summary": "Experienced junior data scientist specialising in Data Cleaning and Machine Learning. Known for collaborative problem-solving, clear documentation and reliable delivery.",
+  "work_experience": [
+    {
+      "job_title": "Junior Data Scientist",
+      "company": "Clearview Analytics Sdn. Bhd.",
+      "start_date": "Oct 2023",
+      "end_date": "Present",
+      "description": "Optimised service response workflows for clearer stakeholder updates; applied Machine Learning.",
+      "location": "Kuala Lumpur"
+    },
+    {
+      "job_title": "Junior Data Scientist",
+      "company": "Meridian Distribution Sdn. Bhd.",
+      "start_date": "Oct 2022",
+      "end_date": "Dec 2025",
+      "description": "Maintained client requirements for clearer stakeholder updates; applied Statistics.",
+      "location": "Kuala Lumpur"
+    },
+    {
+      "job_title": "Data Analyst",
+      "company": "Bridgepoint Resources Sdn. Bhd.",
+      "start_date": "Aug 2022",
+      "end_date": "Aug 2025",
+      "description": "Prepared weekly performance reports using repeatable quality controls; applied Python.",
+      "location": "Cyberjaya"
+    }
+  ],
+  "projects": [
+    "Data Pipeline Optimization",
+    "Sales Forecasting Dashboard"
+  ],
+  "certifications": [
+    "ISO 9001 Awareness"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/DataScience/R0070_Danish_Adriana_Azman.pdf",
+  "design_template": "F04_S01",
+  "pdf_type": "rasterized_195dpi"
+}

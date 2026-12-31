@@ -1,0 +1,36 @@
+resume_id,file,input_type,layout,pages,candidate,source_dataset,source_file,license,synthetic,downloaded,transform,reference_skills_not_in_text
+cv_01,cv_01.pdf,scanned_pdf,multi,1,Danish Adriana Azman,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0070,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",unchecked (no text layer)
+cv_02,cv_02.pdf,scanned_pdf,single,1,John Robinson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08473,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_03,cv_03.pdf,text_pdf,designed,1,Rachel Harris,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_09940,CC0 1.0,yes,2026-12-29,none,1/19
+cv_04,cv_04.jpg,image,multi,1,Marcus Wong,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0196,CC0 1.0,yes,2026-12-29,"simulated phone photo (perspective, shadow, blur, noise)",0/10
+cv_05,cv_05.jpg,image,single,1,Meagan Johnston,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_00845,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",1/32
+cv_06,cv_06.pdf,text_pdf,multi,1,Caitlin Skinner,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_04009,CC0 1.0,yes,2026-12-29,none,1/29
+cv_07,cv_07.pdf,text_pdf,multi,1,Paul Thompson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_04668,CC0 1.0,yes,2026-12-29,none,0/19
+cv_08,cv_08.pdf,scanned_pdf,single,2,Stephanie Wilson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_07521,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_09,cv_09.pdf,text_pdf,designed,1,Ashley Cummings,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_09428,CC0 1.0,yes,2026-12-29,none,12/23
+cv_10,cv_10.pdf,scanned_pdf,single,1,Valerie Robinson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_07875,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_11,cv_11.pdf,text_pdf,multi,1,Siti Safiya Yusof,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0225,CC0 1.0,yes,2026-12-29,none,0/9
+cv_12,cv_12.jpg,image,multi,1,Daniel Ross,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0239,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",0/8
+cv_13,cv_13.jpg,image,designed,1,Brandon Williams,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_09109,CC0 1.0,yes,2026-12-29,"simulated phone photo (perspective, shadow, blur, noise)",1/27
+cv_14,cv_14.png,image,single,1,Patricia Johnson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_01063,CC0 1.0,yes,2026-12-29,rendered to PNG,0/30
+cv_15,cv_15.pdf,scanned_pdf,multi,1,Zachary Fuentes,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08328,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_16,cv_16.png,image,designed,1,Monica Stanley,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_06510,CC0 1.0,yes,2026-12-29,rendered to PNG,0/22
+cv_17,cv_17.pdf,text_pdf,single,1,Sabrina Koch,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_00790,CC0 1.0,yes,2026-12-29,none,1/23
+cv_18,cv_18.pdf,scanned_pdf,single,2,Stephanie Thomas,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_07161,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_19,cv_19.pdf,scanned_pdf,multi,1,Arif Faris Salleh,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0170,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",unchecked (no text layer)
+cv_20,cv_20.pdf,text_pdf,single,2,Brittany Barber,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_00378,CC0 1.0,yes,2026-12-29,none,0/25
+cv_21,cv_21.pdf,scanned_pdf,multi,1,Elizabeth Cooper,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_08170,CC0 1.0,yes,2026-12-29,none,unchecked (no text layer)
+cv_22,cv_22.jpg,image,designed,1,Michelle Gallagher,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_06784,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",1/20
+cv_23,cv_23.pdf,text_pdf,single,2,Lisa Mcknight,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_00494,CC0 1.0,yes,2026-12-29,none,1/29
+cv_24,cv_24.png,image,multi,1,Amber Anderson,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_04919,CC0 1.0,yes,2026-12-29,rendered to PNG,0/30
+cv_25,cv_25.pdf,text_pdf,multi,1,Nancy Franco,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_03392,CC0 1.0,yes,2026-12-29,none,0/23
+cv_26,cv_26.pdf,text_pdf,multi,1,Aisyah Aiman Idris,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0105,CC0 1.0,yes,2026-12-29,none,0/9
+cv_27,cv_27.jpg,image,single,1,Valerie Nichols,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_05502,CC0 1.0,yes,2026-12-29,"simulated phone photo (perspective, shadow, blur, noise)",0/21
+cv_28,cv_28.pdf,text_pdf,single,1,Hector Cabrera,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_01515,CC0 1.0,yes,2026-12-29,none,2/22
+cv_29,cv_29.pdf,text_pdf,single,2,Lawrence Johns,https://www.kaggle.com/datasets/anasahmad25/cv-parsing-eramatch,cv_00744,CC0 1.0,yes,2026-12-29,none,1/25
+cv_30,cv_30.pdf,scanned_pdf,designed,1,Hakim Hakimi Rahman,https://www.kaggle.com/datasets/xiaorou0510/resume-pdf,R0250,CC0 1.0,yes,2026-12-29,"simulated scan (skew, blur, noise)",unchecked (no text layer)
+cv_31,cv_31.pdf,text_pdf,single,1,Đặng Gia Khôi,ChatGPT-generated (fictional person),html_source/cv_31.html,n/a (self-made),yes,2026-12-29,HTML printed to PDF with Chrome,n/a (no reference)
+cv_32,cv_32.pdf,text_pdf,multi,1,Vũ Linh Duy,ChatGPT-generated (fictional person),html_source/cv_32.html,n/a (self-made),yes,2026-12-29,HTML printed to PDF with Chrome,n/a (no reference)
+cv_33,cv_33.pdf,text_pdf,designed,1,Nora Elin Wexley,ChatGPT-generated (fictional person),html_source/cv_33.html,n/a (self-made),yes,2026-12-29,HTML printed to PDF with Chrome,n/a (no reference)
+cv_34,cv_34.pdf,text_pdf,single,2,Adrian Vale Mercer,ChatGPT-generated (fictional person),html_source/cv_34.html,n/a (self-made),yes,2026-12-29,HTML printed to PDF with Chrome,n/a (no reference)
+cv_35,cv_35.pdf,text_pdf,multi,1,Adrian Vail Mercer,ChatGPT-generated (fictional person),html_source/cv_35.html,n/a (self-made),yes,2026-12-29,HTML printed to PDF with Chrome,n/a (no reference)

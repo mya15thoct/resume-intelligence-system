@@ -1,0 +1,77 @@
+{
+  "resume_id": "R0250",
+  "full_name": "Hakim Hakimi Rahman",
+  "email": "hakim.hakimi.rahman.0250@example.com",
+  "phone": "+60 11-0000 0250",
+  "location": "Kuching, Malaysia",
+  "job_title": "Application Developer",
+  "job_category": "Software Engineering",
+  "employment_type": "Full-time",
+  "work_arrangement": "On-site",
+  "expected_salary": 9300,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": 7300,
+  "availability": "Immediately",
+  "years_experience": 11,
+  "cgpa": 3.23,
+  "cgpa_scale": 4.0,
+  "education_institution": "Universiti Malaysia Sabah",
+  "education_qualification": "Bachelor of Software Engineering",
+  "graduation_year": 2016,
+  "skills": [
+    "Agile",
+    "JavaScript",
+    "TypeScript",
+    "SQL",
+    "Node.js",
+    "C++",
+    "Docker",
+    "Python",
+    "Git",
+    "Java"
+  ],
+  "languages": [
+    "English",
+    "Bahasa Melayu",
+    "Mandarin"
+  ],
+  "professional_summary": "Experienced application developer specialising in Agile and JavaScript. Known for collaborative problem-solving, clear documentation and reliable delivery.",
+  "work_experience": [
+    {
+      "job_title": "Application Developer",
+      "company": "Silverline Technology Sdn. Bhd.",
+      "start_date": "Feb 2022",
+      "end_date": "Present",
+      "description": "Supported internal quality reviews using repeatable quality controls; applied JavaScript.",
+      "location": "Miri"
+    },
+    {
+      "job_title": "Application Developer",
+      "company": "Vista Commerce Sdn. Bhd.",
+      "start_date": "Sep 2023",
+      "end_date": "Jun 2025",
+      "description": "Supported project tracking dashboards for clearer stakeholder updates; applied TypeScript.",
+      "location": "Rawang"
+    },
+    {
+      "job_title": "Software Engineer",
+      "company": "Summit Group Sdn. Bhd.",
+      "start_date": "Aug 2024",
+      "end_date": "Jun 2025",
+      "description": "Improved customer-facing workflows using repeatable quality controls; applied SQL.",
+      "location": "Subang Jaya"
+    }
+  ],
+  "projects": [
+    "Inventory Management App",
+    "Unit Testing Revamp"
+  ],
+  "certifications": [
+    "ISO 9001 Awareness"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/SoftwareEngineering/R0250_Hakim_Hakimi_Rahman.pdf",
+  "design_template": "F05_S02",
+  "pdf_type": "rasterized_195dpi"
+}

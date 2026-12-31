@@ -1,0 +1,782 @@
+{
+  "cv_04": {
+    "name": "Marcus Wong",
+    "email": "marcus.wong.0196@example.com",
+    "phone": "+60 11-0000 0196",
+    "education": [
+      {
+        "institution": "UCSI University",
+        "degree": "Bachelor of Software Engineering",
+        "start_date": null,
+        "end_date": "2024",
+        "gpa": "3.53/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Bintang Services Sdn. Bhd.",
+        "title": "Python Software Engineer",
+        "start_date": "2024-05",
+        "end_date": "2026-10"
+      },
+      {
+        "company": "Tebrau Operations Sdn. Bhd.",
+        "title": "Automation Developer",
+        "start_date": "2023-10",
+        "end_date": "2024-10"
+      }
+    ],
+    "skills": [
+      "Flask",
+      "Python",
+      "SQL",
+      "Pytest",
+      "PostgreSQL",
+      "AWS",
+      "FastAPI",
+      "Linux",
+      "Django",
+      "Git"
+    ],
+    "projects": [
+      {
+        "name": "REST Service Migration"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "LinkedIn Learning Certificate",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "cv_05": {
+    "name": "Meagan Johnston",
+    "email": "meagan.johnston@gmail.com",
+    "phone": "(493)295-7875x2070",
+    "education": [
+      {
+        "institution": "UT Austin",
+        "degree": "Ph.D. in Data Science",
+        "start_date": null,
+        "end_date": "2023",
+        "gpa": null
+      },
+      {
+        "institution": "University of Toronto",
+        "degree": "M.Eng. in Computer Science",
+        "start_date": null,
+        "end_date": "2021",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Microsoft",
+        "title": "Release Engineer",
+        "start_date": "2023-03",
+        "end_date": "Present"
+      }
+    ],
+    "skills": [
+      "Python",
+      "HCL",
+      "YAML",
+      "CDK",
+      "Crossplane",
+      "Terraform",
+      "Pulumi",
+      "CloudFormation",
+      "Istio",
+      "Envoy",
+      "Podman",
+      "GitLab CI",
+      "Tekton",
+      "Azure DevOps",
+      "CircleCI",
+      "Jenkins",
+      "Opsgenie",
+      "Grafana",
+      "VictoriaMetrics",
+      "Hetzner",
+      "Linode",
+      "GCP",
+      "Oracle Cloud",
+      "Seldon",
+      "TorchServe",
+      "Triton Inference Server",
+      "Kubeflow",
+      "MLflow",
+      "GitOps",
+      "Platform Engineering",
+      "Chaos Engineering"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_09": {
+    "name": "Ashley Cummings",
+    "email": "ashley.cummings@gmail.com",
+    "phone": "761.322.5196",
+    "education": [
+      {
+        "institution": "ETH Zurich",
+        "degree": "Ph.D. in Software Engineering",
+        "start_date": null,
+        "end_date": null,
+        "gpa": null
+      },
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Sc. in Artificial Intelligence",
+        "start_date": null,
+        "end_date": null,
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "NeuroLink Labs",
+        "title": "AI Engineer",
+        "start_date": "2023-05",
+        "end_date": "Present"
+      },
+      {
+        "company": "Uber",
+        "title": "AI Engineer",
+        "start_date": "2021-10",
+        "end_date": "2023-01"
+      }
+    ],
+    "skills": [
+      "MATLAB",
+      "Python",
+      "TensorFlow",
+      "Scikit-learn",
+      "OpenCV",
+      "Keras",
+      "Claude API",
+      "Dask"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_10": {
+    "name": "Valerie Robinson",
+    "email": "valerie.robinson@gmail.com",
+    "phone": "(667)363-1083x7868",
+    "education": [
+      {
+        "institution": "ETH Zurich",
+        "degree": "M.Sc. in Computer Science",
+        "start_date": null,
+        "end_date": "2025",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Block",
+        "title": "Data Analyst",
+        "start_date": "2025-09",
+        "end_date": "Present"
+      },
+      {
+        "company": "DataPulse",
+        "title": "Research Scientist",
+        "start_date": "2023-12",
+        "end_date": "2025-05"
+      }
+    ],
+    "skills": [
+      "Go",
+      "MATLAB",
+      "Python",
+      "LightGBM",
+      "JAX",
+      "Scikit-learn",
+      "OpenAI API",
+      "LangChain",
+      "Neptune",
+      "DVC",
+      "Dask",
+      "Kubeflow"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_13": {
+    "name": "Brandon Williams",
+    "email": "brandon.williams@gmail.com",
+    "phone": "5575009973",
+    "education": [
+      {
+        "institution": "University of Melbourne",
+        "degree": "M.Tech. in Software Engineering",
+        "start_date": null,
+        "end_date": "2018",
+        "gpa": null
+      },
+      {
+        "institution": "Purdue University",
+        "degree": "B.Eng. in Computer Science",
+        "start_date": null,
+        "end_date": "2020",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Meta",
+        "title": "LLM Engineer",
+        "start_date": "2023-07",
+        "end_date": "Present"
+      },
+      {
+        "company": "Microsoft",
+        "title": "AI Engineer",
+        "start_date": "2022-05",
+        "end_date": "2023-05"
+      },
+      {
+        "company": "Figma",
+        "title": "Platform Engineer",
+        "start_date": "2020-03",
+        "end_date": "2022-03"
+      }
+    ],
+    "skills": [
+      "Node.js",
+      "Java",
+      "TypeScript",
+      "PHP",
+      "Rust",
+      "Actix",
+      "FastAPI",
+      "CockroachDB",
+      "DynamoDB",
+      "Kafka",
+      "Docker",
+      "Kubernetes",
+      "RabbitMQ",
+      "Helm",
+      "Render",
+      "Vercel",
+      "Heroku",
+      "Hugging Face",
+      "AWS Bedrock",
+      "Replicate",
+      "REST API Design",
+      "LLM Integration",
+      "Microservices",
+      "Agile",
+      "TDD"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_15": {
+    "name": "Zachary Fuentes",
+    "email": "zachary.fuentes@yahoo.com",
+    "phone": "257-476-6421x18833",
+    "education": [
+      {
+        "institution": "Tsinghua University",
+        "degree": "M.Tech. in Mathematics",
+        "start_date": null,
+        "end_date": "2025",
+        "gpa": null
+      },
+      {
+        "institution": "ETH Zurich",
+        "degree": "Ph.D. in Data Science",
+        "start_date": null,
+        "end_date": "2022",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Figma",
+        "title": "Server-Side Developer",
+        "start_date": "2024-04",
+        "end_date": "Present"
+      }
+    ],
+    "skills": [
+      "TypeScript",
+      "Kotlin",
+      "C#",
+      "PHP",
+      "Rust",
+      "ASP.NET",
+      "Rails",
+      "Actix",
+      "LangChain",
+      "Elasticsearch",
+      "DynamoDB",
+      "SQLite",
+      "Cassandra",
+      "GitHub Actions",
+      "Nginx",
+      "ArgoCD",
+      "Jenkins",
+      "Git",
+      "Render",
+      "Vercel",
+      "Railway",
+      "GCP",
+      "Claude API",
+      "AWS Bedrock",
+      "Google Gemini",
+      "REST API Design",
+      "Agile"
+    ],
+    "projects": [
+      {
+        "name": "AutoScale Monitor"
+      },
+      {
+        "name": "SmartCache"
+      },
+      {
+        "name": "DataPipe CLI"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Developer Associate",
+        "issuer": "Amazon Web Services",
+        "date": null
+      }
+    ]
+  },
+  "cv_18": {
+    "name": "Stephanie Thomas",
+    "email": "stephanie.thomas@yahoo.com",
+    "phone": "(802)361-2893x492",
+    "education": [
+      {
+        "institution": "UC Berkeley",
+        "degree": "M.Eng. in Artificial Intelligence",
+        "start_date": null,
+        "end_date": "2013",
+        "gpa": null
+      },
+      {
+        "institution": "University of Melbourne",
+        "degree": "M.Eng. in Electrical Engineering",
+        "start_date": null,
+        "end_date": "2014",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Netflix",
+        "title": "Data Scientist",
+        "start_date": "2024-02",
+        "end_date": "Present"
+      },
+      {
+        "company": "DeployFast",
+        "title": "Data Analyst",
+        "start_date": "2020-09",
+        "end_date": "2023-10"
+      },
+      {
+        "company": "OpenAI",
+        "title": "ML Engineer",
+        "start_date": "2019-07",
+        "end_date": "2020-08"
+      },
+      {
+        "company": "Twilio",
+        "title": "Research Scientist",
+        "start_date": "2014-07",
+        "end_date": "2019-01"
+      },
+      {
+        "company": "ResumeAI",
+        "title": "Research Scientist",
+        "start_date": "2013-07",
+        "end_date": "2014-06"
+      }
+    ],
+    "skills": [
+      "MATLAB",
+      "SQL",
+      "Julia",
+      "Go",
+      "R",
+      "XGBoost",
+      "Scikit-learn",
+      "OpenAI API",
+      "Hugging Face",
+      "OpenCV",
+      "DVC",
+      "Spark",
+      "MongoDB",
+      "Qdrant",
+      "Snowflake",
+      "BigQuery",
+      "Bedrock",
+      "Databricks",
+      "Azure ML",
+      "Vector Databases",
+      "Computer Vision",
+      "MLOps",
+      "NLP",
+      "Statistical Modeling"
+    ],
+    "projects": [
+      {
+        "name": "Vector Search API"
+      },
+      {
+        "name": "Resume Parser"
+      },
+      {
+        "name": "Feature Store"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Machine Learning",
+        "issuer": "Amazon Web Services",
+        "date": "2025"
+      }
+    ]
+  },
+  "cv_20": {
+    "name": "Brittany Barber",
+    "email": "brittany.barber@protonmail.com",
+    "phone": "467-947-4689x715",
+    "education": [
+      {
+        "institution": "Imperial College London",
+        "degree": "Ph.D. in Artificial Intelligence",
+        "start_date": null,
+        "end_date": "2018",
+        "gpa": null
+      },
+      {
+        "institution": "ETH Zurich",
+        "degree": "B.A. in Cybersecurity",
+        "start_date": null,
+        "end_date": "2016",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Microsoft",
+        "title": "AI Engineer",
+        "start_date": "2023-09",
+        "end_date": "Present"
+      },
+      {
+        "company": "VectorDB Inc",
+        "title": "Data Scientist",
+        "start_date": "2020-09",
+        "end_date": "2023-07"
+      },
+      {
+        "company": "TechFlow AI",
+        "title": "Data Scientist",
+        "start_date": "2019-02",
+        "end_date": "2020-03"
+      },
+      {
+        "company": "TechFlow AI",
+        "title": "NLP Engineer",
+        "start_date": "2018-05",
+        "end_date": "2019-02"
+      }
+    ],
+    "skills": [
+      "Python",
+      "Julia",
+      "MATLAB",
+      "Scikit-learn",
+      "Claude API",
+      "Hugging Face",
+      "LlamaIndex",
+      "Dagster",
+      "Neptune",
+      "Polars",
+      "DVC",
+      "Pandas",
+      "Snowflake",
+      "Pinecone",
+      "Lambda Labs",
+      "Databricks",
+      "Hugging Face Endpoints",
+      "Bedrock",
+      "Azure ML",
+      "Feature Engineering",
+      "A/B Testing",
+      "MLOps",
+      "RAG",
+      "Computer Vision"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Databricks Certified Data Engineer",
+        "issuer": "Databricks",
+        "date": null
+      },
+      {
+        "name": "AWS Certified Machine Learning",
+        "issuer": "Amazon Web Services",
+        "date": null
+      }
+    ]
+  },
+  "cv_24": {
+    "name": "Amber Anderson",
+    "email": "amber.anderson@protonmail.com",
+    "phone": "001-701-555-5015x538",
+    "education": [
+      {
+        "institution": "UT Austin",
+        "degree": "M.Sc. in Mathematics",
+        "start_date": null,
+        "end_date": "2022",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Stripe",
+        "title": "Platform Engineer",
+        "start_date": "2023-05",
+        "end_date": "Present"
+      },
+      {
+        "company": "Quantum Edge",
+        "title": "Platform Engineer",
+        "start_date": "2022-10",
+        "end_date": "2023-04"
+      },
+      {
+        "company": "Stripe",
+        "title": "Server-Side Developer",
+        "start_date": "2021-02",
+        "end_date": "2022-06"
+      }
+    ],
+    "skills": [
+      "C#",
+      "Ruby",
+      "Kotlin",
+      "Go",
+      "Java",
+      "Gin",
+      "Actix",
+      "Spring Boot",
+      "Neon",
+      "CockroachDB",
+      "PlanetScale",
+      "MySQL",
+      "Elasticsearch",
+      "Helm",
+      "Nginx",
+      "Terraform",
+      "Kafka",
+      "Jenkins",
+      "Render",
+      "AWS",
+      "Azure",
+      "Azure OpenAI",
+      "Hugging Face",
+      "Claude API",
+      "Google Gemini",
+      "CI/CD",
+      "LLM Integration",
+      "Scrum",
+      "TDD"
+    ],
+    "projects": [
+      {
+        "name": "Schema Validator"
+      }
+    ],
+    "certifications": []
+  },
+  "cv_30": {
+    "name": "Hakim Hakimi Rahman",
+    "email": "hakim.hakimi.rahman.0250@example.com",
+    "phone": "+60 11-0000 0250",
+    "education": [
+      {
+        "institution": "Universiti Malaysia Sabah",
+        "degree": "Bachelor of Software Engineering",
+        "start_date": null,
+        "end_date": "2016",
+        "gpa": "3.23/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Silverline Technology Sdn. Bhd.",
+        "title": "Application Developer",
+        "start_date": "2022-02",
+        "end_date": "Present"
+      },
+      {
+        "company": "Vista Commerce Sdn. Bhd.",
+        "title": "Application Developer",
+        "start_date": "2023-09",
+        "end_date": "2025-06"
+      },
+      {
+        "company": "Summit Group Sdn. Bhd.",
+        "title": "Software Engineer",
+        "start_date": "2024-08",
+        "end_date": "2025-06"
+      }
+    ],
+    "skills": [
+      "Agile",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "Node.js",
+      "C++",
+      "Docker",
+      "Python",
+      "Git",
+      "Java"
+    ],
+    "projects": [
+      {
+        "name": "Inventory Management App"
+      },
+      {
+        "name": "Unit Testing Revamp"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "ISO 9001 Awareness",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "cv_31": {
+    "name": "Đặng Gia Khôi",
+    "email": "gia.khoi31@example.com",
+    "phone": "000 000 0031",
+    "education": [
+      {
+        "institution": "Đại học Công nghệ Hướng Dương Lam",
+        "degree": "Kỹ sư Kỹ thuật máy tính",
+        "start_date": "2023-09",
+        "end_date": "Present",
+        "gpa": "3.43/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty TNHH Mầm Quang AI",
+        "title": "Thực tập sinh Xử lý ảnh",
+        "start_date": "2026-06",
+        "end_date": "2026-08"
+      }
+    ],
+    "skills": [
+      "Python",
+      "C++",
+      "SQL",
+      "PyTorch",
+      "scikit-learn",
+      "OpenCV",
+      "NumPy",
+      "Pandas",
+      "Git",
+      "Linux",
+      "Jupyter Notebook",
+      "FastAPI"
+    ],
+    "projects": [
+      {
+        "name": "Phân loại ảnh có người / không có người"
+      },
+      {
+        "name": "API nhận dạng rác tái chế"
+      }
+    ],
+    "certifications": []
+  },
+  "cv_32": {
+    "name": "Vũ Linh Duy",
+    "email": "linh.duy32@example.com",
+    "phone": "000 000 0032",
+    "education": [
+      {
+        "institution": "Đại học Kỹ thuật Vịnh Ngọc",
+        "degree": "Cử nhân Công nghệ thông tin",
+        "start_date": "2020-09",
+        "end_date": "2024-12",
+        "gpa": "3.36/4.00"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Mạch San Hô",
+        "title": "Backend Developer",
+        "start_date": "2025-09",
+        "end_date": "Present"
+      },
+      {
+        "company": "Công ty TNHH Hạt Mây Code",
+        "title": "Junior Backend Developer",
+        "start_date": "2025-01",
+        "end_date": "2025-08"
+      }
+    ],
+    "skills": [
+      "Java 17",
+      "Spring Boot",
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "REST API",
+      "Kafka",
+      "OAuth 2.0",
+      "JWT",
+      "Docker",
+      "GitLab CI/CD",
+      "Linux",
+      "JUnit",
+      "Mockito",
+      "Postman"
+    ],
+    "projects": [
+      {
+        "name": "StockRelay — Dịch vụ đồng bộ tồn kho"
+      },
+      {
+        "name": "BookSlot — API đặt lịch"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Java Backend Engineering",
+        "issuer": "Học viện Vệt Lam",
+        "date": "2025-05"
+      },
+      {
+        "name": "Database Performance Fundamentals",
+        "issuer": "Trung tâm Đào tạo Sóng Bạc",
+        "date": "2026-04"
+      }
+    ]
+  }
+}

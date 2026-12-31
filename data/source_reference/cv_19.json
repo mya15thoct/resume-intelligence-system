@@ -1,0 +1,67 @@
+{
+  "resume_id": "R0170",
+  "full_name": "Arif Faris Salleh",
+  "email": "arif.faris.salleh.0170@example.com",
+  "phone": "+60 11-0000 0170",
+  "location": "Johor Bahru, Malaysia",
+  "job_title": "Automation Developer",
+  "job_category": "Python Development",
+  "employment_type": "Full-time",
+  "work_arrangement": "On-site",
+  "expected_salary": 6400,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": 5800,
+  "availability": "2 months",
+  "years_experience": 7,
+  "cgpa": 2.77,
+  "cgpa_scale": 4.0,
+  "education_institution": "Universiti Malaysia Sarawak",
+  "education_qualification": "Bachelor of Software Engineering",
+  "graduation_year": 2017,
+  "skills": [
+    "Docker",
+    "SQL",
+    "Celery",
+    "Pytest",
+    "REST APIs",
+    "Django",
+    "Redis",
+    "FastAPI"
+  ],
+  "languages": [
+    "English",
+    "Bahasa Melayu"
+  ],
+  "professional_summary": "Detail-oriented automation developer with 7 years of relevant experience. Focused on measurable improvements using Docker, SQL and Celery.",
+  "work_experience": [
+    {
+      "job_title": "Automation Developer",
+      "company": "Bridgepoint Operations Sdn. Bhd.",
+      "start_date": "Aug 2022",
+      "end_date": "Present",
+      "description": "Delivered business process documentation for clearer stakeholder updates; applied SQL.",
+      "location": "Nilai"
+    },
+    {
+      "job_title": "Automation Developer",
+      "company": "BluePeak Industries Sdn. Bhd.",
+      "start_date": "Sep 2024",
+      "end_date": "Apr 2025",
+      "description": "Prepared operational KPI summaries for clearer stakeholder updates; applied Celery.",
+      "location": "Sungai Petani"
+    }
+  ],
+  "projects": [
+    "REST Service Migration",
+    "Workflow Automation"
+  ],
+  "certifications": [
+    "Business Reporting Essentials",
+    "ITIL Foundation"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/PythonDevelopment/R0170_Arif_Faris_Salleh.pdf",
+  "design_template": "F02_S02",
+  "pdf_type": "rasterized_195dpi"
+}

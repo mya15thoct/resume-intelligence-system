@@ -1,0 +1,61 @@
+{
+  "resume_id": "R0105",
+  "full_name": "Aisyah Aiman Idris",
+  "email": "aisyah.aiman.idris.0105@example.com",
+  "phone": "+60 11-0000 0105",
+  "location": "Kulim, Malaysia",
+  "job_title": "Backend Developer",
+  "job_category": "Python Development",
+  "employment_type": "Full-time",
+  "work_arrangement": "Hybrid",
+  "expected_salary": 3200,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": null,
+  "availability": "2 months",
+  "years_experience": 0,
+  "cgpa": 3.5,
+  "cgpa_scale": 4.0,
+  "education_institution": "Universiti Teknologi MARA",
+  "education_qualification": "Bachelor of Software Engineering",
+  "graduation_year": 2025,
+  "skills": [
+    "PostgreSQL",
+    "Git",
+    "Linux",
+    "REST APIs",
+    "Flask",
+    "AWS",
+    "Celery",
+    "Redis",
+    "Python"
+  ],
+  "languages": [
+    "English",
+    "Bahasa Melayu",
+    "Cantonese"
+  ],
+  "professional_summary": "Proactive bachelor of software engineering graduate seeking opportunities in python development. Comfortable with PostgreSQL and Git in university and team projects.",
+  "work_experience": [
+    {
+      "job_title": "Project Intern",
+      "company": "Seri Creative Sdn. Bhd.",
+      "start_date": "Feb 2025",
+      "end_date": "Feb 2026",
+      "description": "Developed data quality checks using repeatable quality controls; applied Git.",
+      "location": "Bangi"
+    }
+  ],
+  "projects": [
+    "Workflow Automation",
+    "Backend API Performance"
+  ],
+  "certifications": [
+    "LinkedIn Learning Certificate",
+    "Google Analytics Certification"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/PythonDevelopment/R0105_Aisyah_Aiman_Idris.pdf",
+  "design_template": "F02_S03",
+  "pdf_type": "text_based"
+}

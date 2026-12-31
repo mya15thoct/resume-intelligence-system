@@ -1,0 +1,67 @@
+{
+  "resume_id": "R0196",
+  "full_name": "Marcus Wong",
+  "email": "marcus.wong.0196@example.com",
+  "phone": "+60 11-0000 0196",
+  "location": "Klang, Malaysia",
+  "job_title": "Python Software Engineer",
+  "job_category": "Python Development",
+  "employment_type": "Full-time",
+  "work_arrangement": "Remote",
+  "expected_salary": 3900,
+  "currency": "MYR",
+  "salary_period": "month",
+  "current_salary": 3000,
+  "availability": "2 weeks",
+  "years_experience": 2,
+  "cgpa": 3.53,
+  "cgpa_scale": 4.0,
+  "education_institution": "UCSI University",
+  "education_qualification": "Bachelor of Software Engineering",
+  "graduation_year": 2024,
+  "skills": [
+    "Flask",
+    "Python",
+    "SQL",
+    "Pytest",
+    "PostgreSQL",
+    "AWS",
+    "FastAPI",
+    "Linux",
+    "Django",
+    "Git"
+  ],
+  "languages": [
+    "English",
+    "Mandarin"
+  ],
+  "professional_summary": "Experienced python software engineer specialising in Flask and Python. Known for collaborative problem-solving, clear documentation and reliable delivery.",
+  "work_experience": [
+    {
+      "job_title": "Python Software Engineer",
+      "company": "Bintang Services Sdn. Bhd.",
+      "start_date": "May 2024",
+      "end_date": "Oct 2026",
+      "description": "Delivered client requirements to reduce manual follow-up; applied Python.",
+      "location": "Bangi"
+    },
+    {
+      "job_title": "Automation Developer",
+      "company": "Tebrau Operations Sdn. Bhd.",
+      "start_date": "Oct 2023",
+      "end_date": "Oct 2024",
+      "description": "Developed service response workflows to improve team handovers; applied SQL.",
+      "location": "Sungai Petani"
+    }
+  ],
+  "projects": [
+    "REST Service Migration"
+  ],
+  "certifications": [
+    "LinkedIn Learning Certificate"
+  ],
+  "is_synthetic": true,
+  "pdf_path": "Resumes/PythonDevelopment/R0196_Marcus_Wong.pdf",
+  "design_template": "F04_S02",
+  "pdf_type": "text_based"
+}

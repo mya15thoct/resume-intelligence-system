@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặng Gia Khôi — AI Engineer Intern</title>
+  <style>
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  font-size: 10.7pt; line-height: 1.43; color: #222a34;
+  background: #e9edf1;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; min-height: 296mm; margin: 12mm auto;
+  background: #fff; position: relative;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 750; line-height: 1.1; }
+h2 { font-weight: 700; line-height: 1.24; }
+h3 { font-size: 11.3pt; line-height: 1.3; }
+p + p { margin-top: 1.6mm; }
+ul { padding-left: 5mm; margin-top: 1.2mm; }
+li + li { margin-top: 1.4mm; }
+section + section { margin-top: 5.5mm; }
+.entry + .entry { margin-top: 4.2mm; }
+.entry, .contact, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+.contact { overflow-wrap: anywhere; }
+.meta { color: #56616d; font-size: 9.7pt; margin-top: 0.8mm; }
+@media screen and (max-width: 210mm) {
+  .sheet { margin: 0; }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white; }
+  .sheet { margin: 0; width: 210mm; min-height: 296mm; box-shadow: none; }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+}
+
+
+.sheet { padding: 15mm 17mm; border-top: 2mm solid #263e58; }
+header { padding: 1mm 0 5mm; border-bottom: 1px solid #bcc8d2; margin-bottom: 5mm; }
+h1 { font-size: 28pt; color: #203850; letter-spacing: 0.1pt; }
+.role { font-size: 13pt; color: #3c596d; font-weight: 600; margin-top: 1.5mm; }
+.contact { font-size: 10pt; margin-top: 2.8mm; display: flex; flex-wrap: wrap; gap: 1mm 5mm; }
+h2 { font-size: 12pt; color: #263e58; border-bottom: 1px solid #cbd5de; padding-bottom: 1.1mm; margin-bottom: 2.5mm; }
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+.line .date { font-size: 9.4pt; white-space: nowrap; color: #56616d; flex-shrink: 0; }
+.skill-list { display: grid; gap: 1.1mm; }
+.skill-list p { margin: 0; }
+
+
+/* Compact single-page print typography. */
+body { font-size: 10.4pt; line-height: 1.36; }
+.sheet { padding: 13mm 16mm; }
+header { margin-bottom: 4mm; padding-bottom: 4mm; }
+section + section { margin-top: 4.2mm; }
+.entry + .entry { margin-top: 3.2mm; }
+h2 { margin-bottom: 2.1mm; }
+li + li { margin-top: 0.9mm; }
+
+  </style>
+</head>
+<body>
+
+<main class="sheet">
+  <header>
+    <h1>Đặng Gia Khôi</h1>
+    <p class="role">AI Engineer Intern</p>
+    <div class="contact"><span>Email: gia.khoi31@example.com</span><span>Điện thoại: 000 000 0031</span><span>TP. Hồ Chí Minh</span></div>
+  </header>
+  <section>
+    <h2>Mục tiêu nghề nghiệp</h2>
+    <p>Sinh viên năm cuối ngành Kỹ thuật máy tính, muốn thực tập ở vị trí AI Engineer Intern. Có kinh nghiệm xử lý ảnh, huấn luyện mô hình học sâu và xây dựng API suy luận cơ bản bằng Python.</p>
+  </section>
+  <section>
+    <h2>Học vấn</h2>
+    <div class="entry">
+      <div class="line"><h3>Đại học Công nghệ Hướng Dương Lam</h3><span class="date">09/2023 – hiện tại</span></div>
+      <p class="meta">Kỹ sư Kỹ thuật máy tính | Dự kiến tốt nghiệp: 06/2027</p>
+      <p>GPA: 3,43/4,00. Học phần nổi bật: Học máy, Xử lý ảnh số, Cấu trúc dữ liệu và Giải thuật.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Kinh nghiệm thực hành</h2>
+    <div class="entry">
+      <div class="line"><h3>Thực tập sinh Xử lý ảnh</h3><span class="date">06/2026 – 08/2026</span></div>
+      <p class="meta">Công ty TNHH Mầm Quang AI</p>
+      <ul>
+        <li>Gán nhãn và rà soát 1.200 ảnh linh kiện điện tử; dùng OpenCV để loại ảnh mờ và chuẩn hóa kích thước đầu vào.</li>
+        <li>Huấn luyện thử YOLOv8n bằng PyTorch cho bài toán phát hiện lỗi bề mặt, đạt mAP@0,5 là 86% trên tập kiểm thử nội bộ.</li>
+        <li>Viết script đánh giá theo từng lớp và xuất báo cáo sai số, giúp nhóm xác định nhanh các mẫu bị nhầm.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Kỹ năng chuyên môn</h2>
+    <div class="skill-list">
+      <p><strong>Ngôn ngữ:</strong> Python, C++, SQL cơ bản.</p>
+      <p><strong>AI và thị giác máy tính:</strong> PyTorch, scikit-learn, OpenCV, NumPy, Pandas.</p>
+      <p><strong>Công cụ:</strong> Git, Linux, Jupyter Notebook, FastAPI.</p>
+      <p><strong>Ngoại ngữ:</strong> Đọc tài liệu kỹ thuật tiếng Anh.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Dự án cá nhân và học tập</h2>
+    <div class="entry">
+      <div class="line"><h3>Phân loại ảnh có người / không có người</h3><span class="date">09/2026 – 11/2026</span></div>
+      <ul>
+        <li>Xây dựng CNN gồm hai lớp tích chập và một lớp kết nối đầy đủ; chia dữ liệu ảnh 32 × 32 thành tập train, validation và test.</li>
+        <li>Thử nghiệm tăng cường dữ liệu, đạt độ chính xác 91,2% trên tập test gồm 500 ảnh.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="line"><h3>API nhận dạng rác tái chế</h3><span class="date">03/2026 – 05/2026</span></div>
+      <ul>
+        <li>Tinh chỉnh MobileNetV3 cho 5 nhóm vật liệu; dùng FastAPI trả nhãn và độ tin cậy dưới dạng JSON.</li>
+        <li>Giảm kích thước ảnh tải lên trước suy luận, đưa thời gian phản hồi trung bình xuống 180 ms trên CPU máy tính cá nhân.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

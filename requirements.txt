@@ -1,0 +1,5 @@
+google-genai==3.12.0
+jsonschema==4.26.0
+pillow==13.0.0
+pymupdf==2.3
+python-dotenv==1.2.5

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nora Elin Wexley — Data Analyst</title>
+  <style>
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  font-size: 10.7pt; line-height: 1.43; color: #222a34;
+  background: #e9edf1;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; min-height: 296mm; margin: 12mm auto;
+  background: #fff; position: relative;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 750; line-height: 1.1; }
+h2 { font-weight: 700; line-height: 1.24; }
+h3 { font-size: 11.3pt; line-height: 1.3; }
+p + p { margin-top: 1.6mm; }
+ul { padding-left: 5mm; margin-top: 1.2mm; }
+li + li { margin-top: 1.4mm; }
+section + section { margin-top: 5.5mm; }
+.entry + .entry { margin-top: 4.2mm; }
+.entry, .contact, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+.contact { overflow-wrap: anywhere; }
+.meta { color: #56616d; font-size: 9.7pt; margin-top: 0.8mm; }
+@media screen and (max-width: 210mm) {
+  .sheet { margin: 0; }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white; }
+  .sheet { margin: 0; width: 210mm; min-height: 296mm; box-shadow: none; }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+}
+
+
+.sheet { background: #fffdf9; }
+.hero { background: #28305b; color: white; padding: 12mm 15mm 8mm; border-bottom: 2.5mm solid #e79a7d; }
+.hero h1 { font-size: 31pt; letter-spacing: -0.4pt; }
+.role { font-size: 15pt; color: #ffd9c4; font-weight: 700; margin-top: 1.4mm; }
+.hero .contact { margin-top: 3mm; display: flex; gap: 6mm; flex-wrap: wrap; color: #e8eaf6; font-size: 10.2pt; }
+.content { padding: 7mm 15mm 11mm; }
+h2 { font-size: 12.5pt; color: #30376b; margin-bottom: 2.4mm; border-left: 3px solid #df8b6e; padding-left: 2.2mm; }
+h3 { color: #30376b; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+.metric { background: #f5e7df; border-top: 2px solid #d98467; padding: 2.6mm 3mm; }
+.metric strong { color: #29315d; font-size: 17pt; display: block; line-height: 1.1; }
+.metric span { font-size: 9.2pt; color: #5b4651; }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.date { flex-shrink: 0; white-space: nowrap; font-size: 9.6pt; color: #66617b; }
+section + section { margin-top: 4.2mm; }
+.entry + .entry { margin-top: 3.2mm; }
+ul { margin-top: 0.9mm; }
+li + li { margin-top: 0.6mm; }
+
+
+body { font-size: 10.25pt; line-height: 1.32; }
+.hero { padding: 8mm 14mm 5mm; }
+.hero h1 { font-size: 29pt; }
+.content { padding: 5.5mm 14mm 8mm; }
+h2 { margin-bottom: 2mm; }
+.metrics { gap: 2.5mm; margin-top: 3mm; }
+.metric { padding: 2mm 2.5mm; }
+section + section { margin-top: 3.2mm; }
+.entry + .entry { margin-top: 2.8mm; }
+
+  </style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="hero">
+    <h1>Nora Elin Wexley</h1>
+    <p class="role">Data Analyst</p>
+    <div class="contact"><span>nora.wexley33@example.com</span><span>Ho Chi Minh City, Vietnam</span></div>
+  </header>
+  <div class="content">
+    <section>
+      <h2>Professional Snapshot</h2>
+      <p>Data analyst with three years of full-time experience in retail and digital subscriptions, specializing in KPI reporting, retention and experimentation.</p>
+      <div class="metrics">
+        <div class="metric"><strong>−45%</strong><span>Reporting preparation time</span></div>
+        <div class="metric"><strong>1.8M</strong><span>Monthly event records</span></div>
+        <div class="metric"><strong>+6.2 pp</strong><span>Renewal rate uplift in A/B test</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Work Experience</h2>
+      <div class="entry">
+        <div class="line"><h3>Data Analyst — Apricot Meridian Analytics</h3><span class="date">Jul 2025 – Present</span></div>
+        <ul>
+          <li>Modeled 1.8 million monthly subscription events in BigQuery using SQL window functions and dbt incremental tables.</li>
+          <li>Automated recurring KPI dashboards in Power BI, cutting weekly report preparation from 10 hours to 5.5 hours.</li>
+          <li>Designed a renewal reminder A/B test and measured a 6.2 percentage-point increase in renewal rate for the treatment group.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="line"><h3>Associate Data Analyst — Plumvale Commerce</h3><span class="date">Jan 2024 – Jun 2025</span></div>
+        <ul>
+          <li>Reconciled daily sales and returns across 14 outlets using Python and SQL, documenting mismatched transaction identifiers.</li>
+          <li>Built Tableau stock-aging views to identify slow-moving items and prioritize markdowns.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Analytical Toolkit</h2>
+      <p><strong>Data:</strong> SQL, BigQuery, dbt, Python, pandas, Excel (Power Query).</p>
+      <p><strong>Visualization &amp; methods:</strong> Power BI, Tableau, cohort analysis, A/B testing, descriptive statistics, KPI design.</p>
+    </section>
+    <section>
+      <h2>Selected Case Studies</h2>
+      <div class="entry">
+        <div class="line"><h3>Subscription Renewal Dashboard</h3><span class="date">Feb 2026 – May 2026</span></div>
+        <p>Built DAX retention measures for 30-, 60- and 90-day cohorts, enabling churn reviews by acquisition source.</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3>Basket Affinity Explorer</h3><span class="date">Oct 2024 – Dec 2024</span></div>
+        <p>Mined 72,000 retail baskets for product pairs with lift above 1.5, creating a promotion shortlist.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Academic Background</h2>
+      <div class="line"><h3>BSc, Business Analytics — Willowfen University</h3><span class="date">Sep 2019 – Dec 2023</span></div>
+      <p class="meta">Graduated with a GPA of 3.52/4.00.</p>
+    </section>
+    <section>
+      <h2>Professional Credentials</h2>
+      <p>Applied Business Intelligence — Cairnleaf Learning Institute | Apr 2025</p>
+      <p>Experimentation &amp; Product Metrics — Northmoss Academy | Aug 2026</p>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
