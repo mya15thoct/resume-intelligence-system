@@ -517,6 +517,11 @@
       }
     ]
   },
+  "scorer_checks": {
+    "wrong_answers_rejected": "28/28",
+    "correct_answers_accepted": "15/15",
+    "mistakes": []
+  },
   "usage": {
     "extract": {
       "calls": 35,

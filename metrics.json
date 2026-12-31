@@ -466,6 +466,11 @@
       }
     ]
   },
+  "scorer_checks": {
+    "wrong_answers_rejected": "28/28",
+    "correct_answers_accepted": "15/15",
+    "mistakes": []
+  },
   "usage": {
     "extract": {
       "calls": 35,
@@ -534,7 +539,7 @@
         "answer_correctness": 1.0,
         "citation_accuracy": 1.0,
         "citation_recall": 1.0,
-        "correct_refusal_rate": 0.0,
+        "correct_refusal_rate": null,
         "wrong_refusal_rate": 0.0,
         "correct_by_type": {
           "multi": "8/8",
@@ -641,6 +646,11 @@
             "missing_citations": []
           }
         ]
+      },
+      "scorer_checks": {
+        "wrong_answers_rejected": "6/6",
+        "correct_answers_accepted": "4/4",
+        "mistakes": []
       },
       "usage": {
         "extract": {
@@ -865,6 +875,11 @@
             "missing_citations": []
           }
         ]
+      },
+      "scorer_checks": {
+        "wrong_answers_rejected": "2/2",
+        "correct_answers_accepted": "0/0",
+        "mistakes": []
       },
       "usage": {
         "extract": {
@@ -1189,6 +1204,11 @@
           }
         ]
       },
+      "scorer_checks": {
+        "wrong_answers_rejected": "5/5",
+        "correct_answers_accepted": "4/4",
+        "mistakes": []
+      },
       "usage": {
         "extract": {
           "calls": 8,
@@ -1385,7 +1405,7 @@
         "single": "1/1"
       },
       "citation_accuracy": 1.0,
-      "refusals": 0.0,
+      "refusals": null,
       "seconds_per_call": 7.64,
       "usd_questions": 0.095
     },
@@ -1399,7 +1419,7 @@
         "single": "1/1"
       },
       "citation_accuracy": 1.0,
-      "refusals": 0.0,
+      "refusals": null,
       "seconds_per_call": 7.14,
       "usd_questions": 0.081
     },

@@ -61,6 +61,11 @@ def run_eval(labels_dir: Path, output_path: Path, experiments: bool = False) -> 
         complete &= result is not None
         metrics.setdefault("other_label_sets", {})[folder.name] = result
         _write(output_path, metrics)
+    checks = [m["scorer_checks"] for m in [metrics, *metrics.get("other_label_sets", {}).values()]
+              if m and m["scorer_checks"]]
+    for key in ("wrong_answers_rejected", "correct_answers_accepted"):
+        right, total = (sum(int(c[key].split("/")[i]) for c in checks) for i in (0, 1))
+        print(f"scorer check, {key.replace('_', ' ')}: {right}/{total}")
     if experiments:
         rows = metrics["experiments"] = {}
         plan = [(name, "") for name in EXPERIMENTS] + [(name, "2") for name in REPEATED]
@@ -127,6 +132,7 @@ def _evaluate(labels_dir: Path) -> dict | None:
                        if ie_path.is_file() else None),
         "retrieval": score_retrieval(questions, rankings),
         "qa": score_answers(questions, answers, index),
+        "scorer_checks": check_scorer(labels_dir / "scorer_checks.jsonl", questions, index),
         "usage": {"extract": _usage(extraction_usage), "ask": _usage(llm.used)},
     }
     print(f"{labels_dir} run {config.ASK_RUN or 1}: " + ", ".join(f"{k} {v}" for k, v in _summary(metrics).items()))
@@ -404,8 +410,27 @@ def _values_match(text: str, question: dict, winner: str, loser: str) -> bool:
                for place, owner in zip(values, (winner, loser)))
 
 
-def _rate(values: list[bool]) -> float:
-    return round(sum(values) / len(values), 4) if values else 0.0
+def check_scorer(path: Path, questions: list[dict], index: Index) -> dict | None:
+    """Score the scorer: hand-written wrong answers must be rejected and correct ones accepted."""
+    if not path.is_file():
+        return None
+    names = {i: fold(r["resume"]["name"] or i) for i, r in index.resumes.items()}
+    by_id = {q["id"]: q for q in questions}
+    totals, mistakes = {True: [0, 0], False: [0, 0]}, []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        check = json.loads(line)
+        problem = _problem(by_id[check["id"]], {"answer": check["answer"], "answerable": True}, names)
+        right = (problem is None) == check["accept"]
+        totals[check["accept"]][0] += right
+        totals[check["accept"]][1] += 1
+        if not right:
+            mistakes.append({**check, "problem": problem})
+    return {"wrong_answers_rejected": "{}/{}".format(*totals[False]),
+            "correct_answers_accepted": "{}/{}".format(*totals[True]), "mistakes": mistakes}
+
+
+def _rate(values: list[bool]) -> float | None:
+    return round(sum(values) / len(values), 4) if values else None
 
 
 def _usage(records: list[dict]) -> dict:

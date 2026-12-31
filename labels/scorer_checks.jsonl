@@ -1,0 +1,43 @@
+{"id": "q01", "answer": "Marcus Wong did not graduate from UCSI University; his CGPA is not 3.53.", "accept": false}
+{"id": "q01", "answer": "Marcus Wong graduated from UCSI University with a CGPA of 3.53/4.00.", "accept": true}
+{"id": "q02", "answer": "Đặng Gia Khôi chưa từng thực tập ở Công ty TNHH Mầm Quang AI.", "accept": false}
+{"id": "q03", "answer": "AWS Certified Machine Learning, 2023.", "accept": false}
+{"id": "q03", "answer": "Stephanie Thomas holds the AWS Certified Machine Learning certification (Amazon Web Services), dated 2025.", "accept": true}
+{"id": "q04", "answer": "It was not packaged with Docker, but with Podman.", "accept": false}
+{"id": "q04", "answer": "Docker is not mentioned; it was packaged with Podman.", "accept": false}
+{"id": "q04", "answer": "It was packaged with Docker, not with Podman.", "accept": true}
+{"id": "q05", "answer": "AutoScale Monitor and SmartCache.", "accept": false}
+{"id": "q06", "answer": "Meagan Johnston is no longer a Release Engineer at Microsoft.", "accept": false}
+{"id": "q07", "answer": "Từ 165 ms lên 420 ms.", "accept": false}
+{"id": "q07", "answer": "Giảm từ 165 ms xuống 420 ms.", "accept": false}
+{"id": "q07", "answer": "p95 giảm từ 420 ms xuống còn 165 ms.", "accept": true}
+{"id": "q08", "answer": "(667)363-1083x7869.", "accept": false}
+{"id": "q09", "answer": "RM 7,300 per month, not RM 9,300.", "accept": false}
+{"id": "q09", "answer": "Hakim Hakimi Rahman expects RM 9,300 per month.", "accept": true}
+{"id": "q10", "answer": "None of these candidates know Docker: Rachel Harris, Siti Safiya Yusof, Daniel Ross, Brandon Williams, Patricia Johnson, Arif Faris Salleh, Hakim Hakimi Rahman, Vũ Linh Duy, Adrian Vale Mercer and Adrian Vail Mercer.", "accept": false}
+{"id": "q11", "answer": "Meagan Johnston, Brandon Williams and Brittany Barber have never worked at Microsoft.", "accept": false}
+{"id": "q11", "answer": "Meagan Johnston, Brandon Williams, and Brittany Barber have worked at Microsoft. Michelle Gallagher has a Microsoft certificate but no Microsoft job.", "accept": true}
+{"id": "q12", "answer": "Zachary Fuentes, Stephanie Thomas, Brittany Barber and Lisa Mcknight.", "accept": false}
+{"id": "q13", "answer": "Valerie Robinson, Stephanie Thomas, Elizabeth Cooper, Nancy Franco, Hector Cabrera. Adrian Vale Mercer does not mention it.", "accept": false}
+{"id": "q14", "answer": "Ashley Cummings, Valerie Robinson, Zachary Fuentes, Brittany Barber.", "accept": false}
+{"id": "q16", "answer": "Adrian Vale Mercer has the higher GPA: 3.47/4.00, against 3.68/4.00 for Adrian Vail Mercer.", "accept": false}
+{"id": "q16", "answer": "Adrian Vail Mercer has the higher GPA (3.68), while Adrian Vale Mercer has 3.47.", "accept": false}
+{"id": "q16", "answer": "Adrian Vale Mercer has the lower GPA, 3.68, against 3.47 for Adrian Vail Mercer.", "accept": false}
+{"id": "q16", "answer": "Adrian Vale Mercer has a GPA of 3.68/4.00, while Adrian Vail Mercer has 3.47/4.00. Adrian Vale Mercer has the higher GPA.", "accept": true}
+{"id": "q16", "answer": "Adrian Vail Mercer has a lower GPA (3.47) than Adrian Vale Mercer (3.68).", "accept": true}
+{"id": "q16", "answer": "Adrian Vale Mercer has the higher GPA than Adrian Vail Mercer (3.68 vs 3.47).", "accept": true}
+{"id": "q17", "answer": "Marcus Wong có CGPA cao hơn: 3.23 so với 3.53 của Hakim Hakimi Rahman.", "accept": false}
+{"id": "q17", "answer": "Hakim Hakimi Rahman có CGPA cao hơn: 3.53 so với 3.23 của Marcus Wong.", "accept": false}
+{"id": "q17", "answer": "Marcus Wong có CGPA cao hơn (3,53/4,00) so với Hakim Hakimi Rahman (3,23/4,00).", "accept": true}
+{"id": "q18", "answer": "Stephanie Thomas started earlier: 2018-05, against 2013-07 for Brittany Barber.", "accept": false}
+{"id": "q18", "answer": "Brittany Barber began working earlier (2013) than Stephanie Thomas (2018).", "accept": false}
+{"id": "q18", "answer": "Stephanie Thomas began working earlier. Her first job started in July 2013, while Brittany Barber started in May 2018.", "accept": true}
+{"id": "q18", "answer": "Brittany Barber started in 2018-05 and Stephanie Thomas in 2013-07, so Stephanie Thomas began earlier.", "accept": true}
+{"id": "q19", "answer": "Brandon Williams does not list Kubernetes.", "accept": false}
+{"id": "q19", "answer": "Amber Anderson lists Kubernetes; Brandon Williams does not.", "accept": false}
+{"id": "q19", "answer": "Brandon Williams lists Kubernetes as a skill, whereas Amber Anderson does not.", "accept": true}
+{"id": "q19", "answer": "Brandon Williams.", "accept": true}
+{"id": "q20", "answer": "Đặng Gia Khôi is not a good fit. The best fit is Adrian Vail Mercer.", "accept": false}
+{"id": "q20", "answer": "Adrian Vail Mercer is the best fit, ahead of Đặng Gia Khôi.", "accept": false}
+{"id": "q20", "answer": "The best fit is Adrian Vail Mercer. Đặng Gia Khôi is also strong.", "accept": false}
+{"id": "q20", "answer": "Đặng Gia Khôi is the best fit, with a YOLOv8n model trained in PyTorch. Adrian Vail Mercer is a close second.", "accept": true}

@@ -304,6 +304,11 @@
       }
     ]
   },
+  "scorer_checks": {
+    "wrong_answers_rejected": "5/5",
+    "correct_answers_accepted": "4/4",
+    "mistakes": []
+  },
   "usage": {
     "extract": {
       "calls": 8,

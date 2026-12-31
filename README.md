@@ -3,6 +3,29 @@
 Extracts structured data from resumes (text PDF, scanned PDF, JPG/PNG) and answers questions about
 the candidates, citing the resume, the page and a quote.
 
+```
+Q  Who has the higher CGPA, Hakim Izzati Zulkifli or Rachel Low?
+A  Hakim Izzati Zulkifli has the higher CGPA with 3.57, compared to Rachel Low who has 3.27.
+   [new_06, page 1] [new_07, page 1]
+
+Q  Số điện thoại của Phan Tường Vy là gì?
+A  Thông tin số điện thoại của Phan Tường Vy không thể tìm thấy trong hồ sơ.   (answerable: false)
+```
+
+Four things this project puts first:
+
+- **No quote, no answer.** Every quote is searched for in the page text. If none is found, the system says
+  that it does not know.
+- **Code does what code does better.** Exact word search over all resumes, years of experience and GPA rankings
+  are computed, not guessed. In the experiments, the word search alone raised correct answers from 0.75 to
+  0.85-0.90 at no extra cost.
+- **The scorer is tested too.** `eval` runs 41 wrong answers that look right and 23 correct ones in unusual
+  wording through the scoring rules. The first version of the rules let 27 of the 41 pass.
+- **Resumes it had never seen.** `labels/unseen` was added after the system was finished: all 268 labelled values
+  and all 12 questions are correct.
+
+What does not work yet is listed in [REPORT.md](REPORT.md), sections 5 and 6.
+
 ## Setup
 
 Python 3.11 or newer (developed on 3.12). No other software is needed.
@@ -98,4 +121,5 @@ The settings of each experiment are in `EXPERIMENTS` in `resume_intel/evaluate.p
 | `data/resumes/`, `data/sources.csv` | 35 synthetic resumes and where each one comes from |
 | `labels/` | Labels for 13 resumes and 25 questions, plus more questions in `heldout/` (12) and `hard/` (9) |
 | `labels/unseen/` | 8 resumes that were never used for development, with labels and 12 questions |
+| `labels/**/scorer_checks.jsonl` | Wrong and correct answers that test the scoring rules |
 | `experiments/` | Metrics of every experiment run |

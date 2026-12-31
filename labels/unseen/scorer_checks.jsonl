@@ -1,0 +1,9 @@
+{"id": "n04", "answer": "Phan Tường Vy có chứng chỉ Nhập môn SQL do Học viện Lá Phong cấp vào tháng 07/2025.", "accept": true}
+{"id": "n05", "answer": "Kevin Nelson, Kendra Harrell, Hakim Izzati Zulkifli, Rachel Low, Phan Tường Vy and Karla Grant.", "accept": false}
+{"id": "n07", "answer": "Kevin Nelson has no work experience.", "accept": false}
+{"id": "n07", "answer": "Phan Tường Vy has no work experience yet.", "accept": true}
+{"id": "n08", "answer": "Hakim Izzati Zulkifli has the higher CGPA: 3.27, against 3.57 for Rachel Low.", "accept": false}
+{"id": "n08", "answer": "Hakim Izzati Zulkifli có CGPA 3.57/4.00, cao hơn Rachel Low (3.27/4.00).", "accept": true}
+{"id": "n09", "answer": "Karla Grant started earlier than Deborah Miller.", "accept": false}
+{"id": "n09", "answer": "Karla Grant started earlier, in May 2025; Deborah Miller started in February 2025.", "accept": false}
+{"id": "n09", "answer": "Deborah Miller started earlier (2025-02) than Karla Grant (2025-05).", "accept": true}

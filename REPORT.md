@@ -69,10 +69,12 @@ section 4. **No LLM judge is used**, only rules in `resume_intel/evaluate.py`.
 | Citation accuracy | Share of cited pages that are labelled source pages | 0.98 | 1.00 | 1.00 | 1.00 |
 | Correct refusals | Unanswerable questions marked as such | 5/5 | 3/3 | - | 3/3 |
 
-**How far the scorer can be trusted.** Its first version accepted 19 of 21 deliberately wrong answers, such as
-"not packaged with Docker" or two GPAs swapped. It now checks denials, opposites, the order of values and
-who they belong to. It rejects all 21, and 20 more written afterwards, and accepts 23 of 23 correct
-paraphrases. None of the 338 real answers saved before changed its result.
+**Testing the scorer itself.** A metric is only as good as the rules behind it, so `eval` also scores 64
+hand-written answers: 41 wrong ones that look right, such as "not packaged with Docker" or two GPAs swapped,
+and 23 correct ones in unusual wording. The first scorer accepted 27 of the 41 wrong answers and rejected 3
+correct ones. The current one also checks denials, opposites, and which person a value belongs to, and gets all
+64 right. 21 of the wrong answers guided this rewrite, the other 20 were written afterwards. The traps
+are in `scorer_checks.jsonl` next to each question file.
 
 **Extraction.** The first prompt already scored 0.993 on the main set and 0.994 on the unseen resumes. The weakest
 field was projects (0.79), all others were 1.00. Images scored 1.00, scans 0.98 and text PDFs 1.00. The final

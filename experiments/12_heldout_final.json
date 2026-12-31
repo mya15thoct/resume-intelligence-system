@@ -205,6 +205,11 @@
       }
     ]
   },
+  "scorer_checks": {
+    "wrong_answers_rejected": "2/2",
+    "correct_answers_accepted": "0/0",
+    "mistakes": []
+  },
   "usage": {
     "extract": {
       "calls": 35,

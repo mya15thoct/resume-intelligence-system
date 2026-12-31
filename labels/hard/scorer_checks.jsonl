@@ -1,0 +1,10 @@
+{"id": "x01", "answer": "John Robinson has the lowest GPA, 3.73.", "accept": false}
+{"id": "x01", "answer": "Adrian Vale Mercer, 3.68.", "accept": false}
+{"id": "x01", "answer": "John Robinson has the highest GPA, 3.73.", "accept": true}
+{"id": "x02", "answer": "Lisa Mcknight has the least experience.", "accept": false}
+{"id": "x02", "answer": "Lisa Mcknight has the most experience, approximately 18.1 years.", "accept": true}
+{"id": "x04", "answer": "17 candidates.", "accept": false}
+{"id": "x04", "answer": "There are 9 candidates, 7 of them in Kuala Lumpur.", "accept": false}
+{"id": "x04", "answer": "70", "accept": false}
+{"id": "x04", "answer": "7 candidates are based in Malaysia.", "accept": true}
+{"id": "x04", "answer": "Seven candidates.", "accept": true}
