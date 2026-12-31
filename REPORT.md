@@ -81,6 +81,10 @@ field was projects (0.79), all others were 1.00. Images scored 1.00, scans 0.98 
 prompt fixed errors seen on the main set, so the 1.000 there is optimistic, while the unseen resumes played no part in it.
 Recall@5 is limited where a question has more than five source pages.
 
+**From scratch.** After these results were fixed, a fresh clone ran the same `eval` with nothing cached
+(`experiments/fresh_run.json`). Correct answers and refusals were the same on all four sets. Extraction F1 on the main
+set was 0.997 instead of 1.000, because of error 11. Recall@5 was 0.86 on the main set and 0.57 on the hard set.
+
 **Cost.** USD 0 on the free tier. At the paid price, extraction would cost USD 0.10 for 35 resumes (0.09 for 30) and the
 25 questions about USD 0.19, without embeddings.
 
@@ -136,6 +140,7 @@ of one question means little.
 | 8 | "Who has the most years of work experience?" | Round 1: refused | The model quoted the years computed by code, which is not resume text | Fixed: the job lines are cited |
 | 9 | "Who started their current job earlier, Karla Grant or Deborah Miller?" (unseen) | Baseline: Karla Grant | Wrong comparison of two dates, May and February 2025 | Correct in the final system |
 | 10 | new_03, skills (unseen, scanned) | First prompt: "Firebase" and "Firestore" instead of "Firebase Firestore" | One table cell was split into two skills | Correct with the final prompt, but not targeted by it |
+| 11 | cv_13, certifications (image) | A publication (EMNLP, 2024) listed as a certificate, only in the run from scratch | It stands under "Additional" without a heading of its own. The prompt excludes publications, but the model did not follow it this time | **Open** |
 
 ## 6. Limitations
 

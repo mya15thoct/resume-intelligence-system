@@ -102,8 +102,9 @@ python run.py eval --labels labels/ --output metrics.json                  # fin
 python run.py eval --labels labels/ --output metrics.json --experiments    # and all experiments, about 550
 ```
 
-The second command produces every number in the report, with one file per run in `experiments/`. It
-needs more requests than one free day allows when started from zero. If the limit is reached, run the
+The second command produces the numbers in the report, with one file per run in `experiments/`. The one
+exception is `experiments/fresh_run.json`: the first command, run once more in a fresh clone without a cache.
+The second command needs more requests than one free day allows when started from zero. If the limit is reached, run the
 same command again the next day: finished answers are kept and the missing parts are filled in.
 
 The settings of each experiment are in `EXPERIMENTS` in `resume_intel/evaluate.py`.
